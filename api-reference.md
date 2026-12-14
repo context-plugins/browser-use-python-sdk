@@ -9,7 +9,7 @@
 > Source: [Browsers](browser_use/apis/browsers.py)
 
 <details>
-<summary><code>def create_browser_session_browsers_post(body: CreateBrowserSessionRequest | CreateBrowserSessionRequestDict, *, request_options: RequestOptionsOrDict | None = None) -> BrowsersResponseCreateBrowserSessionBrowsersPost</code></summary>
+<summary><code>def create_browser_session_browsers_post(body: CreateBrowserSessionRequest | CreateBrowserSessionRequestDict, *, request_options: RequestOptionsOrDict | None = None) -> BrowserSessionItemView</code></summary>
 
 <dl>
 <dd>
@@ -45,7 +45,7 @@ For example, if you stop a session after 30 minutes, you'll be refunded half the
 ```python
 try:
     response = client.browsers.create_browser_session_browsers_post(CreateBrowserSessionRequest())
-    # TODO: Handle 'response' of type BrowsersResponseCreateBrowserSessionBrowsersPost
+    # TODO: Handle 'response' of type BrowserSessionItemView
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type CreateBrowserSessionBrowsersPostErrorBody
 ```
@@ -55,7 +55,7 @@ except ApiError as e:
 ```python
 try:
     response = await async_client.browsers.create_browser_session_browsers_post(CreateBrowserSessionRequest())
-    # TODO: Handle 'response' of type BrowsersResponseCreateBrowserSessionBrowsersPost
+    # TODO: Handle 'response' of type BrowserSessionItemView
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type CreateBrowserSessionBrowsersPostErrorBody
 ```
@@ -81,7 +81,7 @@ except ApiError as e:
 <dl>
 <dd>
 
-**OnSuccess**: <code>[BrowsersResponseCreateBrowserSessionBrowsersPost](browser_use/models/browsers_response_create_browser_session_browsers_post.py)</code> -- Successful Response
+**OnSuccess**: <code>[BrowserSessionItemView](browser_use/models/browser_session_item_view.py)</code> -- Successful Response
 
 **OnError**: <code>[ApiError](browser_use/core/exceptions.py)&#91;[CreateBrowserSessionBrowsersPostErrorBody](browser_use/errors/create_browser_session_browsers_post_error.py)&#93;</code>
 
@@ -89,11 +89,11 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 
 | Status | `error` is |
 | --- | --- |
-| 402 | <code>[Browsers402ErrorCreateBrowserSessionBrowsersPost](browser_use/models/browsers402_error_create_browser_session_browsers_post.py)</code> |
-| 403 | <code>[Browsers403ErrorCreateBrowserSessionBrowsersPost](browser_use/models/browsers403_error_create_browser_session_browsers_post.py)</code> |
-| 404 | <code>[Browsers404ErrorModel](browser_use/models/browsers404_error_model.py)</code> |
+| 402 | <code>[ApiKeySpendLimitError](browser_use/models/api_key_spend_limit_error.py)</code> |
+| 403 | <code>[SessionTimeoutLimitExceededError](browser_use/models/session_timeout_limit_exceeded_error.py)</code> |
+| 404 | <code>[ProfileNotFoundError](browser_use/models/profile_not_found_error.py)</code> |
 | 422 | <code>[ValidationError](browser_use/models/validation_error.py)</code> |
-| 429 | <code>[Browsers429ErrorCreateBrowserSessionBrowsersPost](browser_use/models/browsers429_error_create_browser_session_browsers_post.py)</code> |
+| 429 | <code>[TooManyConcurrentActiveSessionsError](browser_use/models/too_many_concurrent_active_sessions_error.py)</code> |
 | anything unmapped | <code>[RawError](browser_use/core/results.py)</code> |
 
 </dd>
@@ -105,7 +105,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def get_browser_session_browsers_session_id_get(session_id: UUID, *, request_options: RequestOptionsOrDict | None = None) -> BrowsersResponseWithId</code></summary>
+<summary><code>def get_browser_session_browsers_session_id_get(session_id: UUID, *, request_options: RequestOptionsOrDict | None = None) -> BrowserSessionView</code></summary>
 
 <dl>
 <dd>
@@ -130,7 +130,7 @@ Get detailed browser session information including status and URLs.
 ```python
 try:
     response = client.browsers.get_browser_session_browsers_session_id_get(UUID("00000000-0000-0000-0000-000000000000"))
-    # TODO: Handle 'response' of type BrowsersResponseWithId
+    # TODO: Handle 'response' of type BrowserSessionView
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type GetBrowserSessionBrowsersSessionIdGetErrorBody
 ```
@@ -142,7 +142,7 @@ try:
     response = await async_client.browsers.get_browser_session_browsers_session_id_get(
         UUID("00000000-0000-0000-0000-000000000000")
     )
-    # TODO: Handle 'response' of type BrowsersResponseWithId
+    # TODO: Handle 'response' of type BrowserSessionView
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type GetBrowserSessionBrowsersSessionIdGetErrorBody
 ```
@@ -168,7 +168,7 @@ except ApiError as e:
 <dl>
 <dd>
 
-**OnSuccess**: <code>[BrowsersResponseWithId](browser_use/models/browsers_response_with_id.py)</code> -- Successful Response
+**OnSuccess**: <code>[BrowserSessionView](browser_use/models/browser_session_view.py)</code> -- Successful Response
 
 **OnError**: <code>[ApiError](browser_use/core/exceptions.py)&#91;[GetBrowserSessionBrowsersSessionIdGetErrorBody](browser_use/errors/get_browser_session_browsers_session_id_get_error.py)&#93;</code>
 
@@ -176,7 +176,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 
 | Status | `error` is |
 | --- | --- |
-| 404 | <code>[Browsers404ErrorModel](browser_use/models/browsers404_error_model.py)</code> |
+| 404 | <code>[SessionNotFoundError](browser_use/models/session_not_found_error.py)</code> |
 | 422 | <code>[HttpValidationError](browser_use/models/http_validation_error.py)</code> |
 | anything unmapped | <code>[RawError](browser_use/core/results.py)</code> |
 
@@ -189,7 +189,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def list_browser_session_downloads_browsers_session_id_downloads_get(session_id: UUID, *, limit: int | None = 50, cursor: str | None = None, include_urls: bool | None = False, request_options: RequestOptionsOrDict | None = None) -> BrowsersDownloadsResponse</code></summary>
+<summary><code>def list_browser_session_downloads_browsers_session_id_downloads_get(session_id: UUID, *, limit: int | None = 50, cursor: str | None = None, include_urls: bool | None = False, request_options: RequestOptionsOrDict | None = None) -> BrowserDownloadListResponse</code></summary>
 
 <dl>
 <dd>
@@ -220,7 +220,7 @@ try:
     response = client.browsers.list_browser_session_downloads_browsers_session_id_downloads_get(
         UUID("00000000-0000-0000-0000-000000000000")
     )
-    # TODO: Handle 'response' of type BrowsersDownloadsResponse
+    # TODO: Handle 'response' of type BrowserDownloadListResponse
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type ListBrowserSessionDownloadsBrowsersSessionIdDownloadsGetErrorBody
 ```
@@ -232,7 +232,7 @@ try:
     response = await async_client.browsers.list_browser_session_downloads_browsers_session_id_downloads_get(
         UUID("00000000-0000-0000-0000-000000000000")
     )
-    # TODO: Handle 'response' of type BrowsersDownloadsResponse
+    # TODO: Handle 'response' of type BrowserDownloadListResponse
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type ListBrowserSessionDownloadsBrowsersSessionIdDownloadsGetErrorBody
 ```
@@ -261,7 +261,7 @@ except ApiError as e:
 <dl>
 <dd>
 
-**OnSuccess**: <code>[BrowsersDownloadsResponse](browser_use/models/browsers_downloads_response.py)</code> -- Successful Response
+**OnSuccess**: <code>[BrowserDownloadListResponse](browser_use/models/browser_download_list_response.py)</code> -- Successful Response
 
 **OnError**: <code>[ApiError](browser_use/core/exceptions.py)&#91;[ListBrowserSessionDownloadsBrowsersSessionIdDownloadsGetErrorBody](browser_use/errors/list_browser_session_downloads_browsers_session_id_downloads_get_error.py)&#93;</code>
 
@@ -269,7 +269,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 
 | Status | `error` is |
 | --- | --- |
-| 404 | <code>[BrowsersDownloads404ErrorListBrowserSessionDownloadsBrowsersSessionIdDownloadsGet](browser_use/models/browsers_downloads404_error_list_browser_session_downloads_browsers_session_id_downloads_get.py)</code> |
+| 404 | <code>[SessionNotFoundError](browser_use/models/session_not_found_error.py)</code> |
 | 422 | <code>[HttpValidationError](browser_use/models/http_validation_error.py)</code> |
 | anything unmapped | <code>[RawError](browser_use/core/results.py)</code> |
 
@@ -282,7 +282,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def list_browser_sessions_browsers_get(*, metadata: list[str] | None = None, page_size: int | None = 10, page_number: int | None = 1, filter_by: BrowserSessionStatusOrStr | None = None, agent_session_id: UUID | None = None, request_options: RequestOptionsOrDict | None = None) -> BrowsersResponse</code></summary>
+<summary><code>def list_browser_sessions_browsers_get(*, metadata: list[str] | None = None, page_size: int | None = 10, page_number: int | None = 1, filter_by: BrowserSessionStatusOrStr | None = None, agent_session_id: UUID | None = None, request_options: RequestOptionsOrDict | None = None) -> BrowserSessionListResponse</code></summary>
 
 <dl>
 <dd>
@@ -316,7 +316,7 @@ session. Mirrors the v3 sessions list fix (ENG-4904, PR #4621).
 ```python
 try:
     response = client.browsers.list_browser_sessions_browsers_get()
-    # TODO: Handle 'response' of type BrowsersResponse
+    # TODO: Handle 'response' of type BrowserSessionListResponse
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type ListBrowserSessionsBrowsersGetErrorBody
 ```
@@ -326,7 +326,7 @@ except ApiError as e:
 ```python
 try:
     response = await async_client.browsers.list_browser_sessions_browsers_get()
-    # TODO: Handle 'response' of type BrowsersResponse
+    # TODO: Handle 'response' of type BrowserSessionListResponse
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type ListBrowserSessionsBrowsersGetErrorBody
 ```
@@ -356,7 +356,7 @@ except ApiError as e:
 <dl>
 <dd>
 
-**OnSuccess**: <code>[BrowsersResponse](browser_use/models/browsers_response.py)</code> -- Successful Response
+**OnSuccess**: <code>[BrowserSessionListResponse](browser_use/models/browser_session_list_response.py)</code> -- Successful Response
 
 **OnError**: <code>[ApiError](browser_use/core/exceptions.py)&#91;[ListBrowserSessionsBrowsersGetErrorBody](browser_use/errors/list_browser_sessions_browsers_get_error.py)&#93;</code>
 
@@ -376,7 +376,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def update_browser_session_browsers_session_id_patch(session_id: UUID, body: UpdateBrowserSessionRequest | UpdateBrowserSessionRequestDict, *, request_options: RequestOptionsOrDict | None = None) -> BrowsersResponseWithId</code></summary>
+<summary><code>def update_browser_session_browsers_session_id_patch(session_id: UUID, body: UpdateBrowserSessionRequest | UpdateBrowserSessionRequestDict, *, request_options: RequestOptionsOrDict | None = None) -> BrowserSessionView</code></summary>
 
 <dl>
 <dd>
@@ -407,7 +407,7 @@ try:
     response = client.browsers.update_browser_session_browsers_session_id_patch(
         UUID("00000000-0000-0000-0000-000000000000"), UpdateBrowserSessionRequest()
     )
-    # TODO: Handle 'response' of type BrowsersResponseWithId
+    # TODO: Handle 'response' of type BrowserSessionView
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type UpdateBrowserSessionBrowsersSessionIdPatchErrorBody
 ```
@@ -419,7 +419,7 @@ try:
     response = await async_client.browsers.update_browser_session_browsers_session_id_patch(
         UUID("00000000-0000-0000-0000-000000000000"), UpdateBrowserSessionRequest()
     )
-    # TODO: Handle 'response' of type BrowsersResponseWithId
+    # TODO: Handle 'response' of type BrowserSessionView
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type UpdateBrowserSessionBrowsersSessionIdPatchErrorBody
 ```
@@ -446,7 +446,7 @@ except ApiError as e:
 <dl>
 <dd>
 
-**OnSuccess**: <code>[BrowsersResponseWithId](browser_use/models/browsers_response_with_id.py)</code> -- Successful Response
+**OnSuccess**: <code>[BrowserSessionView](browser_use/models/browser_session_view.py)</code> -- Successful Response
 
 **OnError**: <code>[ApiError](browser_use/core/exceptions.py)&#91;[UpdateBrowserSessionBrowsersSessionIdPatchErrorBody](browser_use/errors/update_browser_session_browsers_session_id_patch_error.py)&#93;</code>
 
@@ -454,7 +454,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 
 | Status | `error` is |
 | --- | --- |
-| 404 | <code>[Browsers404ErrorModel](browser_use/models/browsers404_error_model.py)</code> |
+| 404 | <code>[SessionNotFoundError](browser_use/models/session_not_found_error.py)</code> |
 | 422 | <code>[ValidationError](browser_use/models/validation_error.py)</code> |
 | anything unmapped | <code>[RawError](browser_use/core/results.py)</code> |
 
@@ -804,7 +804,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 > Source: [Integrations](browser_use/apis/integrations.py)
 
 <details>
-<summary><code>def authorize_integration_integrations_provider_authorize_post(provider: str, *, request_options: RequestOptionsOrDict | None = None) -> IntegrationsAuthorizeResponse</code></summary>
+<summary><code>def authorize_integration_integrations_provider_authorize_post(provider: str, *, request_options: RequestOptionsOrDict | None = None) -> AuthorizeResponse</code></summary>
 
 <dl>
 <dd>
@@ -833,7 +833,7 @@ path. The URL is Composio-hosted; no redirect URI is registered per client.
 ```python
 try:
     response = client.integrations.authorize_integration_integrations_provider_authorize_post("some example string")
-    # TODO: Handle 'response' of type IntegrationsAuthorizeResponse
+    # TODO: Handle 'response' of type AuthorizeResponse
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type AuthorizeIntegrationIntegrationsProviderAuthorizePostErrorBody
 ```
@@ -845,7 +845,7 @@ try:
     response = await async_client.integrations.authorize_integration_integrations_provider_authorize_post(
         "some example string"
     )
-    # TODO: Handle 'response' of type IntegrationsAuthorizeResponse
+    # TODO: Handle 'response' of type AuthorizeResponse
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type AuthorizeIntegrationIntegrationsProviderAuthorizePostErrorBody
 ```
@@ -871,7 +871,7 @@ except ApiError as e:
 <dl>
 <dd>
 
-**OnSuccess**: <code>[IntegrationsAuthorizeResponse](browser_use/models/integrations_authorize_response.py)</code> -- Successful Response
+**OnSuccess**: <code>[AuthorizeResponse](browser_use/models/authorize_response.py)</code> -- Successful Response
 
 **OnError**: <code>[ApiError](browser_use/core/exceptions.py)&#91;[AuthorizeIntegrationIntegrationsProviderAuthorizePostErrorBody](browser_use/errors/authorize_integration_integrations_provider_authorize_post_error.py)&#93;</code>
 
@@ -891,7 +891,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def disconnect_integration_integrations_provider_delete(provider: str, *, request_options: RequestOptionsOrDict | None = None) -> IntegrationsResponseDisconnectIntegrationIntegrationsProviderDelete</code></summary>
+<summary><code>def disconnect_integration_integrations_provider_delete(provider: str, *, request_options: RequestOptionsOrDict | None = None) -> DisconnectResponse</code></summary>
 
 <dl>
 <dd>
@@ -919,7 +919,7 @@ still be able to tear down a connection it already has.
 ```python
 try:
     response = client.integrations.disconnect_integration_integrations_provider_delete("some example string")
-    # TODO: Handle 'response' of type IntegrationsResponseDisconnectIntegrationIntegrationsProviderDelete
+    # TODO: Handle 'response' of type DisconnectResponse
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type DisconnectIntegrationIntegrationsProviderDeleteErrorBody
 ```
@@ -931,7 +931,7 @@ try:
     response = await async_client.integrations.disconnect_integration_integrations_provider_delete(
         "some example string"
     )
-    # TODO: Handle 'response' of type IntegrationsResponseDisconnectIntegrationIntegrationsProviderDelete
+    # TODO: Handle 'response' of type DisconnectResponse
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type DisconnectIntegrationIntegrationsProviderDeleteErrorBody
 ```
@@ -957,7 +957,7 @@ except ApiError as e:
 <dl>
 <dd>
 
-**OnSuccess**: <code>[IntegrationsResponseDisconnectIntegrationIntegrationsProviderDelete](browser_use/models/integrations_response_disconnect_integration_integrations_provider_delete.py)</code> -- Successful Response
+**OnSuccess**: <code>[DisconnectResponse](browser_use/models/disconnect_response.py)</code> -- Successful Response
 
 **OnError**: <code>[ApiError](browser_use/core/exceptions.py)&#91;[DisconnectIntegrationIntegrationsProviderDeleteErrorBody](browser_use/errors/disconnect_integration_integrations_provider_delete_error.py)&#93;</code>
 
@@ -977,7 +977,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def get_connection_status_integrations_provider_status_get(provider: str, *, request_options: RequestOptionsOrDict | None = None) -> IntegrationsStatusResponse</code></summary>
+<summary><code>def get_connection_status_integrations_provider_status_get(provider: str, *, request_options: RequestOptionsOrDict | None = None) -> ConnectionStatusResponse</code></summary>
 
 <dl>
 <dd>
@@ -1004,7 +1004,7 @@ Poll this after opening the authorize URL to learn when OAuth completed.
 ```python
 try:
     response = client.integrations.get_connection_status_integrations_provider_status_get("some example string")
-    # TODO: Handle 'response' of type IntegrationsStatusResponse
+    # TODO: Handle 'response' of type ConnectionStatusResponse
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type GetConnectionStatusIntegrationsProviderStatusGetErrorBody
 ```
@@ -1016,7 +1016,7 @@ try:
     response = await async_client.integrations.get_connection_status_integrations_provider_status_get(
         "some example string"
     )
-    # TODO: Handle 'response' of type IntegrationsStatusResponse
+    # TODO: Handle 'response' of type ConnectionStatusResponse
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type GetConnectionStatusIntegrationsProviderStatusGetErrorBody
 ```
@@ -1042,7 +1042,7 @@ except ApiError as e:
 <dl>
 <dd>
 
-**OnSuccess**: <code>[IntegrationsStatusResponse](browser_use/models/integrations_status_response.py)</code> -- Successful Response
+**OnSuccess**: <code>[ConnectionStatusResponse](browser_use/models/connection_status_response.py)</code> -- Successful Response
 
 **OnError**: <code>[ApiError](browser_use/core/exceptions.py)&#91;[GetConnectionStatusIntegrationsProviderStatusGetErrorBody](browser_use/errors/get_connection_status_integrations_provider_status_get_error.py)&#93;</code>
 
@@ -1062,7 +1062,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def list_categories_integrations_categories_get(*, request_options: RequestOptionsOrDict | None = None) -> IntegrationsCategoriesResponse</code></summary>
+<summary><code>def list_categories_integrations_categories_get(*, request_options: RequestOptionsOrDict | None = None) -> IntegrationCategoryResponse</code></summary>
 
 <dl>
 <dd>
@@ -1087,7 +1087,7 @@ Get all integration categories, for filtering the list above.
 ```python
 try:
     response = client.integrations.list_categories_integrations_categories_get()
-    # TODO: Handle 'response' of type IntegrationsCategoriesResponse
+    # TODO: Handle 'response' of type IntegrationCategoryResponse
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type ListCategoriesIntegrationsCategoriesGetErrorBody
 ```
@@ -1097,7 +1097,7 @@ except ApiError as e:
 ```python
 try:
     response = await async_client.integrations.list_categories_integrations_categories_get()
-    # TODO: Handle 'response' of type IntegrationsCategoriesResponse
+    # TODO: Handle 'response' of type IntegrationCategoryResponse
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type ListCategoriesIntegrationsCategoriesGetErrorBody
 ```
@@ -1122,7 +1122,7 @@ except ApiError as e:
 <dl>
 <dd>
 
-**OnSuccess**: <code>[IntegrationsCategoriesResponse](browser_use/models/integrations_categories_response.py)</code> -- Successful Response
+**OnSuccess**: <code>[IntegrationCategoryResponse](browser_use/models/integration_category_response.py)</code> -- Successful Response
 
 **OnError**: <code>[ApiError](browser_use/core/exceptions.py)&#91;[ListCategoriesIntegrationsCategoriesGetErrorBody](browser_use/errors/list_categories_integrations_categories_get_error.py)&#93;</code>
 
@@ -1142,7 +1142,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def list_integrations_integrations_get(*, limit: int | None = None, offset: int | None = 0, search: str | None = None, popular_only: bool | None = False, connected_only: bool | None = False, request_options: RequestOptionsOrDict | None = None) -> IntegrationsResponse</code></summary>
+<summary><code>def list_integrations_integrations_get(*, limit: int | None = None, offset: int | None = 0, search: str | None = None, popular_only: bool | None = False, connected_only: bool | None = False, request_options: RequestOptionsOrDict | None = None) -> IntegrationListResponse</code></summary>
 
 <dl>
 <dd>
@@ -1172,7 +1172,7 @@ which cannot connect anything but can still remove what it already has.
 ```python
 try:
     response = client.integrations.list_integrations_integrations_get()
-    # TODO: Handle 'response' of type IntegrationsResponse
+    # TODO: Handle 'response' of type IntegrationListResponse
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type ListIntegrationsIntegrationsGetErrorBody
 ```
@@ -1182,7 +1182,7 @@ except ApiError as e:
 ```python
 try:
     response = await async_client.integrations.list_integrations_integrations_get()
-    # TODO: Handle 'response' of type IntegrationsResponse
+    # TODO: Handle 'response' of type IntegrationListResponse
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type ListIntegrationsIntegrationsGetErrorBody
 ```
@@ -1212,7 +1212,7 @@ except ApiError as e:
 <dl>
 <dd>
 
-**OnSuccess**: <code>[IntegrationsResponse](browser_use/models/integrations_response.py)</code> -- Successful Response
+**OnSuccess**: <code>[IntegrationListResponse](browser_use/models/integration_list_response.py)</code> -- Successful Response
 
 **OnError**: <code>[ApiError](browser_use/core/exceptions.py)&#91;[ListIntegrationsIntegrationsGetErrorBody](browser_use/errors/list_integrations_integrations_get_error.py)&#93;</code>
 
@@ -1236,7 +1236,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 > Source: [Profiles](browser_use/apis/profiles.py)
 
 <details>
-<summary><code>def create_profile_profiles_post(*, body: ProfileCreateRequest | ProfileCreateRequestDict | None = None, request_options: RequestOptionsOrDict | None = None) -> ProfilesResponseWithId</code></summary>
+<summary><code>def create_profile_profiles_post(*, body: ProfileCreateRequest | ProfileCreateRequestDict | None = None, request_options: RequestOptionsOrDict | None = None) -> ProfileView</code></summary>
 
 <dl>
 <dd>
@@ -1267,7 +1267,7 @@ This allows you to later search for the profile using the GET /profiles endpoint
 ```python
 try:
     response = client.profiles.create_profile_profiles_post()
-    # TODO: Handle 'response' of type ProfilesResponseWithId
+    # TODO: Handle 'response' of type ProfileView
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type CreateProfileProfilesPostErrorBody
 ```
@@ -1277,7 +1277,7 @@ except ApiError as e:
 ```python
 try:
     response = await async_client.profiles.create_profile_profiles_post()
-    # TODO: Handle 'response' of type ProfilesResponseWithId
+    # TODO: Handle 'response' of type ProfileView
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type CreateProfileProfilesPostErrorBody
 ```
@@ -1303,7 +1303,7 @@ except ApiError as e:
 <dl>
 <dd>
 
-**OnSuccess**: <code>[ProfilesResponseWithId](browser_use/models/profiles_response_with_id.py)</code> -- Successful Response
+**OnSuccess**: <code>[ProfileView](browser_use/models/profile_view.py)</code> -- Successful Response
 
 **OnError**: <code>[ApiError](browser_use/core/exceptions.py)&#91;[CreateProfileProfilesPostErrorBody](browser_use/errors/create_profile_profiles_post_error.py)&#93;</code>
 
@@ -1311,7 +1311,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 
 | Status | `error` is |
 | --- | --- |
-| 402 | <code>[Profiles402ErrorCreateProfileProfilesPost](browser_use/models/profiles402_error_create_profile_profiles_post.py)</code> |
+| 402 | <code>[InsufficientCreditsError](browser_use/models/insufficient_credits_error.py)</code> |
 | 422 | <code>[ValidationError](browser_use/models/validation_error.py)</code> |
 | anything unmapped | <code>[RawError](browser_use/core/results.py)</code> |
 
@@ -1405,7 +1405,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def get_profile_profiles_profile_id_get(profile_id: UUID, *, request_options: RequestOptionsOrDict | None = None) -> ProfilesResponseWithId</code></summary>
+<summary><code>def get_profile_profiles_profile_id_get(profile_id: UUID, *, request_options: RequestOptionsOrDict | None = None) -> ProfileView</code></summary>
 
 <dl>
 <dd>
@@ -1430,7 +1430,7 @@ Get profile details.
 ```python
 try:
     response = client.profiles.get_profile_profiles_profile_id_get(UUID("00000000-0000-0000-0000-000000000000"))
-    # TODO: Handle 'response' of type ProfilesResponseWithId
+    # TODO: Handle 'response' of type ProfileView
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type GetProfileProfilesProfileIdGetErrorBody
 ```
@@ -1442,7 +1442,7 @@ try:
     response = await async_client.profiles.get_profile_profiles_profile_id_get(
         UUID("00000000-0000-0000-0000-000000000000")
     )
-    # TODO: Handle 'response' of type ProfilesResponseWithId
+    # TODO: Handle 'response' of type ProfileView
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type GetProfileProfilesProfileIdGetErrorBody
 ```
@@ -1468,7 +1468,7 @@ except ApiError as e:
 <dl>
 <dd>
 
-**OnSuccess**: <code>[ProfilesResponseWithId](browser_use/models/profiles_response_with_id.py)</code> -- Successful Response
+**OnSuccess**: <code>[ProfileView](browser_use/models/profile_view.py)</code> -- Successful Response
 
 **OnError**: <code>[ApiError](browser_use/core/exceptions.py)&#91;[GetProfileProfilesProfileIdGetErrorBody](browser_use/errors/get_profile_profiles_profile_id_get_error.py)&#93;</code>
 
@@ -1476,7 +1476,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 
 | Status | `error` is |
 | --- | --- |
-| 404 | <code>[Profiles404ErrorModel](browser_use/models/profiles404_error_model.py)</code> |
+| 404 | <code>[ProfileNotFoundError](browser_use/models/profile_not_found_error.py)</code> |
 | 422 | <code>[HttpValidationError](browser_use/models/http_validation_error.py)</code> |
 | anything unmapped | <code>[RawError](browser_use/core/results.py)</code> |
 
@@ -1489,7 +1489,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def list_profiles_profiles_get(*, page_size: int | None = 10, page_number: int | None = 1, query: str | None = None, request_options: RequestOptionsOrDict | None = None) -> ProfilesResponse</code></summary>
+<summary><code>def list_profiles_profiles_get(*, page_size: int | None = 10, page_number: int | None = 1, query: str | None = None, request_options: RequestOptionsOrDict | None = None) -> ProfileListResponse</code></summary>
 
 <dl>
 <dd>
@@ -1520,7 +1520,7 @@ you can later search for that user by passing their identifier as the `query` pa
 ```python
 try:
     response = client.profiles.list_profiles_profiles_get()
-    # TODO: Handle 'response' of type ProfilesResponse
+    # TODO: Handle 'response' of type ProfileListResponse
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type ListProfilesProfilesGetErrorBody
 ```
@@ -1530,7 +1530,7 @@ except ApiError as e:
 ```python
 try:
     response = await async_client.profiles.list_profiles_profiles_get()
-    # TODO: Handle 'response' of type ProfilesResponse
+    # TODO: Handle 'response' of type ProfileListResponse
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type ListProfilesProfilesGetErrorBody
 ```
@@ -1558,7 +1558,7 @@ except ApiError as e:
 <dl>
 <dd>
 
-**OnSuccess**: <code>[ProfilesResponse](browser_use/models/profiles_response.py)</code> -- Successful Response
+**OnSuccess**: <code>[ProfileListResponse](browser_use/models/profile_list_response.py)</code> -- Successful Response
 
 **OnError**: <code>[ApiError](browser_use/core/exceptions.py)&#91;[ListProfilesProfilesGetErrorBody](browser_use/errors/list_profiles_profiles_get_error.py)&#93;</code>
 
@@ -1578,7 +1578,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def update_profile_profiles_profile_id_patch(profile_id: UUID, body: ProfileUpdateRequest | ProfileUpdateRequestDict, *, request_options: RequestOptionsOrDict | None = None) -> ProfilesResponseWithId</code></summary>
+<summary><code>def update_profile_profiles_profile_id_patch(profile_id: UUID, body: ProfileUpdateRequest | ProfileUpdateRequestDict, *, request_options: RequestOptionsOrDict | None = None) -> ProfileView</code></summary>
 
 <dl>
 <dd>
@@ -1605,7 +1605,7 @@ try:
     response = client.profiles.update_profile_profiles_profile_id_patch(
         UUID("00000000-0000-0000-0000-000000000000"), ProfileUpdateRequest()
     )
-    # TODO: Handle 'response' of type ProfilesResponseWithId
+    # TODO: Handle 'response' of type ProfileView
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type UpdateProfileProfilesProfileIdPatchErrorBody
 ```
@@ -1617,7 +1617,7 @@ try:
     response = await async_client.profiles.update_profile_profiles_profile_id_patch(
         UUID("00000000-0000-0000-0000-000000000000"), ProfileUpdateRequest()
     )
-    # TODO: Handle 'response' of type ProfilesResponseWithId
+    # TODO: Handle 'response' of type ProfileView
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type UpdateProfileProfilesProfileIdPatchErrorBody
 ```
@@ -1644,7 +1644,7 @@ except ApiError as e:
 <dl>
 <dd>
 
-**OnSuccess**: <code>[ProfilesResponseWithId](browser_use/models/profiles_response_with_id.py)</code> -- Successful Response
+**OnSuccess**: <code>[ProfileView](browser_use/models/profile_view.py)</code> -- Successful Response
 
 **OnError**: <code>[ApiError](browser_use/core/exceptions.py)&#91;[UpdateProfileProfilesProfileIdPatchErrorBody](browser_use/errors/update_profile_profiles_profile_id_patch_error.py)&#93;</code>
 
@@ -1652,7 +1652,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 
 | Status | `error` is |
 | --- | --- |
-| 404 | <code>[Profiles404ErrorModel](browser_use/models/profiles404_error_model.py)</code> |
+| 404 | <code>[ProfileNotFoundError](browser_use/models/profile_not_found_error.py)</code> |
 | 422 | <code>[HttpValidationError](browser_use/models/http_validation_error.py)</code> |
 | anything unmapped | <code>[RawError](browser_use/core/results.py)</code> |
 
@@ -1831,7 +1831,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 | Status | `error` is |
 | --- | --- |
 | 400, 403, 404, 409, 429 | <code>[RawError](browser_use/core/results.py)</code> |
-| 402 | <code>[Runs402ErrorCreateRunRunsPost](browser_use/models/runs402_error_create_run_runs_post.py)</code> |
+| 402 | <code>[ApiKeySpendLimitError](browser_use/models/api_key_spend_limit_error.py)</code> |
 | 422 | <code>[HttpValidationError](browser_use/models/http_validation_error.py)</code> |
 | anything unmapped | <code>[RawError](browser_use/core/results.py)</code> |
 
@@ -2015,7 +2015,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def get_run_status_runs_run_id_status_get(run_id: UUID, *, request_options: RequestOptionsOrDict | None = None) -> RunsStatusResponse</code></summary>
+<summary><code>def get_run_status_runs_run_id_status_get(run_id: UUID, *, request_options: RequestOptionsOrDict | None = None) -> RunStatusResponse</code></summary>
 
 <dl>
 <dd>
@@ -2043,7 +2043,7 @@ fetch the full summary once.
 ```python
 try:
     response = client.runs.get_run_status_runs_run_id_status_get(UUID("00000000-0000-0000-0000-000000000000"))
-    # TODO: Handle 'response' of type RunsStatusResponse
+    # TODO: Handle 'response' of type RunStatusResponse
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type GetRunStatusRunsRunIdStatusGetErrorBody
 ```
@@ -2055,7 +2055,7 @@ try:
     response = await async_client.runs.get_run_status_runs_run_id_status_get(
         UUID("00000000-0000-0000-0000-000000000000")
     )
-    # TODO: Handle 'response' of type RunsStatusResponse
+    # TODO: Handle 'response' of type RunStatusResponse
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type GetRunStatusRunsRunIdStatusGetErrorBody
 ```
@@ -2081,7 +2081,7 @@ except ApiError as e:
 <dl>
 <dd>
 
-**OnSuccess**: <code>[RunsStatusResponse](browser_use/models/runs_status_response.py)</code> -- Successful Response
+**OnSuccess**: <code>[RunStatusResponse](browser_use/models/run_status_response.py)</code> -- Successful Response
 
 **OnError**: <code>[ApiError](browser_use/core/exceptions.py)&#91;[GetRunStatusRunsRunIdStatusGetErrorBody](browser_use/errors/get_run_status_runs_run_id_status_get_error.py)&#93;</code>
 
@@ -2277,7 +2277,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 > Source: [Sessions](browser_use/apis/sessions.py)
 
 <details>
-<summary><code>def cancel_queued_message_sessions_session_id_queue_message_id_delete(session_id: UUID, message_id: int, *, request_options: RequestOptionsOrDict | None = None) -> SessionsQueueResponse</code></summary>
+<summary><code>def cancel_queued_message_sessions_session_id_queue_message_id_delete(session_id: UUID, message_id: int, *, request_options: RequestOptionsOrDict | None = None) -> QueuedMessage</code></summary>
 
 <dl>
 <dd>
@@ -2304,7 +2304,7 @@ try:
     response = client.sessions.cancel_queued_message_sessions_session_id_queue_message_id_delete(
         UUID("00000000-0000-0000-0000-000000000000"), 1
     )
-    # TODO: Handle 'response' of type SessionsQueueResponse
+    # TODO: Handle 'response' of type QueuedMessage
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type CancelQueuedMessageSessionsSessionIdQueueMessageIdDeleteErrorBody
 ```
@@ -2316,7 +2316,7 @@ try:
     response = await async_client.sessions.cancel_queued_message_sessions_session_id_queue_message_id_delete(
         UUID("00000000-0000-0000-0000-000000000000"), 1
     )
-    # TODO: Handle 'response' of type SessionsQueueResponse
+    # TODO: Handle 'response' of type QueuedMessage
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type CancelQueuedMessageSessionsSessionIdQueueMessageIdDeleteErrorBody
 ```
@@ -2343,7 +2343,7 @@ except ApiError as e:
 <dl>
 <dd>
 
-**OnSuccess**: <code>[SessionsQueueResponse](browser_use/models/sessions_queue_response.py)</code> -- Successful Response
+**OnSuccess**: <code>[QueuedMessage](browser_use/models/queued_message.py)</code> -- Successful Response
 
 **OnError**: <code>[ApiError](browser_use/core/exceptions.py)&#91;[CancelQueuedMessageSessionsSessionIdQueueMessageIdDeleteErrorBody](browser_use/errors/cancel_queued_message_sessions_session_id_queue_message_id_delete_error.py)&#93;</code>
 
@@ -2364,7 +2364,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def create_session_share_sessions_session_id_share_post(session_id: UUID, *, request_options: RequestOptionsOrDict | None = None) -> SessionsShareResponse</code></summary>
+<summary><code>def create_session_share_sessions_session_id_share_post(session_id: UUID, *, request_options: RequestOptionsOrDict | None = None) -> SessionShareInfo</code></summary>
 
 <dl>
 <dd>
@@ -2393,7 +2393,7 @@ try:
     response = client.sessions.create_session_share_sessions_session_id_share_post(
         UUID("00000000-0000-0000-0000-000000000000")
     )
-    # TODO: Handle 'response' of type SessionsShareResponse
+    # TODO: Handle 'response' of type SessionShareInfo
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type CreateSessionShareSessionsSessionIdSharePostErrorBody
 ```
@@ -2405,7 +2405,7 @@ try:
     response = await async_client.sessions.create_session_share_sessions_session_id_share_post(
         UUID("00000000-0000-0000-0000-000000000000")
     )
-    # TODO: Handle 'response' of type SessionsShareResponse
+    # TODO: Handle 'response' of type SessionShareInfo
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type CreateSessionShareSessionsSessionIdSharePostErrorBody
 ```
@@ -2431,7 +2431,7 @@ except ApiError as e:
 <dl>
 <dd>
 
-**OnSuccess**: <code>[SessionsShareResponse](browser_use/models/sessions_share_response.py)</code> -- Successful Response
+**OnSuccess**: <code>[SessionShareInfo](browser_use/models/session_share_info.py)</code> -- Successful Response
 
 **OnError**: <code>[ApiError](browser_use/core/exceptions.py)&#91;[CreateSessionShareSessionsSessionIdSharePostErrorBody](browser_use/errors/create_session_share_sessions_session_id_share_post_error.py)&#93;</code>
 
@@ -2545,7 +2545,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def get_session_cost_sessions_session_id_cost_get(session_id: UUID, *, request_options: RequestOptionsOrDict | None = None) -> SessionsCostResponse</code></summary>
+<summary><code>def get_session_cost_sessions_session_id_cost_get(session_id: UUID, *, request_options: RequestOptionsOrDict | None = None) -> SessionCostResponse</code></summary>
 
 <dl>
 <dd>
@@ -2584,7 +2584,7 @@ try:
     response = client.sessions.get_session_cost_sessions_session_id_cost_get(
         UUID("00000000-0000-0000-0000-000000000000")
     )
-    # TODO: Handle 'response' of type SessionsCostResponse
+    # TODO: Handle 'response' of type SessionCostResponse
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type GetSessionCostSessionsSessionIdCostGetErrorBody
 ```
@@ -2596,7 +2596,7 @@ try:
     response = await async_client.sessions.get_session_cost_sessions_session_id_cost_get(
         UUID("00000000-0000-0000-0000-000000000000")
     )
-    # TODO: Handle 'response' of type SessionsCostResponse
+    # TODO: Handle 'response' of type SessionCostResponse
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type GetSessionCostSessionsSessionIdCostGetErrorBody
 ```
@@ -2622,7 +2622,7 @@ except ApiError as e:
 <dl>
 <dd>
 
-**OnSuccess**: <code>[SessionsCostResponse](browser_use/models/sessions_cost_response.py)</code> -- Successful Response
+**OnSuccess**: <code>[SessionCostResponse](browser_use/models/session_cost_response.py)</code> -- Successful Response
 
 **OnError**: <code>[ApiError](browser_use/core/exceptions.py)&#91;[GetSessionCostSessionsSessionIdCostGetErrorBody](browser_use/errors/get_session_cost_sessions_session_id_cost_get_error.py)&#93;</code>
 
@@ -2643,7 +2643,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def get_session_queue_message_sessions_session_id_queue_message_id_get(session_id: UUID, message_id: int, *, request_options: RequestOptionsOrDict | None = None) -> SessionsQueueResponse</code></summary>
+<summary><code>def get_session_queue_message_sessions_session_id_queue_message_id_get(session_id: UUID, message_id: int, *, request_options: RequestOptionsOrDict | None = None) -> QueuedMessage</code></summary>
 
 <dl>
 <dd>
@@ -2670,7 +2670,7 @@ try:
     response = client.sessions.get_session_queue_message_sessions_session_id_queue_message_id_get(
         UUID("00000000-0000-0000-0000-000000000000"), 1
     )
-    # TODO: Handle 'response' of type SessionsQueueResponse
+    # TODO: Handle 'response' of type QueuedMessage
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type GetSessionQueueMessageSessionsSessionIdQueueMessageIdGetErrorBody
 ```
@@ -2682,7 +2682,7 @@ try:
     response = await async_client.sessions.get_session_queue_message_sessions_session_id_queue_message_id_get(
         UUID("00000000-0000-0000-0000-000000000000"), 1
     )
-    # TODO: Handle 'response' of type SessionsQueueResponse
+    # TODO: Handle 'response' of type QueuedMessage
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type GetSessionQueueMessageSessionsSessionIdQueueMessageIdGetErrorBody
 ```
@@ -2709,7 +2709,7 @@ except ApiError as e:
 <dl>
 <dd>
 
-**OnSuccess**: <code>[SessionsQueueResponse](browser_use/models/sessions_queue_response.py)</code> -- Successful Response
+**OnSuccess**: <code>[QueuedMessage](browser_use/models/queued_message.py)</code> -- Successful Response
 
 **OnError**: <code>[ApiError](browser_use/core/exceptions.py)&#91;[GetSessionQueueMessageSessionsSessionIdQueueMessageIdGetErrorBody](browser_use/errors/get_session_queue_message_sessions_session_id_queue_message_id_get_error.py)&#93;</code>
 
@@ -2730,7 +2730,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def get_session_sessions_session_id_get(session_id: UUID, *, request_options: RequestOptionsOrDict | None = None) -> SessionsResponseWithSessionId</code></summary>
+<summary><code>def get_session_sessions_session_id_get(session_id: UUID, *, request_options: RequestOptionsOrDict | None = None) -> SessionInfo</code></summary>
 
 <dl>
 <dd>
@@ -2758,7 +2758,7 @@ heavy result/token fields.
 ```python
 try:
     response = client.sessions.get_session_sessions_session_id_get(UUID("00000000-0000-0000-0000-000000000000"))
-    # TODO: Handle 'response' of type SessionsResponseWithSessionId
+    # TODO: Handle 'response' of type SessionInfo
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type GetSessionSessionsSessionIdGetErrorBody
 ```
@@ -2770,7 +2770,7 @@ try:
     response = await async_client.sessions.get_session_sessions_session_id_get(
         UUID("00000000-0000-0000-0000-000000000000")
     )
-    # TODO: Handle 'response' of type SessionsResponseWithSessionId
+    # TODO: Handle 'response' of type SessionInfo
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type GetSessionSessionsSessionIdGetErrorBody
 ```
@@ -2796,7 +2796,7 @@ except ApiError as e:
 <dl>
 <dd>
 
-**OnSuccess**: <code>[SessionsResponseWithSessionId](browser_use/models/sessions_response_with_session_id.py)</code> -- Successful Response
+**OnSuccess**: <code>[SessionInfo](browser_use/models/session_info.py)</code> -- Successful Response
 
 **OnError**: <code>[ApiError](browser_use/core/exceptions.py)&#91;[GetSessionSessionsSessionIdGetErrorBody](browser_use/errors/get_session_sessions_session_id_get_error.py)&#93;</code>
 
@@ -3006,7 +3006,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def list_sessions_sessions_get(*, limit: int | None = 20, cursor: str | None = None, request_options: RequestOptionsOrDict | None = None) -> SessionsResponse</code></summary>
+<summary><code>def list_sessions_sessions_get(*, limit: int | None = 20, cursor: str | None = None, request_options: RequestOptionsOrDict | None = None) -> SessionListResponse</code></summary>
 
 <dl>
 <dd>
@@ -3043,7 +3043,7 @@ projects with many sessions.
 ```python
 try:
     response = client.sessions.list_sessions_sessions_get()
-    # TODO: Handle 'response' of type SessionsResponse
+    # TODO: Handle 'response' of type SessionListResponse
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type ListSessionsSessionsGetErrorBody
 ```
@@ -3053,7 +3053,7 @@ except ApiError as e:
 ```python
 try:
     response = await async_client.sessions.list_sessions_sessions_get()
-    # TODO: Handle 'response' of type SessionsResponse
+    # TODO: Handle 'response' of type SessionListResponse
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type ListSessionsSessionsGetErrorBody
 ```
@@ -3080,7 +3080,7 @@ except ApiError as e:
 <dl>
 <dd>
 
-**OnSuccess**: <code>[SessionsResponse](browser_use/models/sessions_response.py)</code> -- Successful Response
+**OnSuccess**: <code>[SessionListResponse](browser_use/models/session_list_response.py)</code> -- Successful Response
 
 **OnError**: <code>[ApiError](browser_use/core/exceptions.py)&#91;[ListSessionsSessionsGetErrorBody](browser_use/errors/list_sessions_sessions_get_error.py)&#93;</code>
 
@@ -3189,7 +3189,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def queue_session_message_sessions_session_id_queue_post(session_id: UUID, body: QueueMessageRequest | QueueMessageRequestDict, *, x_v4_queue_deduplicate: str | None = None, request_options: RequestOptionsOrDict | None = None) -> SessionsQueueResponse</code></summary>
+<summary><code>def queue_session_message_sessions_session_id_queue_post(session_id: UUID, body: QueueMessageRequest | QueueMessageRequestDict, *, x_v4_queue_deduplicate: str | None = None, request_options: RequestOptionsOrDict | None = None) -> QueuedMessage</code></summary>
 
 <dl>
 <dd>
@@ -3220,7 +3220,7 @@ try:
     response = client.sessions.queue_session_message_sessions_session_id_queue_post(
         UUID("00000000-0000-0000-0000-000000000000"), QueueMessageRequest(text="some example string")
     )
-    # TODO: Handle 'response' of type SessionsQueueResponse
+    # TODO: Handle 'response' of type QueuedMessage
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type QueueSessionMessageSessionsSessionIdQueuePostErrorBody
 ```
@@ -3232,7 +3232,7 @@ try:
     response = await async_client.sessions.queue_session_message_sessions_session_id_queue_post(
         UUID("00000000-0000-0000-0000-000000000000"), QueueMessageRequest(text="some example string")
     )
-    # TODO: Handle 'response' of type SessionsQueueResponse
+    # TODO: Handle 'response' of type QueuedMessage
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type QueueSessionMessageSessionsSessionIdQueuePostErrorBody
 ```
@@ -3260,7 +3260,7 @@ except ApiError as e:
 <dl>
 <dd>
 
-**OnSuccess**: <code>[SessionsQueueResponse](browser_use/models/sessions_queue_response.py)</code> -- Successful Response
+**OnSuccess**: <code>[QueuedMessage](browser_use/models/queued_message.py)</code> -- Successful Response
 
 **OnError**: <code>[ApiError](browser_use/core/exceptions.py)&#91;[QueueSessionMessageSessionsSessionIdQueuePostErrorBody](browser_use/errors/queue_session_message_sessions_session_id_queue_post_error.py)&#93;</code>
 
@@ -3268,7 +3268,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 
 | Status | `error` is |
 | --- | --- |
-| 402 | <code>[SessionsQueue402ErrorQueueSessionMessageSessionsSessionIdQueuePost](browser_use/models/sessions_queue402_error_queue_session_message_sessions_session_id_queue_post.py)</code> |
+| 402 | <code>[ApiKeySpendLimitError](browser_use/models/api_key_spend_limit_error.py)</code> |
 | 403, 404, 429 | <code>[RawError](browser_use/core/results.py)</code> |
 | 422 | <code>[HttpValidationError](browser_use/models/http_validation_error.py)</code> |
 | anything unmapped | <code>[RawError](browser_use/core/results.py)</code> |
@@ -3369,7 +3369,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def update_session_sessions_session_id_patch(session_id: UUID, body: SessionUpdateRequest | SessionUpdateRequestDict, *, request_options: RequestOptionsOrDict | None = None) -> SessionsResponseWithSessionId</code></summary>
+<summary><code>def update_session_sessions_session_id_patch(session_id: UUID, body: SessionUpdateRequest | SessionUpdateRequestDict, *, request_options: RequestOptionsOrDict | None = None) -> SessionInfo</code></summary>
 
 <dl>
 <dd>
@@ -3402,7 +3402,7 @@ try:
     response = client.sessions.update_session_sessions_session_id_patch(
         UUID("00000000-0000-0000-0000-000000000000"), SessionUpdateRequest()
     )
-    # TODO: Handle 'response' of type SessionsResponseWithSessionId
+    # TODO: Handle 'response' of type SessionInfo
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type UpdateSessionSessionsSessionIdPatchErrorBody
 ```
@@ -3414,7 +3414,7 @@ try:
     response = await async_client.sessions.update_session_sessions_session_id_patch(
         UUID("00000000-0000-0000-0000-000000000000"), SessionUpdateRequest()
     )
-    # TODO: Handle 'response' of type SessionsResponseWithSessionId
+    # TODO: Handle 'response' of type SessionInfo
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type UpdateSessionSessionsSessionIdPatchErrorBody
 ```
@@ -3441,7 +3441,7 @@ except ApiError as e:
 <dl>
 <dd>
 
-**OnSuccess**: <code>[SessionsResponseWithSessionId](browser_use/models/sessions_response_with_session_id.py)</code> -- Successful Response
+**OnSuccess**: <code>[SessionInfo](browser_use/models/session_info.py)</code> -- Successful Response
 
 **OnError**: <code>[ApiError](browser_use/core/exceptions.py)&#91;[UpdateSessionSessionsSessionIdPatchErrorBody](browser_use/errors/update_session_sessions_session_id_patch_error.py)&#93;</code>
 
@@ -3462,7 +3462,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def update_session_share_sessions_session_id_share_put(session_id: UUID, body: SessionShareUpdateRequest | SessionShareUpdateRequestDict, *, request_options: RequestOptionsOrDict | None = None) -> SessionsShareResponse</code></summary>
+<summary><code>def update_session_share_sessions_session_id_share_put(session_id: UUID, body: SessionShareUpdateRequest | SessionShareUpdateRequestDict, *, request_options: RequestOptionsOrDict | None = None) -> SessionShareInfo</code></summary>
 
 <dl>
 <dd>
@@ -3489,7 +3489,7 @@ try:
     response = client.sessions.update_session_share_sessions_session_id_share_put(
         UUID("00000000-0000-0000-0000-000000000000"), SessionShareUpdateRequest(is_active=True)
     )
-    # TODO: Handle 'response' of type SessionsShareResponse
+    # TODO: Handle 'response' of type SessionShareInfo
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type UpdateSessionShareSessionsSessionIdSharePutErrorBody
 ```
@@ -3501,7 +3501,7 @@ try:
     response = await async_client.sessions.update_session_share_sessions_session_id_share_put(
         UUID("00000000-0000-0000-0000-000000000000"), SessionShareUpdateRequest(is_active=True)
     )
-    # TODO: Handle 'response' of type SessionsShareResponse
+    # TODO: Handle 'response' of type SessionShareInfo
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type UpdateSessionShareSessionsSessionIdSharePutErrorBody
 ```
@@ -3528,7 +3528,7 @@ except ApiError as e:
 <dl>
 <dd>
 
-**OnSuccess**: <code>[SessionsShareResponse](browser_use/models/sessions_share_response.py)</code> -- Successful Response
+**OnSuccess**: <code>[SessionShareInfo](browser_use/models/session_share_info.py)</code> -- Successful Response
 
 **OnError**: <code>[ApiError](browser_use/core/exceptions.py)&#91;[UpdateSessionShareSessionsSessionIdSharePutErrorBody](browser_use/errors/update_session_share_sessions_session_id_share_put_error.py)&#93;</code>
 
@@ -3553,7 +3553,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 > Source: [Wallets](browser_use/apis/wallets.py)
 
 <details>
-<summary><code>def get_stripe_link_status_stripe_link_get(*, request_options: RequestOptionsOrDict | None = None) -> StripeLinkResponse</code></summary>
+<summary><code>def get_stripe_link_status_stripe_link_get(*, request_options: RequestOptionsOrDict | None = None) -> StripeLinkStatusResponse</code></summary>
 
 <dl>
 <dd>
@@ -3582,7 +3582,7 @@ which is validated again there against this same project.
 ```python
 try:
     response = client.wallets.get_stripe_link_status_stripe_link_get()
-    # TODO: Handle 'response' of type StripeLinkResponse
+    # TODO: Handle 'response' of type StripeLinkStatusResponse
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type GetStripeLinkStatusStripeLinkGetErrorBody
 ```
@@ -3592,7 +3592,7 @@ except ApiError as e:
 ```python
 try:
     response = await async_client.wallets.get_stripe_link_status_stripe_link_get()
-    # TODO: Handle 'response' of type StripeLinkResponse
+    # TODO: Handle 'response' of type StripeLinkStatusResponse
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type GetStripeLinkStatusStripeLinkGetErrorBody
 ```
@@ -3617,7 +3617,7 @@ except ApiError as e:
 <dl>
 <dd>
 
-**OnSuccess**: <code>[StripeLinkResponse](browser_use/models/stripe_link_response.py)</code> -- Successful Response
+**OnSuccess**: <code>[StripeLinkStatusResponse](browser_use/models/stripe_link_status_response.py)</code> -- Successful Response
 
 **OnError**: <code>[ApiError](browser_use/core/exceptions.py)&#91;[GetStripeLinkStatusStripeLinkGetErrorBody](browser_use/errors/get_stripe_link_status_stripe_link_get_error.py)&#93;</code>
 
@@ -4143,7 +4143,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def list_workspace_files_workspaces_workspace_id_files_get(workspace_id: UUID, *, prefix: str | None = None, limit: int | None = 50, cursor: str | None = None, include_urls: bool | None = False, content_disposition: ContentdispositionOrStr | None = None, request_options: RequestOptionsOrDict | None = None) -> WorkspaceFileListResponse</code></summary>
+<summary><code>def list_workspace_files_workspaces_workspace_id_files_get(workspace_id: UUID, *, prefix: str | None = "", limit: int | None = 50, cursor: str | None = None, include_urls: bool | None = False, content_disposition: ContentdispositionOrStr | None = None, request_options: RequestOptionsOrDict | None = None) -> WorkspaceFileListResponse</code></summary>
 
 <dl>
 <dd>
@@ -4198,7 +4198,7 @@ except ApiError as e:
 | Name | Type | Description |
 | --- | --- | --- |
 | <code>workspace_id</code> | <code>UUID</code> | Value sent with the request. |
-| <code>prefix</code> | <code>str \| None</code> | Value sent with the request.<br>**Default**: <code>None</code> |
+| <code>prefix</code> | <code>str \| None</code> | Value sent with the request.<br>**Default**: <code>""</code> |
 | <code>limit</code> | <code>int \| None</code> | Value sent with the request.<br>**Default**: <code>50</code> |
 | <code>cursor</code> | <code>str \| None</code> | Value sent with the request.<br>**Default**: <code>None</code> |
 | <code>include_urls</code> | <code>bool \| None</code> | Value sent with the request.<br>**Default**: <code>False</code> |

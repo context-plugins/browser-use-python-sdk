@@ -6,6 +6,6 @@ from pydantic import Field
 
 from ...core import Unknown
 
-MaxCostUsd: TypeAlias = Annotated[str | float | Unknown, Field(union_mode="left_to_right")]
+Location: TypeAlias = Annotated[str | int | Unknown, Field(union_mode="left_to_right")]
 
-MaxCostUsdDict: TypeAlias = str | float
+LocationDict: TypeAlias = str | int

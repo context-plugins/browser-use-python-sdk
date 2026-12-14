@@ -13,14 +13,14 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Signature**: `def cancel_queued_message_sessions_session_id_queue_message_id_delete(session_id: UUID, message_id: int, *, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `session_id`, `message_id`
 - **Params**: `session_id` — path · `message_id` — path
-- **Returns (parsed)**: `SessionsQueueResponse`
-- **Returns (raw)**: `ApiResult[SessionsQueueResponse, CancelQueuedMessageSessionsSessionIdQueueMessageIdDeleteErrorBody]`
+- **Returns (parsed)**: `QueuedMessage`
+- **Returns (raw)**: `ApiResult[QueuedMessage, CancelQueuedMessageSessionsSessionIdQueueMessageIdDeleteErrorBody]`
 - **Error**: `CancelQueuedMessageSessionsSessionIdQueueMessageIdDeleteErrorBody` — **Case A (typed)**
 - **Error arms**: `HttpValidationError` [422] · `RawError` [403, 404, 409, anything unmapped]
 
 | Type | Source |
 | --- | --- |
-| `SessionsQueueResponse` | `browser_use/models/sessions_queue_response.py` |
+| `QueuedMessage` | `browser_use/models/queued_message.py` |
 | `CancelQueuedMessageSessionsSessionIdQueueMessageIdDeleteErrorBody` | `browser_use/errors/cancel_queued_message_sessions_session_id_queue_message_id_delete_error.py` |
 | `HttpValidationError` | `browser_use/models/http_validation_error.py` |
 
@@ -31,14 +31,14 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Signature**: `def create_session_share_sessions_session_id_share_post(session_id: UUID, *, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `session_id`
 - **Params**: `session_id` — path
-- **Returns (parsed)**: `SessionsShareResponse`
-- **Returns (raw)**: `ApiResult[SessionsShareResponse, CreateSessionShareSessionsSessionIdSharePostErrorBody]`
+- **Returns (parsed)**: `SessionShareInfo`
+- **Returns (raw)**: `ApiResult[SessionShareInfo, CreateSessionShareSessionsSessionIdSharePostErrorBody]`
 - **Error**: `CreateSessionShareSessionsSessionIdSharePostErrorBody` — **Case A (typed)**
 - **Error arms**: `HttpValidationError` [422] · `RawError` [403, 404, anything unmapped]
 
 | Type | Source |
 | --- | --- |
-| `SessionsShareResponse` | `browser_use/models/sessions_share_response.py` |
+| `SessionShareInfo` | `browser_use/models/session_share_info.py` |
 | `CreateSessionShareSessionsSessionIdSharePostErrorBody` | `browser_use/errors/create_session_share_sessions_session_id_share_post_error.py` |
 | `HttpValidationError` | `browser_use/models/http_validation_error.py` |
 
@@ -66,14 +66,14 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Signature**: `def get_session_cost_sessions_session_id_cost_get(session_id: UUID, *, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `session_id`
 - **Params**: `session_id` — path
-- **Returns (parsed)**: `SessionsCostResponse`
-- **Returns (raw)**: `ApiResult[SessionsCostResponse, GetSessionCostSessionsSessionIdCostGetErrorBody]`
+- **Returns (parsed)**: `SessionCostResponse`
+- **Returns (raw)**: `ApiResult[SessionCostResponse, GetSessionCostSessionsSessionIdCostGetErrorBody]`
 - **Error**: `GetSessionCostSessionsSessionIdCostGetErrorBody` — **Case A (typed)**
 - **Error arms**: `HttpValidationError` [422] · `RawError` [403, 404, anything unmapped]
 
 | Type | Source |
 | --- | --- |
-| `SessionsCostResponse` | `browser_use/models/sessions_cost_response.py` |
+| `SessionCostResponse` | `browser_use/models/session_cost_response.py` |
 | `GetSessionCostSessionsSessionIdCostGetErrorBody` | `browser_use/errors/get_session_cost_sessions_session_id_cost_get_error.py` |
 | `HttpValidationError` | `browser_use/models/http_validation_error.py` |
 
@@ -84,14 +84,14 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Signature**: `def get_session_queue_message_sessions_session_id_queue_message_id_get(session_id: UUID, message_id: int, *, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `session_id`, `message_id`
 - **Params**: `session_id` — path · `message_id` — path
-- **Returns (parsed)**: `SessionsQueueResponse`
-- **Returns (raw)**: `ApiResult[SessionsQueueResponse, GetSessionQueueMessageSessionsSessionIdQueueMessageIdGetErrorBody]`
+- **Returns (parsed)**: `QueuedMessage`
+- **Returns (raw)**: `ApiResult[QueuedMessage, GetSessionQueueMessageSessionsSessionIdQueueMessageIdGetErrorBody]`
 - **Error**: `GetSessionQueueMessageSessionsSessionIdQueueMessageIdGetErrorBody` — **Case A (typed)**
 - **Error arms**: `HttpValidationError` [422] · `RawError` [403, 404, anything unmapped]
 
 | Type | Source |
 | --- | --- |
-| `SessionsQueueResponse` | `browser_use/models/sessions_queue_response.py` |
+| `QueuedMessage` | `browser_use/models/queued_message.py` |
 | `GetSessionQueueMessageSessionsSessionIdQueueMessageIdGetErrorBody` | `browser_use/errors/get_session_queue_message_sessions_session_id_queue_message_id_get_error.py` |
 | `HttpValidationError` | `browser_use/models/http_validation_error.py` |
 
@@ -102,14 +102,14 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Signature**: `def get_session_sessions_session_id_get(session_id: UUID, *, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `session_id`
 - **Params**: `session_id` — path
-- **Returns (parsed)**: `SessionsResponseWithSessionId`
-- **Returns (raw)**: `ApiResult[SessionsResponseWithSessionId, GetSessionSessionsSessionIdGetErrorBody]`
+- **Returns (parsed)**: `SessionInfo`
+- **Returns (raw)**: `ApiResult[SessionInfo, GetSessionSessionsSessionIdGetErrorBody]`
 - **Error**: `GetSessionSessionsSessionIdGetErrorBody` — **Case A (typed)**
 - **Error arms**: `HttpValidationError` [422] · `RawError` [403, 404, anything unmapped]
 
 | Type | Source |
 | --- | --- |
-| `SessionsResponseWithSessionId` | `browser_use/models/sessions_response_with_session_id.py` |
+| `SessionInfo` | `browser_use/models/session_info.py` |
 | `GetSessionSessionsSessionIdGetErrorBody` | `browser_use/errors/get_session_sessions_session_id_get_error.py` |
 | `HttpValidationError` | `browser_use/models/http_validation_error.py` |
 
@@ -155,14 +155,14 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Auth**: `api_key_header`
 - **Signature**: `def list_sessions_sessions_get(*, limit: int | None = 20, cursor: str | None = None, request_options: RequestOptionsOrDict | None = None)`
 - **Params**: `limit` — query · `cursor` — query
-- **Returns (parsed)**: `SessionsResponse`
-- **Returns (raw)**: `ApiResult[SessionsResponse, ListSessionsSessionsGetErrorBody]`
+- **Returns (parsed)**: `SessionListResponse`
+- **Returns (raw)**: `ApiResult[SessionListResponse, ListSessionsSessionsGetErrorBody]`
 - **Error**: `ListSessionsSessionsGetErrorBody` — **Case A (typed)**
 - **Error arms**: `HttpValidationError` [422] · `RawError` [400, 403, anything unmapped]
 
 | Type | Source |
 | --- | --- |
-| `SessionsResponse` | `browser_use/models/sessions_response.py` |
+| `SessionListResponse` | `browser_use/models/session_list_response.py` |
 | `ListSessionsSessionsGetErrorBody` | `browser_use/errors/list_sessions_sessions_get_error.py` |
 | `HttpValidationError` | `browser_use/models/http_validation_error.py` |
 
@@ -190,18 +190,18 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Signature**: `def queue_session_message_sessions_session_id_queue_post(session_id: UUID, body: QueueMessageRequest | QueueMessageRequestDict, *, x_v4_queue_deduplicate: str | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `session_id`, `body`
 - **Params**: `session_id` — path · `x_v4_queue_deduplicate` — header `X-V4-Queue-Deduplicate` · `body` — JSON body
-- **Returns (parsed)**: `SessionsQueueResponse`
-- **Returns (raw)**: `ApiResult[SessionsQueueResponse, QueueSessionMessageSessionsSessionIdQueuePostErrorBody]`
+- **Returns (parsed)**: `QueuedMessage`
+- **Returns (raw)**: `ApiResult[QueuedMessage, QueueSessionMessageSessionsSessionIdQueuePostErrorBody]`
 - **Error**: `QueueSessionMessageSessionsSessionIdQueuePostErrorBody` — **Case A (typed)**
-- **Error arms**: `SessionsQueue402ErrorQueueSessionMessageSessionsSessionIdQueuePost` [402] · `HttpValidationError` [422] · `RawError` [403, 404, 429, anything unmapped]
+- **Error arms**: `ApiKeySpendLimitError` [402] · `HttpValidationError` [422] · `RawError` [403, 404, 429, anything unmapped]
 
 | Type | Source |
 | --- | --- |
 | `QueueMessageRequest` | `browser_use/models/queue_message_request.py` |
 | `QueueMessageRequestDict` | `browser_use/models/queue_message_request.py` |
-| `SessionsQueueResponse` | `browser_use/models/sessions_queue_response.py` |
+| `QueuedMessage` | `browser_use/models/queued_message.py` |
 | `QueueSessionMessageSessionsSessionIdQueuePostErrorBody` | `browser_use/errors/queue_session_message_sessions_session_id_queue_post_error.py` |
-| `SessionsQueue402ErrorQueueSessionMessageSessionsSessionIdQueuePost` | `browser_use/models/sessions_queue402_error_queue_session_message_sessions_session_id_queue_post.py` |
+| `ApiKeySpendLimitError` | `browser_use/models/api_key_spend_limit_error.py` |
 | `HttpValidationError` | `browser_use/models/http_validation_error.py` |
 
 ### client.sessions.update_session_cost_cap_sessions_session_id_cost_cap_patch
@@ -231,8 +231,8 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Signature**: `def update_session_sessions_session_id_patch(session_id: UUID, body: SessionUpdateRequest | SessionUpdateRequestDict, *, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `session_id`, `body`
 - **Params**: `session_id` — path · `body` — JSON body
-- **Returns (parsed)**: `SessionsResponseWithSessionId`
-- **Returns (raw)**: `ApiResult[SessionsResponseWithSessionId, UpdateSessionSessionsSessionIdPatchErrorBody]`
+- **Returns (parsed)**: `SessionInfo`
+- **Returns (raw)**: `ApiResult[SessionInfo, UpdateSessionSessionsSessionIdPatchErrorBody]`
 - **Error**: `UpdateSessionSessionsSessionIdPatchErrorBody` — **Case A (typed)**
 - **Error arms**: `HttpValidationError` [422] · `RawError` [403, 404, anything unmapped]
 
@@ -240,7 +240,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 | --- | --- |
 | `SessionUpdateRequest` | `browser_use/models/session_update_request.py` |
 | `SessionUpdateRequestDict` | `browser_use/models/session_update_request.py` |
-| `SessionsResponseWithSessionId` | `browser_use/models/sessions_response_with_session_id.py` |
+| `SessionInfo` | `browser_use/models/session_info.py` |
 | `UpdateSessionSessionsSessionIdPatchErrorBody` | `browser_use/errors/update_session_sessions_session_id_patch_error.py` |
 | `HttpValidationError` | `browser_use/models/http_validation_error.py` |
 
@@ -251,8 +251,8 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Signature**: `def update_session_share_sessions_session_id_share_put(session_id: UUID, body: SessionShareUpdateRequest | SessionShareUpdateRequestDict, *, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `session_id`, `body`
 - **Params**: `session_id` — path · `body` — JSON body
-- **Returns (parsed)**: `SessionsShareResponse`
-- **Returns (raw)**: `ApiResult[SessionsShareResponse, UpdateSessionShareSessionsSessionIdSharePutErrorBody]`
+- **Returns (parsed)**: `SessionShareInfo`
+- **Returns (raw)**: `ApiResult[SessionShareInfo, UpdateSessionShareSessionsSessionIdSharePutErrorBody]`
 - **Error**: `UpdateSessionShareSessionsSessionIdSharePutErrorBody` — **Case A (typed)**
 - **Error arms**: `HttpValidationError` [422] · `RawError` [403, 404, anything unmapped]
 
@@ -260,7 +260,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 | --- | --- |
 | `SessionShareUpdateRequest` | `browser_use/models/session_share_update_request.py` |
 | `SessionShareUpdateRequestDict` | `browser_use/models/session_share_update_request.py` |
-| `SessionsShareResponse` | `browser_use/models/sessions_share_response.py` |
+| `SessionShareInfo` | `browser_use/models/session_share_info.py` |
 | `UpdateSessionShareSessionsSessionIdSharePutErrorBody` | `browser_use/errors/update_session_share_sessions_session_id_share_put_error.py` |
 | `HttpValidationError` | `browser_use/models/http_validation_error.py` |
 

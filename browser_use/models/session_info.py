@@ -6,7 +6,7 @@ from pydantic import Field
 from typing_extensions import TypedDict
 
 from ..core import RFC3339DateTime, SdkBaseModel
-from .enums.status import StatusOrStr
+from .enums.status_session_info import StatusSessionInfoOrStr
 
 
 class SessionInfo(SdkBaseModel):
@@ -20,7 +20,7 @@ class SessionInfo(SdkBaseModel):
     latest_run_id: UUID = Field(alias="latestRunId")
     task: str
     title: str
-    status: StatusOrStr
+    status: StatusSessionInfoOrStr
     created_at: RFC3339DateTime = Field(alias="createdAt")
     updated_at: RFC3339DateTime = Field(alias="updatedAt")
 
@@ -31,6 +31,6 @@ class SessionInfoDict(TypedDict):
     latest_run_id: UUID
     task: str
     title: str
-    status: StatusOrStr
+    status: StatusSessionInfoOrStr
     created_at: RFC3339DateTime
     updated_at: RFC3339DateTime

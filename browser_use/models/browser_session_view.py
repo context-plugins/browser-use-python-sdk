@@ -7,7 +7,7 @@ from typing_extensions import NotRequired, TypedDict
 
 from ..core import UNSET, Optional, RFC3339DateTime, SdkBaseModel
 from .browser_extension_view import BrowserExtensionView, BrowserExtensionViewDict
-from .enums.browser_session_status2 import BrowserSessionStatus2OrStr
+from .enums.browser_session_status_variant_zmmawc import BrowserSessionStatusVariantZmmawcOrStr
 
 
 class BrowserSessionView(SdkBaseModel):
@@ -16,7 +16,9 @@ class BrowserSessionView(SdkBaseModel):
     id: UUID
     """Unique identifier for the session"""
 
-    status: BrowserSessionStatus2OrStr
+    status: BrowserSessionStatusVariantZmmawcOrStr
+    """Current status of the session (active/stopped)"""
+
     live_url: Optional[str] = Field(default=UNSET, alias="liveUrl")
     """URL where the browser can be viewed live in real-time"""
 
@@ -63,7 +65,7 @@ class BrowserSessionView(SdkBaseModel):
 
 class BrowserSessionViewDict(TypedDict):
     id: UUID
-    status: BrowserSessionStatus2OrStr
+    status: BrowserSessionStatusVariantZmmawcOrStr
     live_url: NotRequired[str]
     cdp_url: NotRequired[str]
     timeout_at: RFC3339DateTime

@@ -172,19 +172,19 @@ try:
 except ApiError as e:
     # Case A — typed error: e.error is CreateBrowserSessionBrowsersPostErrorBody.
     match e.error:
-        case Browsers402ErrorCreateBrowserSessionBrowsersPost():
+        case ApiKeySpendLimitError():
             # Handle 402.
             print(e.status_code, e.error)
-        case Browsers403ErrorCreateBrowserSessionBrowsersPost():
+        case SessionTimeoutLimitExceededError():
             # Handle 403.
             print(e.status_code, e.error)
-        case Browsers404ErrorModel():
+        case ProfileNotFoundError():
             # Handle 404.
             print(e.status_code, e.error)
         case ValidationError():
             # Handle 422.
             print(e.status_code, e.error)
-        case Browsers429ErrorCreateBrowserSessionBrowsersPost():
+        case TooManyConcurrentActiveSessionsError():
             # Handle 429.
             print(e.status_code, e.error)
         case RawError():
@@ -255,14 +255,15 @@ Sub-pages chunk per `###` block: each block is self-contained given the table ab
 
 | Group | Count | Directory (module = `<type_name>.py`) |
 | --- | --- | --- |
-| Models (`SdkBaseModel` pydantic classes) | 112 | `browser_use/models/` |
-| Enums (`Enum` over `str`) — Python member names + wire values | 11 | `browser_use/models/enums/` |
-| Unions (plain) — `TypeAlias` over the arms | 4 | `browser_use/models/unions/` |
+| Models (`SdkBaseModel` pydantic classes) | 77 | `browser_use/models/` |
+| Enums (`Enum` over `str`) — Python member names + wire values | 12 | `browser_use/models/enums/` |
+| Unions (discriminated) — `TypeAlias` over the arms, tagged via `WireDiscriminator(…)` | 1 | `browser_use/models/unions/` |
+| Unions (plain) — `TypeAlias` over the arms | 3 | `browser_use/models/unions/` |
 | Error aliases (one per Case A operation) | 50 | `browser_use/errors/` |
 
 Conventions: a model is a `SdkBaseModel` (pydantic) class; a field whose wire name differs from its Python name carries it as `Field(alias=…)` (`available_cents` ↔ `"availableCents"`) — read the alias off the field rather than deriving it. An omittable field is annotated `Optional[T]` and defaults to `UNSET`, and one that may also be explicitly null is `OptionalNullable[T]`; both come from `core` and neither is `typing.Optional` — there is no `None` arm unless the spec declared the property nullable, so passing `None` to the first is a type error rather than a value that serializes.
 
-Every model, enum and union also has an **input companion**, exported beside it from the same package (`ApiKeySpendLimitDetail` ↔ `ApiKeySpendLimitDetailDict`). Wherever a signature names the companion you may pass either the model instance or a plain dict with the same keys, whichever reads better at the call site. An enum is a real `Enum` subclass over `str`; its companion is spelled `<Name>OrStr` or `<Name>OrInt` (`BrowserSessionStatus` ↔ `BrowserSessionStatusOrStr`) and additionally accepts a wire value this SDK version does not know. A union is a `TypeAlias` over its arms, ending in `Unknown`: a value this SDK version does not know, kept as it arrived in `.root` and sent back unchanged. An untagged one takes the first arm, in the order listed, that accepts the value.
+Every model, enum and union also has an **input companion**, exported beside it from the same package (`ApiKeySpendLimitDetail` ↔ `ApiKeySpendLimitDetailDict`). Wherever a signature names the companion you may pass either the model instance or a plain dict with the same keys, whichever reads better at the call site. An enum is a real `Enum` subclass over `str`; its companion is spelled `<Name>OrStr` or `<Name>OrInt` (`BrowserSessionStatus` ↔ `BrowserSessionStatusOrStr`) and additionally accepts a wire value this SDK version does not know. A union is a `TypeAlias` over its arms, ending in `Unknown`: a value this SDK version does not know, kept as it arrived in `.root` and sent back unchanged. A discriminated one names the wire key its arms are told apart by, so build the arm you mean and the union supplies the tag for any arm whose own schema does not declare it; only a tag it does not list becomes `Unknown`. An untagged one takes the first arm, in the order listed, that accepts the value.
 
 Import paths by content type (`from <package> import <Name>`):
 

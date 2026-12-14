@@ -7,7 +7,7 @@ from typing_extensions import NotRequired, TypedDict
 
 from ..core import UNSET, Optional, RFC3339DateTime, SdkBaseModel
 from .enums.mode import ModeOrStr
-from .enums.status1 import Status1OrStr
+from .enums.status_browser_use_public_api_v4_sessions_api import StatusBrowserUsePublicApiV4SessionsApiOrStr
 
 
 class QueuedMessage(SdkBaseModel):
@@ -17,7 +17,7 @@ class QueuedMessage(SdkBaseModel):
     session_id: UUID = Field(alias="sessionId")
     run_id: UUID = Field(alias="runId")
     mode: ModeOrStr
-    status: Status1OrStr
+    status: StatusBrowserUsePublicApiV4SessionsApiOrStr
     text: str
     attached_file_ids: Optional[list[UUID]] = Field(default=UNSET, alias="attachedFileIds")
     created_at: RFC3339DateTime = Field(alias="createdAt")
@@ -28,7 +28,7 @@ class QueuedMessageDict(TypedDict):
     session_id: UUID
     run_id: UUID
     mode: ModeOrStr
-    status: Status1OrStr
+    status: StatusBrowserUsePublicApiV4SessionsApiOrStr
     text: str
     attached_file_ids: NotRequired[list[UUID]]
     created_at: RFC3339DateTime

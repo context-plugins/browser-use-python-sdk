@@ -4,13 +4,11 @@ from dataclasses import dataclass
 from typing import Final, TypeAlias
 
 from ..core import ErrorMapper, RawError, decode_json
+from ..models.api_key_spend_limit_error import ApiKeySpendLimitError
 from ..models.http_validation_error import HttpValidationError
-from ..models.sessions_queue402_error_queue_session_message_sessions_session_id_queue_post import (
-    SessionsQueue402ErrorQueueSessionMessageSessionsSessionIdQueuePost,
-)
 
 QueueSessionMessageSessionsSessionIdQueuePostErrorBody: TypeAlias = (
-    SessionsQueue402ErrorQueueSessionMessageSessionsSessionIdQueuePost | HttpValidationError | RawError
+    ApiKeySpendLimitError | HttpValidationError | RawError
 )
 
 
@@ -19,7 +17,7 @@ class _QueueSessionMessageSessionsSessionIdQueuePostError:
     def map(self, status_code: int, content: bytes) -> QueueSessionMessageSessionsSessionIdQueuePostErrorBody:
         match status_code:
             case 402:
-                return decode_json[SessionsQueue402ErrorQueueSessionMessageSessionsSessionIdQueuePost](content)
+                return decode_json[ApiKeySpendLimitError](content)
             case 403 | 404 | 429:
                 return RawError(status_code, content)
             case 422:

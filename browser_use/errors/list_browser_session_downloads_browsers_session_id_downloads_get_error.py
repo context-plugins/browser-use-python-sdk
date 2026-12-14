@@ -4,13 +4,11 @@ from dataclasses import dataclass
 from typing import Final, TypeAlias
 
 from ..core import ErrorMapper, RawError, decode_json
-from ..models.browsers_downloads404_error_list_browser_session_downloads_browsers_session_id_downloads_get import (
-    BrowsersDownloads404ErrorListBrowserSessionDownloadsBrowsersSessionIdDownloadsGet,
-)
 from ..models.http_validation_error import HttpValidationError
+from ..models.session_not_found_error import SessionNotFoundError
 
 ListBrowserSessionDownloadsBrowsersSessionIdDownloadsGetErrorBody: TypeAlias = (
-    BrowsersDownloads404ErrorListBrowserSessionDownloadsBrowsersSessionIdDownloadsGet | HttpValidationError | RawError
+    SessionNotFoundError | HttpValidationError | RawError
 )
 
 
@@ -21,9 +19,7 @@ class _ListBrowserSessionDownloadsBrowsersSessionIdDownloadsGetError:
     ) -> ListBrowserSessionDownloadsBrowsersSessionIdDownloadsGetErrorBody:
         match status_code:
             case 404:
-                return decode_json[BrowsersDownloads404ErrorListBrowserSessionDownloadsBrowsersSessionIdDownloadsGet](
-                    content
-                )
+                return decode_json[SessionNotFoundError](content)
             case 422:
                 return decode_json[HttpValidationError](content)
             case _:

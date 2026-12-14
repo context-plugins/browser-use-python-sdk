@@ -11,14 +11,14 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Route**: `GET /stripe-link`
 - **Auth**: `api_key_header`
 - **Signature**: `def get_stripe_link_status_stripe_link_get(*, request_options: RequestOptionsOrDict | None = None)`
-- **Returns (parsed)**: `StripeLinkResponse`
-- **Returns (raw)**: `ApiResult[StripeLinkResponse, GetStripeLinkStatusStripeLinkGetErrorBody]`
+- **Returns (parsed)**: `StripeLinkStatusResponse`
+- **Returns (raw)**: `ApiResult[StripeLinkStatusResponse, GetStripeLinkStatusStripeLinkGetErrorBody]`
 - **Error**: `GetStripeLinkStatusStripeLinkGetErrorBody` — **Case A (typed)**
 - **Error arms**: `HttpValidationError` [422] · `RawError` [anything unmapped]
 
 | Type | Source |
 | --- | --- |
-| `StripeLinkResponse` | `browser_use/models/stripe_link_response.py` |
+| `StripeLinkStatusResponse` | `browser_use/models/stripe_link_status_response.py` |
 | `GetStripeLinkStatusStripeLinkGetErrorBody` | `browser_use/errors/get_stripe_link_status_stripe_link_get_error.py` |
 | `HttpValidationError` | `browser_use/models/http_validation_error.py` |
 

@@ -13,22 +13,22 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Signature**: `def create_browser_session_browsers_post(body: CreateBrowserSessionRequest | CreateBrowserSessionRequestDict, *, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `body`
 - **Params**: `body` — JSON body
-- **Returns (parsed)**: `BrowsersResponseCreateBrowserSessionBrowsersPost`
-- **Returns (raw)**: `ApiResult[BrowsersResponseCreateBrowserSessionBrowsersPost, CreateBrowserSessionBrowsersPostErrorBody]`
+- **Returns (parsed)**: `BrowserSessionItemView`
+- **Returns (raw)**: `ApiResult[BrowserSessionItemView, CreateBrowserSessionBrowsersPostErrorBody]`
 - **Error**: `CreateBrowserSessionBrowsersPostErrorBody` — **Case A (typed)**
-- **Error arms**: `Browsers402ErrorCreateBrowserSessionBrowsersPost` [402] · `Browsers403ErrorCreateBrowserSessionBrowsersPost` [403] · `Browsers404ErrorModel` [404] · `ValidationError` [422] · `Browsers429ErrorCreateBrowserSessionBrowsersPost` [429] · `RawError` [anything unmapped]
+- **Error arms**: `ApiKeySpendLimitError` [402] · `SessionTimeoutLimitExceededError` [403] · `ProfileNotFoundError` [404] · `ValidationError` [422] · `TooManyConcurrentActiveSessionsError` [429] · `RawError` [anything unmapped]
 
 | Type | Source |
 | --- | --- |
 | `CreateBrowserSessionRequest` | `browser_use/models/create_browser_session_request.py` |
 | `CreateBrowserSessionRequestDict` | `browser_use/models/create_browser_session_request.py` |
-| `BrowsersResponseCreateBrowserSessionBrowsersPost` | `browser_use/models/browsers_response_create_browser_session_browsers_post.py` |
+| `BrowserSessionItemView` | `browser_use/models/browser_session_item_view.py` |
 | `CreateBrowserSessionBrowsersPostErrorBody` | `browser_use/errors/create_browser_session_browsers_post_error.py` |
-| `Browsers402ErrorCreateBrowserSessionBrowsersPost` | `browser_use/models/browsers402_error_create_browser_session_browsers_post.py` |
-| `Browsers403ErrorCreateBrowserSessionBrowsersPost` | `browser_use/models/browsers403_error_create_browser_session_browsers_post.py` |
-| `Browsers404ErrorModel` | `browser_use/models/browsers404_error_model.py` |
+| `ApiKeySpendLimitError` | `browser_use/models/api_key_spend_limit_error.py` |
+| `SessionTimeoutLimitExceededError` | `browser_use/models/session_timeout_limit_exceeded_error.py` |
+| `ProfileNotFoundError` | `browser_use/models/profile_not_found_error.py` |
 | `ValidationError` | `browser_use/models/validation_error.py` |
-| `Browsers429ErrorCreateBrowserSessionBrowsersPost` | `browser_use/models/browsers429_error_create_browser_session_browsers_post.py` |
+| `TooManyConcurrentActiveSessionsError` | `browser_use/models/too_many_concurrent_active_sessions_error.py` |
 
 ### client.browsers.get_browser_session_browsers_session_id_get
 
@@ -37,16 +37,16 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Signature**: `def get_browser_session_browsers_session_id_get(session_id: UUID, *, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `session_id`
 - **Params**: `session_id` — path
-- **Returns (parsed)**: `BrowsersResponseWithId`
-- **Returns (raw)**: `ApiResult[BrowsersResponseWithId, GetBrowserSessionBrowsersSessionIdGetErrorBody]`
+- **Returns (parsed)**: `BrowserSessionView`
+- **Returns (raw)**: `ApiResult[BrowserSessionView, GetBrowserSessionBrowsersSessionIdGetErrorBody]`
 - **Error**: `GetBrowserSessionBrowsersSessionIdGetErrorBody` — **Case A (typed)**
-- **Error arms**: `Browsers404ErrorModel` [404] · `HttpValidationError` [422] · `RawError` [anything unmapped]
+- **Error arms**: `SessionNotFoundError` [404] · `HttpValidationError` [422] · `RawError` [anything unmapped]
 
 | Type | Source |
 | --- | --- |
-| `BrowsersResponseWithId` | `browser_use/models/browsers_response_with_id.py` |
+| `BrowserSessionView` | `browser_use/models/browser_session_view.py` |
 | `GetBrowserSessionBrowsersSessionIdGetErrorBody` | `browser_use/errors/get_browser_session_browsers_session_id_get_error.py` |
-| `Browsers404ErrorModel` | `browser_use/models/browsers404_error_model.py` |
+| `SessionNotFoundError` | `browser_use/models/session_not_found_error.py` |
 | `HttpValidationError` | `browser_use/models/http_validation_error.py` |
 
 ### client.browsers.list_browser_session_downloads_browsers_session_id_downloads_get
@@ -56,16 +56,16 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Signature**: `def list_browser_session_downloads_browsers_session_id_downloads_get(session_id: UUID, *, limit: int | None = 50, cursor: str | None = None, include_urls: bool | None = False, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `session_id`
 - **Params**: `session_id` — path · `limit` — query · `cursor` — query · `include_urls` — query `includeUrls`
-- **Returns (parsed)**: `BrowsersDownloadsResponse`
-- **Returns (raw)**: `ApiResult[BrowsersDownloadsResponse, ListBrowserSessionDownloadsBrowsersSessionIdDownloadsGetErrorBody]`
+- **Returns (parsed)**: `BrowserDownloadListResponse`
+- **Returns (raw)**: `ApiResult[BrowserDownloadListResponse, ListBrowserSessionDownloadsBrowsersSessionIdDownloadsGetErrorBody]`
 - **Error**: `ListBrowserSessionDownloadsBrowsersSessionIdDownloadsGetErrorBody` — **Case A (typed)**
-- **Error arms**: `BrowsersDownloads404ErrorListBrowserSessionDownloadsBrowsersSessionIdDownloadsGet` [404] · `HttpValidationError` [422] · `RawError` [anything unmapped]
+- **Error arms**: `SessionNotFoundError` [404] · `HttpValidationError` [422] · `RawError` [anything unmapped]
 
 | Type | Source |
 | --- | --- |
-| `BrowsersDownloadsResponse` | `browser_use/models/browsers_downloads_response.py` |
+| `BrowserDownloadListResponse` | `browser_use/models/browser_download_list_response.py` |
 | `ListBrowserSessionDownloadsBrowsersSessionIdDownloadsGetErrorBody` | `browser_use/errors/list_browser_session_downloads_browsers_session_id_downloads_get_error.py` |
-| `BrowsersDownloads404ErrorListBrowserSessionDownloadsBrowsersSessionIdDownloadsGet` | `browser_use/models/browsers_downloads404_error_list_browser_session_downloads_browsers_session_id_downloads_get.py` |
+| `SessionNotFoundError` | `browser_use/models/session_not_found_error.py` |
 | `HttpValidationError` | `browser_use/models/http_validation_error.py` |
 
 ### client.browsers.list_browser_sessions_browsers_get
@@ -74,15 +74,15 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Auth**: `api_key_header`
 - **Signature**: `def list_browser_sessions_browsers_get(*, metadata: list[str] | None = None, page_size: int | None = 10, page_number: int | None = 1, filter_by: BrowserSessionStatusOrStr | None = None, agent_session_id: UUID | None = None, request_options: RequestOptionsOrDict | None = None)`
 - **Params**: `metadata` — query · `page_size` — query `pageSize` · `page_number` — query `pageNumber` · `filter_by` — query `filterBy` · `agent_session_id` — query `agentSessionId`
-- **Returns (parsed)**: `BrowsersResponse`
-- **Returns (raw)**: `ApiResult[BrowsersResponse, ListBrowserSessionsBrowsersGetErrorBody]`
+- **Returns (parsed)**: `BrowserSessionListResponse`
+- **Returns (raw)**: `ApiResult[BrowserSessionListResponse, ListBrowserSessionsBrowsersGetErrorBody]`
 - **Error**: `ListBrowserSessionsBrowsersGetErrorBody` — **Case A (typed)**
 - **Error arms**: `HttpValidationError` [422] · `RawError` [anything unmapped]
 
 | Type | Source |
 | --- | --- |
 | `BrowserSessionStatusOrStr` | `browser_use/models/enums/browser_session_status.py` |
-| `BrowsersResponse` | `browser_use/models/browsers_response.py` |
+| `BrowserSessionListResponse` | `browser_use/models/browser_session_list_response.py` |
 | `ListBrowserSessionsBrowsersGetErrorBody` | `browser_use/errors/list_browser_sessions_browsers_get_error.py` |
 | `HttpValidationError` | `browser_use/models/http_validation_error.py` |
 
@@ -93,17 +93,17 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Signature**: `def update_browser_session_browsers_session_id_patch(session_id: UUID, body: UpdateBrowserSessionRequest | UpdateBrowserSessionRequestDict, *, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `session_id`, `body`
 - **Params**: `session_id` — path · `body` — JSON body
-- **Returns (parsed)**: `BrowsersResponseWithId`
-- **Returns (raw)**: `ApiResult[BrowsersResponseWithId, UpdateBrowserSessionBrowsersSessionIdPatchErrorBody]`
+- **Returns (parsed)**: `BrowserSessionView`
+- **Returns (raw)**: `ApiResult[BrowserSessionView, UpdateBrowserSessionBrowsersSessionIdPatchErrorBody]`
 - **Error**: `UpdateBrowserSessionBrowsersSessionIdPatchErrorBody` — **Case A (typed)**
-- **Error arms**: `Browsers404ErrorModel` [404] · `ValidationError` [422] · `RawError` [anything unmapped]
+- **Error arms**: `SessionNotFoundError` [404] · `ValidationError` [422] · `RawError` [anything unmapped]
 
 | Type | Source |
 | --- | --- |
 | `UpdateBrowserSessionRequest` | `browser_use/models/update_browser_session_request.py` |
 | `UpdateBrowserSessionRequestDict` | `browser_use/models/update_browser_session_request.py` |
-| `BrowsersResponseWithId` | `browser_use/models/browsers_response_with_id.py` |
+| `BrowserSessionView` | `browser_use/models/browser_session_view.py` |
 | `UpdateBrowserSessionBrowsersSessionIdPatchErrorBody` | `browser_use/errors/update_browser_session_browsers_session_id_patch_error.py` |
-| `Browsers404ErrorModel` | `browser_use/models/browsers404_error_model.py` |
+| `SessionNotFoundError` | `browser_use/models/session_not_found_error.py` |
 | `ValidationError` | `browser_use/models/validation_error.py` |
 

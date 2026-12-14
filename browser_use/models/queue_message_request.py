@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from uuid import UUID
 
-from pydantic import Field
+from pydantic import ConfigDict, Field
 from typing_extensions import NotRequired, TypedDict
 
 from ..core import UNSET, Optional, SdkBaseModel
@@ -15,6 +15,8 @@ class QueueMessageRequest(SdkBaseModel):
     Set ``interrupt`` to make it take effect now: the session's active run is cancelled and this message drains straight
     after. Interrupt is a no-op when the session is already idle, and BEST-EFFORT when busy — if the cancel can't be
     delivered, the message stays queued and runs after the current turn."""
+
+    model_config = ConfigDict(extra="forbid")
 
     text: str
     interrupt: bool = False

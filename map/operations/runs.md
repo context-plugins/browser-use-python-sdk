@@ -34,7 +34,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Returns (parsed)**: `RunCreateResponse`
 - **Returns (raw)**: `ApiResult[RunCreateResponse, CreateRunRunsPostErrorBody]`
 - **Error**: `CreateRunRunsPostErrorBody` — **Case A (typed)**
-- **Error arms**: `Runs402ErrorCreateRunRunsPost` [402] · `HttpValidationError` [422] · `RawError` [400, 403, 404, 409, 429, anything unmapped]
+- **Error arms**: `ApiKeySpendLimitError` [402] · `HttpValidationError` [422] · `RawError` [400, 403, 404, 409, 429, anything unmapped]
 
 | Type | Source |
 | --- | --- |
@@ -42,7 +42,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 | `RunCreateRequestDict` | `browser_use/models/run_create_request.py` |
 | `RunCreateResponse` | `browser_use/models/run_create_response.py` |
 | `CreateRunRunsPostErrorBody` | `browser_use/errors/create_run_runs_post_error.py` |
-| `Runs402ErrorCreateRunRunsPost` | `browser_use/models/runs402_error_create_run_runs_post.py` |
+| `ApiKeySpendLimitError` | `browser_use/models/api_key_spend_limit_error.py` |
 | `HttpValidationError` | `browser_use/models/http_validation_error.py` |
 
 ### client.runs.get_run_events_runs_run_id_events_get
@@ -88,14 +88,14 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Signature**: `def get_run_status_runs_run_id_status_get(run_id: UUID, *, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `run_id`
 - **Params**: `run_id` — path
-- **Returns (parsed)**: `RunsStatusResponse`
-- **Returns (raw)**: `ApiResult[RunsStatusResponse, GetRunStatusRunsRunIdStatusGetErrorBody]`
+- **Returns (parsed)**: `RunStatusResponse`
+- **Returns (raw)**: `ApiResult[RunStatusResponse, GetRunStatusRunsRunIdStatusGetErrorBody]`
 - **Error**: `GetRunStatusRunsRunIdStatusGetErrorBody` — **Case A (typed)**
 - **Error arms**: `HttpValidationError` [422] · `RawError` [403, 404, anything unmapped]
 
 | Type | Source |
 | --- | --- |
-| `RunsStatusResponse` | `browser_use/models/runs_status_response.py` |
+| `RunStatusResponse` | `browser_use/models/run_status_response.py` |
 | `GetRunStatusRunsRunIdStatusGetErrorBody` | `browser_use/errors/get_run_status_runs_run_id_status_get_error.py` |
 | `HttpValidationError` | `browser_use/models/http_validation_error.py` |
 

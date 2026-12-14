@@ -4,10 +4,10 @@ from dataclasses import dataclass
 from typing import Final, TypeAlias
 
 from ..core import ErrorMapper, RawError, decode_json
-from ..models.profiles402_error_create_profile_profiles_post import Profiles402ErrorCreateProfileProfilesPost
+from ..models.insufficient_credits_error import InsufficientCreditsError
 from ..models.validation_error import ValidationError
 
-CreateProfileProfilesPostErrorBody: TypeAlias = Profiles402ErrorCreateProfileProfilesPost | ValidationError | RawError
+CreateProfileProfilesPostErrorBody: TypeAlias = InsufficientCreditsError | ValidationError | RawError
 
 
 @dataclass(frozen=True, slots=True)
@@ -15,7 +15,7 @@ class _CreateProfileProfilesPostError:
     def map(self, status_code: int, content: bytes) -> CreateProfileProfilesPostErrorBody:
         match status_code:
             case 402:
-                return decode_json[Profiles402ErrorCreateProfileProfilesPost](content)
+                return decode_json[InsufficientCreditsError](content)
             case 422:
                 return decode_json[ValidationError](content)
             case _:

@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from pydantic import Field
+from pydantic import ConfigDict, Field
 from typing_extensions import TypedDict
 
 from ..core import SdkBaseModel
@@ -15,6 +15,8 @@ class SecretBinding(SdkBaseModel):
     into is on one of ``allowedDomains``.
 
     Run-scoped: bindings die with the run, so a follow-up run that needs the same credential must send it again."""
+
+    model_config = ConfigDict(extra="forbid")
 
     alias: str
     """Name the agent refers to this secret by, e.g. "github_password"."""

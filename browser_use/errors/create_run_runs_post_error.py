@@ -4,10 +4,10 @@ from dataclasses import dataclass
 from typing import Final, TypeAlias
 
 from ..core import ErrorMapper, RawError, decode_json
+from ..models.api_key_spend_limit_error import ApiKeySpendLimitError
 from ..models.http_validation_error import HttpValidationError
-from ..models.runs402_error_create_run_runs_post import Runs402ErrorCreateRunRunsPost
 
-CreateRunRunsPostErrorBody: TypeAlias = Runs402ErrorCreateRunRunsPost | HttpValidationError | RawError
+CreateRunRunsPostErrorBody: TypeAlias = ApiKeySpendLimitError | HttpValidationError | RawError
 
 
 @dataclass(frozen=True, slots=True)
@@ -17,7 +17,7 @@ class _CreateRunRunsPostError:
             case 400 | 403 | 404 | 409 | 429:
                 return RawError(status_code, content)
             case 402:
-                return decode_json[Runs402ErrorCreateRunRunsPost](content)
+                return decode_json[ApiKeySpendLimitError](content)
             case 422:
                 return decode_json[HttpValidationError](content)
             case _:

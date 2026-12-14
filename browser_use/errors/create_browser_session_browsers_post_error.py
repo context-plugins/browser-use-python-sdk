@@ -4,24 +4,18 @@ from dataclasses import dataclass
 from typing import Final, TypeAlias
 
 from ..core import ErrorMapper, RawError, decode_json
-from ..models.browsers402_error_create_browser_session_browsers_post import (
-    Browsers402ErrorCreateBrowserSessionBrowsersPost,
-)
-from ..models.browsers403_error_create_browser_session_browsers_post import (
-    Browsers403ErrorCreateBrowserSessionBrowsersPost,
-)
-from ..models.browsers404_error_model import Browsers404ErrorModel
-from ..models.browsers429_error_create_browser_session_browsers_post import (
-    Browsers429ErrorCreateBrowserSessionBrowsersPost,
-)
+from ..models.api_key_spend_limit_error import ApiKeySpendLimitError
+from ..models.profile_not_found_error import ProfileNotFoundError
+from ..models.session_timeout_limit_exceeded_error import SessionTimeoutLimitExceededError
+from ..models.too_many_concurrent_active_sessions_error import TooManyConcurrentActiveSessionsError
 from ..models.validation_error import ValidationError
 
 CreateBrowserSessionBrowsersPostErrorBody: TypeAlias = (
-    Browsers402ErrorCreateBrowserSessionBrowsersPost
-    | Browsers403ErrorCreateBrowserSessionBrowsersPost
-    | Browsers404ErrorModel
+    ApiKeySpendLimitError
+    | SessionTimeoutLimitExceededError
+    | ProfileNotFoundError
     | ValidationError
-    | Browsers429ErrorCreateBrowserSessionBrowsersPost
+    | TooManyConcurrentActiveSessionsError
     | RawError
 )
 
@@ -31,15 +25,15 @@ class _CreateBrowserSessionBrowsersPostError:
     def map(self, status_code: int, content: bytes) -> CreateBrowserSessionBrowsersPostErrorBody:
         match status_code:
             case 402:
-                return decode_json[Browsers402ErrorCreateBrowserSessionBrowsersPost](content)
+                return decode_json[ApiKeySpendLimitError](content)
             case 403:
-                return decode_json[Browsers403ErrorCreateBrowserSessionBrowsersPost](content)
+                return decode_json[SessionTimeoutLimitExceededError](content)
             case 404:
-                return decode_json[Browsers404ErrorModel](content)
+                return decode_json[ProfileNotFoundError](content)
             case 422:
                 return decode_json[ValidationError](content)
             case 429:
-                return decode_json[Browsers429ErrorCreateBrowserSessionBrowsersPost](content)
+                return decode_json[TooManyConcurrentActiveSessionsError](content)
             case _:
                 return RawError(status_code, content)
 

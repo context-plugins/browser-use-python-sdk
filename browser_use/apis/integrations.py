@@ -35,13 +35,11 @@ from ..errors.list_integrations_integrations_get_error import (
     ListIntegrationsIntegrationsGetErrorBody,
     list_integrations_integrations_get_error_mapper,
 )
-from ..models.integrations_authorize_response import IntegrationsAuthorizeResponse
-from ..models.integrations_categories_response import IntegrationsCategoriesResponse
-from ..models.integrations_response import IntegrationsResponse
-from ..models.integrations_response_disconnect_integration_integrations_provider_delete import (
-    IntegrationsResponseDisconnectIntegrationIntegrationsProviderDelete,
-)
-from ..models.integrations_status_response import IntegrationsStatusResponse
+from ..models.authorize_response import AuthorizeResponse
+from ..models.connection_status_response import ConnectionStatusResponse
+from ..models.disconnect_response import DisconnectResponse
+from ..models.integration_category_response import IntegrationCategoryResponse
+from ..models.integration_list_response import IntegrationListResponse
 from ..server.server import Server
 
 
@@ -51,7 +49,7 @@ class Integrations:
 
     def authorize_integration_integrations_provider_authorize_post(
         self, provider: str, *, request_options: RequestOptionsOrDict | None = None
-    ) -> IntegrationsAuthorizeResponse:
+    ) -> AuthorizeResponse:
         """Get the OAuth redirect URL for connecting an integration.
 
         The client opens the returned URL in a web auth session and polls ``/integrations/{provider}/status`` once the
@@ -75,7 +73,7 @@ class Integrations:
 
     def disconnect_integration_integrations_provider_delete(
         self, provider: str, *, request_options: RequestOptionsOrDict | None = None
-    ) -> IntegrationsResponseDisconnectIntegrationIntegrationsProviderDelete:
+    ) -> DisconnectResponse:
         """Disconnect an integration for this project.
 
         Deliberately NOT gated like ``authorize`` above: a restricted project must still be able to tear down a
@@ -99,7 +97,7 @@ class Integrations:
 
     def get_connection_status_integrations_provider_status_get(
         self, provider: str, *, request_options: RequestOptionsOrDict | None = None
-    ) -> IntegrationsStatusResponse:
+    ) -> ConnectionStatusResponse:
         """Check whether this project has connected a specific provider.
 
         Poll this after opening the authorize URL to learn when OAuth completed.
@@ -122,7 +120,7 @@ class Integrations:
 
     def list_categories_integrations_categories_get(
         self, *, request_options: RequestOptionsOrDict | None = None
-    ) -> IntegrationsCategoriesResponse:
+    ) -> IntegrationCategoryResponse:
         """Get all integration categories, for filtering the list above.
 
         Args:
@@ -147,7 +145,7 @@ class Integrations:
         popular_only: bool | None = False,
         connected_only: bool | None = False,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> IntegrationsResponse:
+    ) -> IntegrationListResponse:
         """List available integrations with this project's connection status.
 
         ``is_connected`` is resolved per integration, so a client can render the whole catalogue and the connected
@@ -190,7 +188,7 @@ class AsyncIntegrations:
 
     async def authorize_integration_integrations_provider_authorize_post(
         self, provider: str, *, request_options: AsyncRequestOptionsOrDict | None = None
-    ) -> IntegrationsAuthorizeResponse:
+    ) -> AuthorizeResponse:
         """Get the OAuth redirect URL for connecting an integration.
 
         The client opens the returned URL in a web auth session and polls ``/integrations/{provider}/status`` once the
@@ -214,7 +212,7 @@ class AsyncIntegrations:
 
     async def disconnect_integration_integrations_provider_delete(
         self, provider: str, *, request_options: AsyncRequestOptionsOrDict | None = None
-    ) -> IntegrationsResponseDisconnectIntegrationIntegrationsProviderDelete:
+    ) -> DisconnectResponse:
         """Disconnect an integration for this project.
 
         Deliberately NOT gated like ``authorize`` above: a restricted project must still be able to tear down a
@@ -238,7 +236,7 @@ class AsyncIntegrations:
 
     async def get_connection_status_integrations_provider_status_get(
         self, provider: str, *, request_options: AsyncRequestOptionsOrDict | None = None
-    ) -> IntegrationsStatusResponse:
+    ) -> ConnectionStatusResponse:
         """Check whether this project has connected a specific provider.
 
         Poll this after opening the authorize URL to learn when OAuth completed.
@@ -261,7 +259,7 @@ class AsyncIntegrations:
 
     async def list_categories_integrations_categories_get(
         self, *, request_options: AsyncRequestOptionsOrDict | None = None
-    ) -> IntegrationsCategoriesResponse:
+    ) -> IntegrationCategoryResponse:
         """Get all integration categories, for filtering the list above.
 
         Args:
@@ -286,7 +284,7 @@ class AsyncIntegrations:
         popular_only: bool | None = False,
         connected_only: bool | None = False,
         request_options: AsyncRequestOptionsOrDict | None = None,
-    ) -> IntegrationsResponse:
+    ) -> IntegrationListResponse:
         """List available integrations with this project's connection status.
 
         ``is_connected`` is resolved per integration, so a client can render the whole catalogue and the connected
@@ -326,7 +324,7 @@ class AsyncIntegrations:
 class IntegrationsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
     def authorize_integration_integrations_provider_authorize_post(
         self, provider: str, *, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[IntegrationsAuthorizeResponse, AuthorizeIntegrationIntegrationsProviderAuthorizePostErrorBody]:
+    ) -> ApiResult[AuthorizeResponse, AuthorizeIntegrationIntegrationsProviderAuthorizePostErrorBody]:
         """Get the OAuth redirect URL for connecting an integration.
 
         The client opens the returned URL in a web auth session and polls ``/integrations/{provider}/status`` once the
@@ -345,17 +343,14 @@ class IntegrationsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSche
             path_params=[param[str]("provider", provider)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.api_key_header,
-            decoder=json_decoder[IntegrationsAuthorizeResponse],
+            decoder=json_decoder[AuthorizeResponse],
             error_mapper=authorize_integration_integrations_provider_authorize_post_error_mapper,
             request_options=request_options,
         )
 
     def disconnect_integration_integrations_provider_delete(
         self, provider: str, *, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[
-        IntegrationsResponseDisconnectIntegrationIntegrationsProviderDelete,
-        DisconnectIntegrationIntegrationsProviderDeleteErrorBody,
-    ]:
+    ) -> ApiResult[DisconnectResponse, DisconnectIntegrationIntegrationsProviderDeleteErrorBody]:
         """Disconnect an integration for this project.
 
         Deliberately NOT gated like ``authorize`` above: a restricted project must still be able to tear down a
@@ -374,14 +369,14 @@ class IntegrationsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSche
             path_params=[param[str]("provider", provider)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.api_key_header,
-            decoder=json_decoder[IntegrationsResponseDisconnectIntegrationIntegrationsProviderDelete],
+            decoder=json_decoder[DisconnectResponse],
             error_mapper=disconnect_integration_integrations_provider_delete_error_mapper,
             request_options=request_options,
         )
 
     def get_connection_status_integrations_provider_status_get(
         self, provider: str, *, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[IntegrationsStatusResponse, GetConnectionStatusIntegrationsProviderStatusGetErrorBody]:
+    ) -> ApiResult[ConnectionStatusResponse, GetConnectionStatusIntegrationsProviderStatusGetErrorBody]:
         """Check whether this project has connected a specific provider.
 
         Poll this after opening the authorize URL to learn when OAuth completed.
@@ -398,14 +393,14 @@ class IntegrationsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSche
             url_template=self._server.default("/integrations/{provider}/status"),
             path_params=[param[str]("provider", provider)],
             auth_scheme=self._auth.api_key_header,
-            decoder=json_decoder[IntegrationsStatusResponse],
+            decoder=json_decoder[ConnectionStatusResponse],
             error_mapper=get_connection_status_integrations_provider_status_get_error_mapper,
             request_options=request_options,
         )
 
     def list_categories_integrations_categories_get(
         self, *, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[IntegrationsCategoriesResponse, ListCategoriesIntegrationsCategoriesGetErrorBody]:
+    ) -> ApiResult[IntegrationCategoryResponse, ListCategoriesIntegrationsCategoriesGetErrorBody]:
         """Get all integration categories, for filtering the list above.
 
         Args:
@@ -418,7 +413,7 @@ class IntegrationsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSche
             http_method="GET",
             url_template=self._server.default("/integrations/categories"),
             auth_scheme=self._auth.api_key_header,
-            decoder=json_decoder[IntegrationsCategoriesResponse],
+            decoder=json_decoder[IntegrationCategoryResponse],
             error_mapper=list_categories_integrations_categories_get_error_mapper,
             request_options=request_options,
         )
@@ -432,7 +427,7 @@ class IntegrationsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSche
         popular_only: bool | None = False,
         connected_only: bool | None = False,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[IntegrationsResponse, ListIntegrationsIntegrationsGetErrorBody]:
+    ) -> ApiResult[IntegrationListResponse, ListIntegrationsIntegrationsGetErrorBody]:
         """List available integrations with this project's connection status.
 
         ``is_connected`` is resolved per integration, so a client can render the whole catalogue and the connected
@@ -461,7 +456,7 @@ class IntegrationsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSche
                 param[bool | None]("connected_only", connected_only),
             ],
             auth_scheme=self._auth.api_key_header,
-            decoder=json_decoder[IntegrationsResponse],
+            decoder=json_decoder[IntegrationListResponse],
             error_mapper=list_integrations_integrations_get_error_mapper,
             request_options=request_options,
         )
@@ -470,7 +465,7 @@ class IntegrationsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSche
 class AsyncIntegrationsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAuthSchemes]):
     async def authorize_integration_integrations_provider_authorize_post(
         self, provider: str, *, request_options: AsyncRequestOptionsOrDict | None = None
-    ) -> ApiResult[IntegrationsAuthorizeResponse, AuthorizeIntegrationIntegrationsProviderAuthorizePostErrorBody]:
+    ) -> ApiResult[AuthorizeResponse, AuthorizeIntegrationIntegrationsProviderAuthorizePostErrorBody]:
         """Get the OAuth redirect URL for connecting an integration.
 
         The client opens the returned URL in a web auth session and polls ``/integrations/{provider}/status`` once the
@@ -489,17 +484,14 @@ class AsyncIntegrationsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server
             path_params=[param[str]("provider", provider)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.api_key_header,
-            decoder=async_json_decoder[IntegrationsAuthorizeResponse],
+            decoder=async_json_decoder[AuthorizeResponse],
             error_mapper=authorize_integration_integrations_provider_authorize_post_error_mapper,
             request_options=request_options,
         )
 
     async def disconnect_integration_integrations_provider_delete(
         self, provider: str, *, request_options: AsyncRequestOptionsOrDict | None = None
-    ) -> ApiResult[
-        IntegrationsResponseDisconnectIntegrationIntegrationsProviderDelete,
-        DisconnectIntegrationIntegrationsProviderDeleteErrorBody,
-    ]:
+    ) -> ApiResult[DisconnectResponse, DisconnectIntegrationIntegrationsProviderDeleteErrorBody]:
         """Disconnect an integration for this project.
 
         Deliberately NOT gated like ``authorize`` above: a restricted project must still be able to tear down a
@@ -518,14 +510,14 @@ class AsyncIntegrationsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server
             path_params=[param[str]("provider", provider)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.api_key_header,
-            decoder=async_json_decoder[IntegrationsResponseDisconnectIntegrationIntegrationsProviderDelete],
+            decoder=async_json_decoder[DisconnectResponse],
             error_mapper=disconnect_integration_integrations_provider_delete_error_mapper,
             request_options=request_options,
         )
 
     async def get_connection_status_integrations_provider_status_get(
         self, provider: str, *, request_options: AsyncRequestOptionsOrDict | None = None
-    ) -> ApiResult[IntegrationsStatusResponse, GetConnectionStatusIntegrationsProviderStatusGetErrorBody]:
+    ) -> ApiResult[ConnectionStatusResponse, GetConnectionStatusIntegrationsProviderStatusGetErrorBody]:
         """Check whether this project has connected a specific provider.
 
         Poll this after opening the authorize URL to learn when OAuth completed.
@@ -542,14 +534,14 @@ class AsyncIntegrationsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server
             url_template=self._server.default("/integrations/{provider}/status"),
             path_params=[param[str]("provider", provider)],
             auth_scheme=self._auth.api_key_header,
-            decoder=async_json_decoder[IntegrationsStatusResponse],
+            decoder=async_json_decoder[ConnectionStatusResponse],
             error_mapper=get_connection_status_integrations_provider_status_get_error_mapper,
             request_options=request_options,
         )
 
     async def list_categories_integrations_categories_get(
         self, *, request_options: AsyncRequestOptionsOrDict | None = None
-    ) -> ApiResult[IntegrationsCategoriesResponse, ListCategoriesIntegrationsCategoriesGetErrorBody]:
+    ) -> ApiResult[IntegrationCategoryResponse, ListCategoriesIntegrationsCategoriesGetErrorBody]:
         """Get all integration categories, for filtering the list above.
 
         Args:
@@ -562,7 +554,7 @@ class AsyncIntegrationsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server
             http_method="GET",
             url_template=self._server.default("/integrations/categories"),
             auth_scheme=self._auth.api_key_header,
-            decoder=async_json_decoder[IntegrationsCategoriesResponse],
+            decoder=async_json_decoder[IntegrationCategoryResponse],
             error_mapper=list_categories_integrations_categories_get_error_mapper,
             request_options=request_options,
         )
@@ -576,7 +568,7 @@ class AsyncIntegrationsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server
         popular_only: bool | None = False,
         connected_only: bool | None = False,
         request_options: AsyncRequestOptionsOrDict | None = None,
-    ) -> ApiResult[IntegrationsResponse, ListIntegrationsIntegrationsGetErrorBody]:
+    ) -> ApiResult[IntegrationListResponse, ListIntegrationsIntegrationsGetErrorBody]:
         """List available integrations with this project's connection status.
 
         ``is_connected`` is resolved per integration, so a client can render the whole catalogue and the connected
@@ -605,7 +597,7 @@ class AsyncIntegrationsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server
                 param[bool | None]("connected_only", connected_only),
             ],
             auth_scheme=self._auth.api_key_header,
-            decoder=async_json_decoder[IntegrationsResponse],
+            decoder=async_json_decoder[IntegrationListResponse],
             error_mapper=list_integrations_integrations_get_error_mapper,
             request_options=request_options,
         )

@@ -40,8 +40,8 @@ from ..models.run_create_request import RunCreateRequest, RunCreateRequestDict
 from ..models.run_create_response import RunCreateResponse
 from ..models.run_events_response import RunEventsResponse
 from ..models.run_list_response import RunListResponse
+from ..models.run_status_response import RunStatusResponse
 from ..models.run_summary import RunSummary
-from ..models.runs_status_response import RunsStatusResponse
 from ..server.server import Server
 
 
@@ -96,7 +96,7 @@ class Runs:
                 available, or the authenticating API key has reached its recorded monthly total-spend soft stop. Zero
                 Data Retention is enabled on the project (V4 unsupported). Run, session, workspace, or profile not
                 found. The session already has an active run. The project is at its concurrent-session limit. Validation
-                Error ``error`` is ``Runs402ErrorCreateRunRunsPost | HttpValidationError | RawError``."""
+                Error ``error`` is ``ApiKeySpendLimitError | HttpValidationError | RawError``."""
         return unwrap(self._with_raw_response.create_run_runs_post(body, request_options=request_options))
 
     def get_run_events_runs_run_id_events_get(
@@ -151,7 +151,7 @@ class Runs:
 
     def get_run_status_runs_run_id_status_get(
         self, run_id: UUID, *, request_options: RequestOptionsOrDict | None = None
-    ) -> RunsStatusResponse:
+    ) -> RunStatusResponse:
         """Minimal status poll (see RunStatusResponse). POLL rate bucket: selects ONLY the status/project columns — a 2s
         poll never drags the task/result text (TOAST reads) that GET /runs/{id} pays. Poll until terminal, then fetch
         the full summary once.
@@ -279,7 +279,7 @@ class AsyncRuns:
                 available, or the authenticating API key has reached its recorded monthly total-spend soft stop. Zero
                 Data Retention is enabled on the project (V4 unsupported). Run, session, workspace, or profile not
                 found. The session already has an active run. The project is at its concurrent-session limit. Validation
-                Error ``error`` is ``Runs402ErrorCreateRunRunsPost | HttpValidationError | RawError``."""
+                Error ``error`` is ``ApiKeySpendLimitError | HttpValidationError | RawError``."""
         return unwrap(await self._with_raw_response.create_run_runs_post(body, request_options=request_options))
 
     async def get_run_events_runs_run_id_events_get(
@@ -334,7 +334,7 @@ class AsyncRuns:
 
     async def get_run_status_runs_run_id_status_get(
         self, run_id: UUID, *, request_options: AsyncRequestOptionsOrDict | None = None
-    ) -> RunsStatusResponse:
+    ) -> RunStatusResponse:
         """Minimal status poll (see RunStatusResponse). POLL rate bucket: selects ONLY the status/project columns — a 2s
         poll never drags the task/result text (TOAST reads) that GET /runs/{id} pays. Poll until terminal, then fetch
         the full summary once.
@@ -526,7 +526,7 @@ class RunsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
 
     def get_run_status_runs_run_id_status_get(
         self, run_id: UUID, *, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[RunsStatusResponse, GetRunStatusRunsRunIdStatusGetErrorBody]:
+    ) -> ApiResult[RunStatusResponse, GetRunStatusRunsRunIdStatusGetErrorBody]:
         """Minimal status poll (see RunStatusResponse). POLL rate bucket: selects ONLY the status/project columns — a 2s
         poll never drags the task/result text (TOAST reads) that GET /runs/{id} pays. Poll until terminal, then fetch
         the full summary once.
@@ -543,7 +543,7 @@ class RunsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
             url_template=self._server.default("/runs/{run_id}/status"),
             path_params=[param[UUID]("run_id", run_id)],
             auth_scheme=self._auth.api_key_header,
-            decoder=json_decoder[RunsStatusResponse],
+            decoder=json_decoder[RunStatusResponse],
             error_mapper=get_run_status_runs_run_id_status_get_error_mapper,
             request_options=request_options,
         )
@@ -720,7 +720,7 @@ class AsyncRunsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncA
 
     async def get_run_status_runs_run_id_status_get(
         self, run_id: UUID, *, request_options: AsyncRequestOptionsOrDict | None = None
-    ) -> ApiResult[RunsStatusResponse, GetRunStatusRunsRunIdStatusGetErrorBody]:
+    ) -> ApiResult[RunStatusResponse, GetRunStatusRunsRunIdStatusGetErrorBody]:
         """Minimal status poll (see RunStatusResponse). POLL rate bucket: selects ONLY the status/project columns — a 2s
         poll never drags the task/result text (TOAST reads) that GET /runs/{id} pays. Poll until terminal, then fetch
         the full summary once.
@@ -737,7 +737,7 @@ class AsyncRunsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncA
             url_template=self._server.default("/runs/{run_id}/status"),
             path_params=[param[UUID]("run_id", run_id)],
             auth_scheme=self._auth.api_key_header,
-            decoder=async_json_decoder[RunsStatusResponse],
+            decoder=async_json_decoder[RunStatusResponse],
             error_mapper=get_run_status_runs_run_id_status_get_error_mapper,
             request_options=request_options,
         )

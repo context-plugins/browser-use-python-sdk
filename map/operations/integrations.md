@@ -13,14 +13,14 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Signature**: `def authorize_integration_integrations_provider_authorize_post(provider: str, *, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `provider`
 - **Params**: `provider` — path
-- **Returns (parsed)**: `IntegrationsAuthorizeResponse`
-- **Returns (raw)**: `ApiResult[IntegrationsAuthorizeResponse, AuthorizeIntegrationIntegrationsProviderAuthorizePostErrorBody]`
+- **Returns (parsed)**: `AuthorizeResponse`
+- **Returns (raw)**: `ApiResult[AuthorizeResponse, AuthorizeIntegrationIntegrationsProviderAuthorizePostErrorBody]`
 - **Error**: `AuthorizeIntegrationIntegrationsProviderAuthorizePostErrorBody` — **Case A (typed)**
 - **Error arms**: `HttpValidationError` [422] · `RawError` [anything unmapped]
 
 | Type | Source |
 | --- | --- |
-| `IntegrationsAuthorizeResponse` | `browser_use/models/integrations_authorize_response.py` |
+| `AuthorizeResponse` | `browser_use/models/authorize_response.py` |
 | `AuthorizeIntegrationIntegrationsProviderAuthorizePostErrorBody` | `browser_use/errors/authorize_integration_integrations_provider_authorize_post_error.py` |
 | `HttpValidationError` | `browser_use/models/http_validation_error.py` |
 
@@ -31,14 +31,14 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Signature**: `def disconnect_integration_integrations_provider_delete(provider: str, *, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `provider`
 - **Params**: `provider` — path
-- **Returns (parsed)**: `IntegrationsResponseDisconnectIntegrationIntegrationsProviderDelete`
-- **Returns (raw)**: `ApiResult[IntegrationsResponseDisconnectIntegrationIntegrationsProviderDelete, DisconnectIntegrationIntegrationsProviderDeleteErrorBody]`
+- **Returns (parsed)**: `DisconnectResponse`
+- **Returns (raw)**: `ApiResult[DisconnectResponse, DisconnectIntegrationIntegrationsProviderDeleteErrorBody]`
 - **Error**: `DisconnectIntegrationIntegrationsProviderDeleteErrorBody` — **Case A (typed)**
 - **Error arms**: `HttpValidationError` [422] · `RawError` [anything unmapped]
 
 | Type | Source |
 | --- | --- |
-| `IntegrationsResponseDisconnectIntegrationIntegrationsProviderDelete` | `browser_use/models/integrations_response_disconnect_integration_integrations_provider_delete.py` |
+| `DisconnectResponse` | `browser_use/models/disconnect_response.py` |
 | `DisconnectIntegrationIntegrationsProviderDeleteErrorBody` | `browser_use/errors/disconnect_integration_integrations_provider_delete_error.py` |
 | `HttpValidationError` | `browser_use/models/http_validation_error.py` |
 
@@ -49,14 +49,14 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Signature**: `def get_connection_status_integrations_provider_status_get(provider: str, *, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `provider`
 - **Params**: `provider` — path
-- **Returns (parsed)**: `IntegrationsStatusResponse`
-- **Returns (raw)**: `ApiResult[IntegrationsStatusResponse, GetConnectionStatusIntegrationsProviderStatusGetErrorBody]`
+- **Returns (parsed)**: `ConnectionStatusResponse`
+- **Returns (raw)**: `ApiResult[ConnectionStatusResponse, GetConnectionStatusIntegrationsProviderStatusGetErrorBody]`
 - **Error**: `GetConnectionStatusIntegrationsProviderStatusGetErrorBody` — **Case A (typed)**
 - **Error arms**: `HttpValidationError` [422] · `RawError` [anything unmapped]
 
 | Type | Source |
 | --- | --- |
-| `IntegrationsStatusResponse` | `browser_use/models/integrations_status_response.py` |
+| `ConnectionStatusResponse` | `browser_use/models/connection_status_response.py` |
 | `GetConnectionStatusIntegrationsProviderStatusGetErrorBody` | `browser_use/errors/get_connection_status_integrations_provider_status_get_error.py` |
 | `HttpValidationError` | `browser_use/models/http_validation_error.py` |
 
@@ -65,14 +65,14 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Route**: `GET /integrations/categories`
 - **Auth**: `api_key_header`
 - **Signature**: `def list_categories_integrations_categories_get(*, request_options: RequestOptionsOrDict | None = None)`
-- **Returns (parsed)**: `IntegrationsCategoriesResponse`
-- **Returns (raw)**: `ApiResult[IntegrationsCategoriesResponse, ListCategoriesIntegrationsCategoriesGetErrorBody]`
+- **Returns (parsed)**: `IntegrationCategoryResponse`
+- **Returns (raw)**: `ApiResult[IntegrationCategoryResponse, ListCategoriesIntegrationsCategoriesGetErrorBody]`
 - **Error**: `ListCategoriesIntegrationsCategoriesGetErrorBody` — **Case A (typed)**
 - **Error arms**: `HttpValidationError` [422] · `RawError` [anything unmapped]
 
 | Type | Source |
 | --- | --- |
-| `IntegrationsCategoriesResponse` | `browser_use/models/integrations_categories_response.py` |
+| `IntegrationCategoryResponse` | `browser_use/models/integration_category_response.py` |
 | `ListCategoriesIntegrationsCategoriesGetErrorBody` | `browser_use/errors/list_categories_integrations_categories_get_error.py` |
 | `HttpValidationError` | `browser_use/models/http_validation_error.py` |
 
@@ -82,14 +82,14 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Auth**: `api_key_header`
 - **Signature**: `def list_integrations_integrations_get(*, limit: int | None = None, offset: int | None = 0, search: str | None = None, popular_only: bool | None = False, connected_only: bool | None = False, request_options: RequestOptionsOrDict | None = None)`
 - **Params**: `limit` — query · `offset` — query · `search` — query · `popular_only` — query · `connected_only` — query
-- **Returns (parsed)**: `IntegrationsResponse`
-- **Returns (raw)**: `ApiResult[IntegrationsResponse, ListIntegrationsIntegrationsGetErrorBody]`
+- **Returns (parsed)**: `IntegrationListResponse`
+- **Returns (raw)**: `ApiResult[IntegrationListResponse, ListIntegrationsIntegrationsGetErrorBody]`
 - **Error**: `ListIntegrationsIntegrationsGetErrorBody` — **Case A (typed)**
 - **Error arms**: `HttpValidationError` [422] · `RawError` [anything unmapped]
 
 | Type | Source |
 | --- | --- |
-| `IntegrationsResponse` | `browser_use/models/integrations_response.py` |
+| `IntegrationListResponse` | `browser_use/models/integration_list_response.py` |
 | `ListIntegrationsIntegrationsGetErrorBody` | `browser_use/errors/list_integrations_integrations_get_error.py` |
 | `HttpValidationError` | `browser_use/models/http_validation_error.py` |
 

@@ -7,8 +7,7 @@ from ..core import UNSET, Optional, RFC3339DateTime, SdkBaseModel
 
 
 class BrowserDownloadFile(SdkBaseModel):
-    """A single file the browser downloaded during the session., A file the agent has produced for the workspace. Shape
-    mirrors V3 files (FileInfo) so a single UI component can render both."""
+    """A single file the browser downloaded during the session."""
 
     path: str
     """File name (basename relative to the session downloads prefix)"""

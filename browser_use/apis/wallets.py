@@ -21,7 +21,7 @@ from ..errors.list_agentcard_wallets_agentcard_wallets_get_error import (
     list_agentcard_wallets_agentcard_wallets_get_error_mapper,
 )
 from ..models.agent_card_wallet_list_response import AgentCardWalletListResponse
-from ..models.stripe_link_response import StripeLinkResponse
+from ..models.stripe_link_status_response import StripeLinkStatusResponse
 from ..server.server import Server
 
 
@@ -31,7 +31,7 @@ class Wallets:
 
     def get_stripe_link_status_stripe_link_get(
         self, *, request_options: RequestOptionsOrDict | None = None
-    ) -> StripeLinkResponse:
+    ) -> StripeLinkStatusResponse:
         """The project's active Stripe Link wallet connection, if any.
 
         Read-only: connecting happens in the cloud UI. A run opts into paying with it by passing ``connection_id`` as
@@ -81,7 +81,7 @@ class AsyncWallets:
 
     async def get_stripe_link_status_stripe_link_get(
         self, *, request_options: AsyncRequestOptionsOrDict | None = None
-    ) -> StripeLinkResponse:
+    ) -> StripeLinkStatusResponse:
         """The project's active Stripe Link wallet connection, if any.
 
         Read-only: connecting happens in the cloud UI. A run opts into paying with it by passing ``connection_id`` as
@@ -130,7 +130,7 @@ class AsyncWallets:
 class WalletsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
     def get_stripe_link_status_stripe_link_get(
         self, *, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[StripeLinkResponse, GetStripeLinkStatusStripeLinkGetErrorBody]:
+    ) -> ApiResult[StripeLinkStatusResponse, GetStripeLinkStatusStripeLinkGetErrorBody]:
         """The project's active Stripe Link wallet connection, if any.
 
         Read-only: connecting happens in the cloud UI. A run opts into paying with it by passing ``connection_id`` as
@@ -146,7 +146,7 @@ class WalletsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes])
             http_method="GET",
             url_template=self._server.default("/stripe-link"),
             auth_scheme=self._auth.api_key_header,
-            decoder=json_decoder[StripeLinkResponse],
+            decoder=json_decoder[StripeLinkStatusResponse],
             error_mapper=get_stripe_link_status_stripe_link_get_error_mapper,
             request_options=request_options,
         )
@@ -179,7 +179,7 @@ class WalletsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes])
 class AsyncWalletsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAuthSchemes]):
     async def get_stripe_link_status_stripe_link_get(
         self, *, request_options: AsyncRequestOptionsOrDict | None = None
-    ) -> ApiResult[StripeLinkResponse, GetStripeLinkStatusStripeLinkGetErrorBody]:
+    ) -> ApiResult[StripeLinkStatusResponse, GetStripeLinkStatusStripeLinkGetErrorBody]:
         """The project's active Stripe Link wallet connection, if any.
 
         Read-only: connecting happens in the cloud UI. A run opts into paying with it by passing ``connection_id`` as
@@ -195,7 +195,7 @@ class AsyncWalletsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asy
             http_method="GET",
             url_template=self._server.default("/stripe-link"),
             auth_scheme=self._auth.api_key_header,
-            decoder=async_json_decoder[StripeLinkResponse],
+            decoder=async_json_decoder[StripeLinkStatusResponse],
             error_mapper=get_stripe_link_status_stripe_link_get_error_mapper,
             request_options=request_options,
         )

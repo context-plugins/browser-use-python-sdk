@@ -5,9 +5,11 @@ from typing_extensions import NotRequired, TypedDict
 from ..core import SdkBaseModel
 
 
-class BrowsersDownloads404Error(SdkBaseModel):
+class SessionNotFoundErrorError(SdkBaseModel):
+    """Error response when a session is not found"""
+
     detail: str = "Session not found"
 
 
-class BrowsersDownloads404ErrorDict(TypedDict):
+class SessionNotFoundErrorErrorDict(TypedDict):
     detail: NotRequired[str]

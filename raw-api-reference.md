@@ -9,7 +9,7 @@
 > Source: [Browsers](browser_use/apis/browsers.py)
 
 <details>
-<summary><code>def create_browser_session_browsers_post(body: CreateBrowserSessionRequest | CreateBrowserSessionRequestDict, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[BrowsersResponseCreateBrowserSessionBrowsersPost, CreateBrowserSessionBrowsersPostErrorBody]</code></summary>
+<summary><code>def create_browser_session_browsers_post(body: CreateBrowserSessionRequest | CreateBrowserSessionRequestDict, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[BrowserSessionItemView, CreateBrowserSessionBrowsersPostErrorBody]</code></summary>
 
 <dl>
 <dd>
@@ -46,7 +46,7 @@ For example, if you stop a session after 30 minutes, you'll be refunded half the
 result = client.browsers.with_raw_response.create_browser_session_browsers_post(CreateBrowserSessionRequest())
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type BrowsersResponseCreateBrowserSessionBrowsersPost
+        ...  # TODO: Handle 'payload' of type BrowserSessionItemView
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type CreateBrowserSessionBrowsersPostErrorBody
 ```
@@ -59,7 +59,7 @@ result = await async_client.browsers.with_raw_response.create_browser_session_br
 )
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type BrowsersResponseCreateBrowserSessionBrowsersPost
+        ...  # TODO: Handle 'payload' of type BrowserSessionItemView
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type CreateBrowserSessionBrowsersPostErrorBody
 ```
@@ -85,9 +85,9 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](browser_use/core/results.py)&#91;[BrowsersResponseCreateBrowserSessionBrowsersPost](browser_use/models/browsers_response_create_browser_session_browsers_post.py), [CreateBrowserSessionBrowsersPostErrorBody](browser_use/errors/create_browser_session_browsers_post_error.py)&#93;</code>
+**Returns**: <code>[ApiResult](browser_use/core/results.py)&#91;[BrowserSessionItemView](browser_use/models/browser_session_item_view.py), [CreateBrowserSessionBrowsersPostErrorBody](browser_use/errors/create_browser_session_browsers_post_error.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>[BrowsersResponseCreateBrowserSessionBrowsersPost](browser_use/models/browsers_response_create_browser_session_browsers_post.py)</code> -- Successful Response
+**On `Success`**: `payload` is <code>[BrowserSessionItemView](browser_use/models/browser_session_item_view.py)</code> -- Successful Response
 
 **On `Failure`**: `error` is <code>[CreateBrowserSessionBrowsersPostErrorBody](browser_use/errors/create_browser_session_browsers_post_error.py)</code>
 
@@ -95,11 +95,11 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 
 | Status | `error` is |
 | --- | --- |
-| 402 | <code>[Browsers402ErrorCreateBrowserSessionBrowsersPost](browser_use/models/browsers402_error_create_browser_session_browsers_post.py)</code> |
-| 403 | <code>[Browsers403ErrorCreateBrowserSessionBrowsersPost](browser_use/models/browsers403_error_create_browser_session_browsers_post.py)</code> |
-| 404 | <code>[Browsers404ErrorModel](browser_use/models/browsers404_error_model.py)</code> |
+| 402 | <code>[ApiKeySpendLimitError](browser_use/models/api_key_spend_limit_error.py)</code> |
+| 403 | <code>[SessionTimeoutLimitExceededError](browser_use/models/session_timeout_limit_exceeded_error.py)</code> |
+| 404 | <code>[ProfileNotFoundError](browser_use/models/profile_not_found_error.py)</code> |
 | 422 | <code>[ValidationError](browser_use/models/validation_error.py)</code> |
-| 429 | <code>[Browsers429ErrorCreateBrowserSessionBrowsersPost](browser_use/models/browsers429_error_create_browser_session_browsers_post.py)</code> |
+| 429 | <code>[TooManyConcurrentActiveSessionsError](browser_use/models/too_many_concurrent_active_sessions_error.py)</code> |
 | anything unmapped | <code>[RawError](browser_use/core/results.py)</code> |
 
 </dd>
@@ -111,7 +111,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def get_browser_session_browsers_session_id_get(session_id: UUID, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[BrowsersResponseWithId, GetBrowserSessionBrowsersSessionIdGetErrorBody]</code></summary>
+<summary><code>def get_browser_session_browsers_session_id_get(session_id: UUID, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[BrowserSessionView, GetBrowserSessionBrowsersSessionIdGetErrorBody]</code></summary>
 
 <dl>
 <dd>
@@ -139,7 +139,7 @@ result = client.browsers.with_raw_response.get_browser_session_browsers_session_
 )
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type BrowsersResponseWithId
+        ...  # TODO: Handle 'payload' of type BrowserSessionView
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type GetBrowserSessionBrowsersSessionIdGetErrorBody
 ```
@@ -152,7 +152,7 @@ result = await async_client.browsers.with_raw_response.get_browser_session_brows
 )
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type BrowsersResponseWithId
+        ...  # TODO: Handle 'payload' of type BrowserSessionView
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type GetBrowserSessionBrowsersSessionIdGetErrorBody
 ```
@@ -178,9 +178,9 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](browser_use/core/results.py)&#91;[BrowsersResponseWithId](browser_use/models/browsers_response_with_id.py), [GetBrowserSessionBrowsersSessionIdGetErrorBody](browser_use/errors/get_browser_session_browsers_session_id_get_error.py)&#93;</code>
+**Returns**: <code>[ApiResult](browser_use/core/results.py)&#91;[BrowserSessionView](browser_use/models/browser_session_view.py), [GetBrowserSessionBrowsersSessionIdGetErrorBody](browser_use/errors/get_browser_session_browsers_session_id_get_error.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>[BrowsersResponseWithId](browser_use/models/browsers_response_with_id.py)</code> -- Successful Response
+**On `Success`**: `payload` is <code>[BrowserSessionView](browser_use/models/browser_session_view.py)</code> -- Successful Response
 
 **On `Failure`**: `error` is <code>[GetBrowserSessionBrowsersSessionIdGetErrorBody](browser_use/errors/get_browser_session_browsers_session_id_get_error.py)</code>
 
@@ -188,7 +188,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 
 | Status | `error` is |
 | --- | --- |
-| 404 | <code>[Browsers404ErrorModel](browser_use/models/browsers404_error_model.py)</code> |
+| 404 | <code>[SessionNotFoundError](browser_use/models/session_not_found_error.py)</code> |
 | 422 | <code>[HttpValidationError](browser_use/models/http_validation_error.py)</code> |
 | anything unmapped | <code>[RawError](browser_use/core/results.py)</code> |
 
@@ -201,7 +201,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def list_browser_session_downloads_browsers_session_id_downloads_get(session_id: UUID, *, limit: int | None = 50, cursor: str | None = None, include_urls: bool | None = False, request_options: RequestOptionsOrDict | None = None) -> ApiResult[BrowsersDownloadsResponse, ListBrowserSessionDownloadsBrowsersSessionIdDownloadsGetErrorBody]</code></summary>
+<summary><code>def list_browser_session_downloads_browsers_session_id_downloads_get(session_id: UUID, *, limit: int | None = 50, cursor: str | None = None, include_urls: bool | None = False, request_options: RequestOptionsOrDict | None = None) -> ApiResult[BrowserDownloadListResponse, ListBrowserSessionDownloadsBrowsersSessionIdDownloadsGetErrorBody]</code></summary>
 
 <dl>
 <dd>
@@ -233,7 +233,7 @@ result = client.browsers.with_raw_response.list_browser_session_downloads_browse
 )
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type BrowsersDownloadsResponse
+        ...  # TODO: Handle 'payload' of type BrowserDownloadListResponse
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type ListBrowserSessionDownloadsBrowsersSessionIdDownloadsGetErrorBody
 ```
@@ -246,7 +246,7 @@ result = await async_client.browsers.with_raw_response.list_browser_session_down
 )
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type BrowsersDownloadsResponse
+        ...  # TODO: Handle 'payload' of type BrowserDownloadListResponse
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type ListBrowserSessionDownloadsBrowsersSessionIdDownloadsGetErrorBody
 ```
@@ -275,9 +275,9 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](browser_use/core/results.py)&#91;[BrowsersDownloadsResponse](browser_use/models/browsers_downloads_response.py), [ListBrowserSessionDownloadsBrowsersSessionIdDownloadsGetErrorBody](browser_use/errors/list_browser_session_downloads_browsers_session_id_downloads_get_error.py)&#93;</code>
+**Returns**: <code>[ApiResult](browser_use/core/results.py)&#91;[BrowserDownloadListResponse](browser_use/models/browser_download_list_response.py), [ListBrowserSessionDownloadsBrowsersSessionIdDownloadsGetErrorBody](browser_use/errors/list_browser_session_downloads_browsers_session_id_downloads_get_error.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>[BrowsersDownloadsResponse](browser_use/models/browsers_downloads_response.py)</code> -- Successful Response
+**On `Success`**: `payload` is <code>[BrowserDownloadListResponse](browser_use/models/browser_download_list_response.py)</code> -- Successful Response
 
 **On `Failure`**: `error` is <code>[ListBrowserSessionDownloadsBrowsersSessionIdDownloadsGetErrorBody](browser_use/errors/list_browser_session_downloads_browsers_session_id_downloads_get_error.py)</code>
 
@@ -285,7 +285,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 
 | Status | `error` is |
 | --- | --- |
-| 404 | <code>[BrowsersDownloads404ErrorListBrowserSessionDownloadsBrowsersSessionIdDownloadsGet](browser_use/models/browsers_downloads404_error_list_browser_session_downloads_browsers_session_id_downloads_get.py)</code> |
+| 404 | <code>[SessionNotFoundError](browser_use/models/session_not_found_error.py)</code> |
 | 422 | <code>[HttpValidationError](browser_use/models/http_validation_error.py)</code> |
 | anything unmapped | <code>[RawError](browser_use/core/results.py)</code> |
 
@@ -298,7 +298,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def list_browser_sessions_browsers_get(*, metadata: list[str] | None = None, page_size: int | None = 10, page_number: int | None = 1, filter_by: BrowserSessionStatusOrStr | None = None, agent_session_id: UUID | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[BrowsersResponse, ListBrowserSessionsBrowsersGetErrorBody]</code></summary>
+<summary><code>def list_browser_sessions_browsers_get(*, metadata: list[str] | None = None, page_size: int | None = 10, page_number: int | None = 1, filter_by: BrowserSessionStatusOrStr | None = None, agent_session_id: UUID | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[BrowserSessionListResponse, ListBrowserSessionsBrowsersGetErrorBody]</code></summary>
 
 <dl>
 <dd>
@@ -333,7 +333,7 @@ session. Mirrors the v3 sessions list fix (ENG-4904, PR #4621).
 result = client.browsers.with_raw_response.list_browser_sessions_browsers_get()
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type BrowsersResponse
+        ...  # TODO: Handle 'payload' of type BrowserSessionListResponse
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type ListBrowserSessionsBrowsersGetErrorBody
 ```
@@ -344,7 +344,7 @@ match result:
 result = await async_client.browsers.with_raw_response.list_browser_sessions_browsers_get()
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type BrowsersResponse
+        ...  # TODO: Handle 'payload' of type BrowserSessionListResponse
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type ListBrowserSessionsBrowsersGetErrorBody
 ```
@@ -374,9 +374,9 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](browser_use/core/results.py)&#91;[BrowsersResponse](browser_use/models/browsers_response.py), [ListBrowserSessionsBrowsersGetErrorBody](browser_use/errors/list_browser_sessions_browsers_get_error.py)&#93;</code>
+**Returns**: <code>[ApiResult](browser_use/core/results.py)&#91;[BrowserSessionListResponse](browser_use/models/browser_session_list_response.py), [ListBrowserSessionsBrowsersGetErrorBody](browser_use/errors/list_browser_sessions_browsers_get_error.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>[BrowsersResponse](browser_use/models/browsers_response.py)</code> -- Successful Response
+**On `Success`**: `payload` is <code>[BrowserSessionListResponse](browser_use/models/browser_session_list_response.py)</code> -- Successful Response
 
 **On `Failure`**: `error` is <code>[ListBrowserSessionsBrowsersGetErrorBody](browser_use/errors/list_browser_sessions_browsers_get_error.py)</code>
 
@@ -396,7 +396,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def update_browser_session_browsers_session_id_patch(session_id: UUID, body: UpdateBrowserSessionRequest | UpdateBrowserSessionRequestDict, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[BrowsersResponseWithId, UpdateBrowserSessionBrowsersSessionIdPatchErrorBody]</code></summary>
+<summary><code>def update_browser_session_browsers_session_id_patch(session_id: UUID, body: UpdateBrowserSessionRequest | UpdateBrowserSessionRequestDict, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[BrowserSessionView, UpdateBrowserSessionBrowsersSessionIdPatchErrorBody]</code></summary>
 
 <dl>
 <dd>
@@ -428,7 +428,7 @@ result = client.browsers.with_raw_response.update_browser_session_browsers_sessi
 )
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type BrowsersResponseWithId
+        ...  # TODO: Handle 'payload' of type BrowserSessionView
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type UpdateBrowserSessionBrowsersSessionIdPatchErrorBody
 ```
@@ -441,7 +441,7 @@ result = await async_client.browsers.with_raw_response.update_browser_session_br
 )
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type BrowsersResponseWithId
+        ...  # TODO: Handle 'payload' of type BrowserSessionView
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type UpdateBrowserSessionBrowsersSessionIdPatchErrorBody
 ```
@@ -468,9 +468,9 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](browser_use/core/results.py)&#91;[BrowsersResponseWithId](browser_use/models/browsers_response_with_id.py), [UpdateBrowserSessionBrowsersSessionIdPatchErrorBody](browser_use/errors/update_browser_session_browsers_session_id_patch_error.py)&#93;</code>
+**Returns**: <code>[ApiResult](browser_use/core/results.py)&#91;[BrowserSessionView](browser_use/models/browser_session_view.py), [UpdateBrowserSessionBrowsersSessionIdPatchErrorBody](browser_use/errors/update_browser_session_browsers_session_id_patch_error.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>[BrowsersResponseWithId](browser_use/models/browsers_response_with_id.py)</code> -- Successful Response
+**On `Success`**: `payload` is <code>[BrowserSessionView](browser_use/models/browser_session_view.py)</code> -- Successful Response
 
 **On `Failure`**: `error` is <code>[UpdateBrowserSessionBrowsersSessionIdPatchErrorBody](browser_use/errors/update_browser_session_browsers_session_id_patch_error.py)</code>
 
@@ -478,7 +478,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 
 | Status | `error` is |
 | --- | --- |
-| 404 | <code>[Browsers404ErrorModel](browser_use/models/browsers404_error_model.py)</code> |
+| 404 | <code>[SessionNotFoundError](browser_use/models/session_not_found_error.py)</code> |
 | 422 | <code>[ValidationError](browser_use/models/validation_error.py)</code> |
 | anything unmapped | <code>[RawError](browser_use/core/results.py)</code> |
 
@@ -850,7 +850,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 > Source: [Integrations](browser_use/apis/integrations.py)
 
 <details>
-<summary><code>def authorize_integration_integrations_provider_authorize_post(provider: str, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[IntegrationsAuthorizeResponse, AuthorizeIntegrationIntegrationsProviderAuthorizePostErrorBody]</code></summary>
+<summary><code>def authorize_integration_integrations_provider_authorize_post(provider: str, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[AuthorizeResponse, AuthorizeIntegrationIntegrationsProviderAuthorizePostErrorBody]</code></summary>
 
 <dl>
 <dd>
@@ -882,7 +882,7 @@ result = client.integrations.with_raw_response.authorize_integration_integration
 )
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type IntegrationsAuthorizeResponse
+        ...  # TODO: Handle 'payload' of type AuthorizeResponse
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type AuthorizeIntegrationIntegrationsProviderAuthorizePostErrorBody
 ```
@@ -895,7 +895,7 @@ result = await async_client.integrations.with_raw_response.authorize_integration
 )
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type IntegrationsAuthorizeResponse
+        ...  # TODO: Handle 'payload' of type AuthorizeResponse
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type AuthorizeIntegrationIntegrationsProviderAuthorizePostErrorBody
 ```
@@ -921,9 +921,9 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](browser_use/core/results.py)&#91;[IntegrationsAuthorizeResponse](browser_use/models/integrations_authorize_response.py), [AuthorizeIntegrationIntegrationsProviderAuthorizePostErrorBody](browser_use/errors/authorize_integration_integrations_provider_authorize_post_error.py)&#93;</code>
+**Returns**: <code>[ApiResult](browser_use/core/results.py)&#91;[AuthorizeResponse](browser_use/models/authorize_response.py), [AuthorizeIntegrationIntegrationsProviderAuthorizePostErrorBody](browser_use/errors/authorize_integration_integrations_provider_authorize_post_error.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>[IntegrationsAuthorizeResponse](browser_use/models/integrations_authorize_response.py)</code> -- Successful Response
+**On `Success`**: `payload` is <code>[AuthorizeResponse](browser_use/models/authorize_response.py)</code> -- Successful Response
 
 **On `Failure`**: `error` is <code>[AuthorizeIntegrationIntegrationsProviderAuthorizePostErrorBody](browser_use/errors/authorize_integration_integrations_provider_authorize_post_error.py)</code>
 
@@ -943,7 +943,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def disconnect_integration_integrations_provider_delete(provider: str, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[IntegrationsResponseDisconnectIntegrationIntegrationsProviderDelete, DisconnectIntegrationIntegrationsProviderDeleteErrorBody]</code></summary>
+<summary><code>def disconnect_integration_integrations_provider_delete(provider: str, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[DisconnectResponse, DisconnectIntegrationIntegrationsProviderDeleteErrorBody]</code></summary>
 
 <dl>
 <dd>
@@ -974,7 +974,7 @@ result = client.integrations.with_raw_response.disconnect_integration_integratio
 )
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type IntegrationsResponseDisconnectIntegrationIntegrationsProviderDelete
+        ...  # TODO: Handle 'payload' of type DisconnectResponse
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type DisconnectIntegrationIntegrationsProviderDeleteErrorBody
 ```
@@ -987,7 +987,7 @@ result = await async_client.integrations.with_raw_response.disconnect_integratio
 )
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type IntegrationsResponseDisconnectIntegrationIntegrationsProviderDelete
+        ...  # TODO: Handle 'payload' of type DisconnectResponse
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type DisconnectIntegrationIntegrationsProviderDeleteErrorBody
 ```
@@ -1013,9 +1013,9 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](browser_use/core/results.py)&#91;[IntegrationsResponseDisconnectIntegrationIntegrationsProviderDelete](browser_use/models/integrations_response_disconnect_integration_integrations_provider_delete.py), [DisconnectIntegrationIntegrationsProviderDeleteErrorBody](browser_use/errors/disconnect_integration_integrations_provider_delete_error.py)&#93;</code>
+**Returns**: <code>[ApiResult](browser_use/core/results.py)&#91;[DisconnectResponse](browser_use/models/disconnect_response.py), [DisconnectIntegrationIntegrationsProviderDeleteErrorBody](browser_use/errors/disconnect_integration_integrations_provider_delete_error.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>[IntegrationsResponseDisconnectIntegrationIntegrationsProviderDelete](browser_use/models/integrations_response_disconnect_integration_integrations_provider_delete.py)</code> -- Successful Response
+**On `Success`**: `payload` is <code>[DisconnectResponse](browser_use/models/disconnect_response.py)</code> -- Successful Response
 
 **On `Failure`**: `error` is <code>[DisconnectIntegrationIntegrationsProviderDeleteErrorBody](browser_use/errors/disconnect_integration_integrations_provider_delete_error.py)</code>
 
@@ -1035,7 +1035,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def get_connection_status_integrations_provider_status_get(provider: str, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[IntegrationsStatusResponse, GetConnectionStatusIntegrationsProviderStatusGetErrorBody]</code></summary>
+<summary><code>def get_connection_status_integrations_provider_status_get(provider: str, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[ConnectionStatusResponse, GetConnectionStatusIntegrationsProviderStatusGetErrorBody]</code></summary>
 
 <dl>
 <dd>
@@ -1065,7 +1065,7 @@ result = client.integrations.with_raw_response.get_connection_status_integration
 )
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type IntegrationsStatusResponse
+        ...  # TODO: Handle 'payload' of type ConnectionStatusResponse
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type GetConnectionStatusIntegrationsProviderStatusGetErrorBody
 ```
@@ -1078,7 +1078,7 @@ result = await async_client.integrations.with_raw_response.get_connection_status
 )
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type IntegrationsStatusResponse
+        ...  # TODO: Handle 'payload' of type ConnectionStatusResponse
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type GetConnectionStatusIntegrationsProviderStatusGetErrorBody
 ```
@@ -1104,9 +1104,9 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](browser_use/core/results.py)&#91;[IntegrationsStatusResponse](browser_use/models/integrations_status_response.py), [GetConnectionStatusIntegrationsProviderStatusGetErrorBody](browser_use/errors/get_connection_status_integrations_provider_status_get_error.py)&#93;</code>
+**Returns**: <code>[ApiResult](browser_use/core/results.py)&#91;[ConnectionStatusResponse](browser_use/models/connection_status_response.py), [GetConnectionStatusIntegrationsProviderStatusGetErrorBody](browser_use/errors/get_connection_status_integrations_provider_status_get_error.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>[IntegrationsStatusResponse](browser_use/models/integrations_status_response.py)</code> -- Successful Response
+**On `Success`**: `payload` is <code>[ConnectionStatusResponse](browser_use/models/connection_status_response.py)</code> -- Successful Response
 
 **On `Failure`**: `error` is <code>[GetConnectionStatusIntegrationsProviderStatusGetErrorBody](browser_use/errors/get_connection_status_integrations_provider_status_get_error.py)</code>
 
@@ -1126,7 +1126,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def list_categories_integrations_categories_get(*, request_options: RequestOptionsOrDict | None = None) -> ApiResult[IntegrationsCategoriesResponse, ListCategoriesIntegrationsCategoriesGetErrorBody]</code></summary>
+<summary><code>def list_categories_integrations_categories_get(*, request_options: RequestOptionsOrDict | None = None) -> ApiResult[IntegrationCategoryResponse, ListCategoriesIntegrationsCategoriesGetErrorBody]</code></summary>
 
 <dl>
 <dd>
@@ -1152,7 +1152,7 @@ Get all integration categories, for filtering the list above.
 result = client.integrations.with_raw_response.list_categories_integrations_categories_get()
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type IntegrationsCategoriesResponse
+        ...  # TODO: Handle 'payload' of type IntegrationCategoryResponse
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type ListCategoriesIntegrationsCategoriesGetErrorBody
 ```
@@ -1163,7 +1163,7 @@ match result:
 result = await async_client.integrations.with_raw_response.list_categories_integrations_categories_get()
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type IntegrationsCategoriesResponse
+        ...  # TODO: Handle 'payload' of type IntegrationCategoryResponse
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type ListCategoriesIntegrationsCategoriesGetErrorBody
 ```
@@ -1188,9 +1188,9 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](browser_use/core/results.py)&#91;[IntegrationsCategoriesResponse](browser_use/models/integrations_categories_response.py), [ListCategoriesIntegrationsCategoriesGetErrorBody](browser_use/errors/list_categories_integrations_categories_get_error.py)&#93;</code>
+**Returns**: <code>[ApiResult](browser_use/core/results.py)&#91;[IntegrationCategoryResponse](browser_use/models/integration_category_response.py), [ListCategoriesIntegrationsCategoriesGetErrorBody](browser_use/errors/list_categories_integrations_categories_get_error.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>[IntegrationsCategoriesResponse](browser_use/models/integrations_categories_response.py)</code> -- Successful Response
+**On `Success`**: `payload` is <code>[IntegrationCategoryResponse](browser_use/models/integration_category_response.py)</code> -- Successful Response
 
 **On `Failure`**: `error` is <code>[ListCategoriesIntegrationsCategoriesGetErrorBody](browser_use/errors/list_categories_integrations_categories_get_error.py)</code>
 
@@ -1210,7 +1210,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def list_integrations_integrations_get(*, limit: int | None = None, offset: int | None = 0, search: str | None = None, popular_only: bool | None = False, connected_only: bool | None = False, request_options: RequestOptionsOrDict | None = None) -> ApiResult[IntegrationsResponse, ListIntegrationsIntegrationsGetErrorBody]</code></summary>
+<summary><code>def list_integrations_integrations_get(*, limit: int | None = None, offset: int | None = 0, search: str | None = None, popular_only: bool | None = False, connected_only: bool | None = False, request_options: RequestOptionsOrDict | None = None) -> ApiResult[IntegrationListResponse, ListIntegrationsIntegrationsGetErrorBody]</code></summary>
 
 <dl>
 <dd>
@@ -1241,7 +1241,7 @@ which cannot connect anything but can still remove what it already has.
 result = client.integrations.with_raw_response.list_integrations_integrations_get()
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type IntegrationsResponse
+        ...  # TODO: Handle 'payload' of type IntegrationListResponse
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type ListIntegrationsIntegrationsGetErrorBody
 ```
@@ -1252,7 +1252,7 @@ match result:
 result = await async_client.integrations.with_raw_response.list_integrations_integrations_get()
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type IntegrationsResponse
+        ...  # TODO: Handle 'payload' of type IntegrationListResponse
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type ListIntegrationsIntegrationsGetErrorBody
 ```
@@ -1282,9 +1282,9 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](browser_use/core/results.py)&#91;[IntegrationsResponse](browser_use/models/integrations_response.py), [ListIntegrationsIntegrationsGetErrorBody](browser_use/errors/list_integrations_integrations_get_error.py)&#93;</code>
+**Returns**: <code>[ApiResult](browser_use/core/results.py)&#91;[IntegrationListResponse](browser_use/models/integration_list_response.py), [ListIntegrationsIntegrationsGetErrorBody](browser_use/errors/list_integrations_integrations_get_error.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>[IntegrationsResponse](browser_use/models/integrations_response.py)</code> -- Successful Response
+**On `Success`**: `payload` is <code>[IntegrationListResponse](browser_use/models/integration_list_response.py)</code> -- Successful Response
 
 **On `Failure`**: `error` is <code>[ListIntegrationsIntegrationsGetErrorBody](browser_use/errors/list_integrations_integrations_get_error.py)</code>
 
@@ -1308,7 +1308,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 > Source: [Profiles](browser_use/apis/profiles.py)
 
 <details>
-<summary><code>def create_profile_profiles_post(*, body: ProfileCreateRequest | ProfileCreateRequestDict | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[ProfilesResponseWithId, CreateProfileProfilesPostErrorBody]</code></summary>
+<summary><code>def create_profile_profiles_post(*, body: ProfileCreateRequest | ProfileCreateRequestDict | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[ProfileView, CreateProfileProfilesPostErrorBody]</code></summary>
 
 <dl>
 <dd>
@@ -1340,7 +1340,7 @@ This allows you to later search for the profile using the GET /profiles endpoint
 result = client.profiles.with_raw_response.create_profile_profiles_post()
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type ProfilesResponseWithId
+        ...  # TODO: Handle 'payload' of type ProfileView
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type CreateProfileProfilesPostErrorBody
 ```
@@ -1351,7 +1351,7 @@ match result:
 result = await async_client.profiles.with_raw_response.create_profile_profiles_post()
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type ProfilesResponseWithId
+        ...  # TODO: Handle 'payload' of type ProfileView
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type CreateProfileProfilesPostErrorBody
 ```
@@ -1377,9 +1377,9 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](browser_use/core/results.py)&#91;[ProfilesResponseWithId](browser_use/models/profiles_response_with_id.py), [CreateProfileProfilesPostErrorBody](browser_use/errors/create_profile_profiles_post_error.py)&#93;</code>
+**Returns**: <code>[ApiResult](browser_use/core/results.py)&#91;[ProfileView](browser_use/models/profile_view.py), [CreateProfileProfilesPostErrorBody](browser_use/errors/create_profile_profiles_post_error.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>[ProfilesResponseWithId](browser_use/models/profiles_response_with_id.py)</code> -- Successful Response
+**On `Success`**: `payload` is <code>[ProfileView](browser_use/models/profile_view.py)</code> -- Successful Response
 
 **On `Failure`**: `error` is <code>[CreateProfileProfilesPostErrorBody](browser_use/errors/create_profile_profiles_post_error.py)</code>
 
@@ -1387,7 +1387,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 
 | Status | `error` is |
 | --- | --- |
-| 402 | <code>[Profiles402ErrorCreateProfileProfilesPost](browser_use/models/profiles402_error_create_profile_profiles_post.py)</code> |
+| 402 | <code>[InsufficientCreditsError](browser_use/models/insufficient_credits_error.py)</code> |
 | 422 | <code>[ValidationError](browser_use/models/validation_error.py)</code> |
 | anything unmapped | <code>[RawError](browser_use/core/results.py)</code> |
 
@@ -1489,7 +1489,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def get_profile_profiles_profile_id_get(profile_id: UUID, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[ProfilesResponseWithId, GetProfileProfilesProfileIdGetErrorBody]</code></summary>
+<summary><code>def get_profile_profiles_profile_id_get(profile_id: UUID, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[ProfileView, GetProfileProfilesProfileIdGetErrorBody]</code></summary>
 
 <dl>
 <dd>
@@ -1517,7 +1517,7 @@ result = client.profiles.with_raw_response.get_profile_profiles_profile_id_get(
 )
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type ProfilesResponseWithId
+        ...  # TODO: Handle 'payload' of type ProfileView
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type GetProfileProfilesProfileIdGetErrorBody
 ```
@@ -1530,7 +1530,7 @@ result = await async_client.profiles.with_raw_response.get_profile_profiles_prof
 )
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type ProfilesResponseWithId
+        ...  # TODO: Handle 'payload' of type ProfileView
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type GetProfileProfilesProfileIdGetErrorBody
 ```
@@ -1556,9 +1556,9 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](browser_use/core/results.py)&#91;[ProfilesResponseWithId](browser_use/models/profiles_response_with_id.py), [GetProfileProfilesProfileIdGetErrorBody](browser_use/errors/get_profile_profiles_profile_id_get_error.py)&#93;</code>
+**Returns**: <code>[ApiResult](browser_use/core/results.py)&#91;[ProfileView](browser_use/models/profile_view.py), [GetProfileProfilesProfileIdGetErrorBody](browser_use/errors/get_profile_profiles_profile_id_get_error.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>[ProfilesResponseWithId](browser_use/models/profiles_response_with_id.py)</code> -- Successful Response
+**On `Success`**: `payload` is <code>[ProfileView](browser_use/models/profile_view.py)</code> -- Successful Response
 
 **On `Failure`**: `error` is <code>[GetProfileProfilesProfileIdGetErrorBody](browser_use/errors/get_profile_profiles_profile_id_get_error.py)</code>
 
@@ -1566,7 +1566,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 
 | Status | `error` is |
 | --- | --- |
-| 404 | <code>[Profiles404ErrorModel](browser_use/models/profiles404_error_model.py)</code> |
+| 404 | <code>[ProfileNotFoundError](browser_use/models/profile_not_found_error.py)</code> |
 | 422 | <code>[HttpValidationError](browser_use/models/http_validation_error.py)</code> |
 | anything unmapped | <code>[RawError](browser_use/core/results.py)</code> |
 
@@ -1579,7 +1579,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def list_profiles_profiles_get(*, page_size: int | None = 10, page_number: int | None = 1, query: str | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[ProfilesResponse, ListProfilesProfilesGetErrorBody]</code></summary>
+<summary><code>def list_profiles_profiles_get(*, page_size: int | None = 10, page_number: int | None = 1, query: str | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[ProfileListResponse, ListProfilesProfilesGetErrorBody]</code></summary>
 
 <dl>
 <dd>
@@ -1611,7 +1611,7 @@ you can later search for that user by passing their identifier as the `query` pa
 result = client.profiles.with_raw_response.list_profiles_profiles_get()
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type ProfilesResponse
+        ...  # TODO: Handle 'payload' of type ProfileListResponse
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type ListProfilesProfilesGetErrorBody
 ```
@@ -1622,7 +1622,7 @@ match result:
 result = await async_client.profiles.with_raw_response.list_profiles_profiles_get()
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type ProfilesResponse
+        ...  # TODO: Handle 'payload' of type ProfileListResponse
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type ListProfilesProfilesGetErrorBody
 ```
@@ -1650,9 +1650,9 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](browser_use/core/results.py)&#91;[ProfilesResponse](browser_use/models/profiles_response.py), [ListProfilesProfilesGetErrorBody](browser_use/errors/list_profiles_profiles_get_error.py)&#93;</code>
+**Returns**: <code>[ApiResult](browser_use/core/results.py)&#91;[ProfileListResponse](browser_use/models/profile_list_response.py), [ListProfilesProfilesGetErrorBody](browser_use/errors/list_profiles_profiles_get_error.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>[ProfilesResponse](browser_use/models/profiles_response.py)</code> -- Successful Response
+**On `Success`**: `payload` is <code>[ProfileListResponse](browser_use/models/profile_list_response.py)</code> -- Successful Response
 
 **On `Failure`**: `error` is <code>[ListProfilesProfilesGetErrorBody](browser_use/errors/list_profiles_profiles_get_error.py)</code>
 
@@ -1672,7 +1672,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def update_profile_profiles_profile_id_patch(profile_id: UUID, body: ProfileUpdateRequest | ProfileUpdateRequestDict, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[ProfilesResponseWithId, UpdateProfileProfilesProfileIdPatchErrorBody]</code></summary>
+<summary><code>def update_profile_profiles_profile_id_patch(profile_id: UUID, body: ProfileUpdateRequest | ProfileUpdateRequestDict, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[ProfileView, UpdateProfileProfilesProfileIdPatchErrorBody]</code></summary>
 
 <dl>
 <dd>
@@ -1700,7 +1700,7 @@ result = client.profiles.with_raw_response.update_profile_profiles_profile_id_pa
 )
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type ProfilesResponseWithId
+        ...  # TODO: Handle 'payload' of type ProfileView
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type UpdateProfileProfilesProfileIdPatchErrorBody
 ```
@@ -1713,7 +1713,7 @@ result = await async_client.profiles.with_raw_response.update_profile_profiles_p
 )
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type ProfilesResponseWithId
+        ...  # TODO: Handle 'payload' of type ProfileView
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type UpdateProfileProfilesProfileIdPatchErrorBody
 ```
@@ -1740,9 +1740,9 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](browser_use/core/results.py)&#91;[ProfilesResponseWithId](browser_use/models/profiles_response_with_id.py), [UpdateProfileProfilesProfileIdPatchErrorBody](browser_use/errors/update_profile_profiles_profile_id_patch_error.py)&#93;</code>
+**Returns**: <code>[ApiResult](browser_use/core/results.py)&#91;[ProfileView](browser_use/models/profile_view.py), [UpdateProfileProfilesProfileIdPatchErrorBody](browser_use/errors/update_profile_profiles_profile_id_patch_error.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>[ProfilesResponseWithId](browser_use/models/profiles_response_with_id.py)</code> -- Successful Response
+**On `Success`**: `payload` is <code>[ProfileView](browser_use/models/profile_view.py)</code> -- Successful Response
 
 **On `Failure`**: `error` is <code>[UpdateProfileProfilesProfileIdPatchErrorBody](browser_use/errors/update_profile_profiles_profile_id_patch_error.py)</code>
 
@@ -1750,7 +1750,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 
 | Status | `error` is |
 | --- | --- |
-| 404 | <code>[Profiles404ErrorModel](browser_use/models/profiles404_error_model.py)</code> |
+| 404 | <code>[ProfileNotFoundError](browser_use/models/profile_not_found_error.py)</code> |
 | 422 | <code>[HttpValidationError](browser_use/models/http_validation_error.py)</code> |
 | anything unmapped | <code>[RawError](browser_use/core/results.py)</code> |
 
@@ -1939,7 +1939,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 | Status | `error` is |
 | --- | --- |
 | 400, 403, 404, 409, 429 | <code>[RawError](browser_use/core/results.py)</code> |
-| 402 | <code>[Runs402ErrorCreateRunRunsPost](browser_use/models/runs402_error_create_run_runs_post.py)</code> |
+| 402 | <code>[ApiKeySpendLimitError](browser_use/models/api_key_spend_limit_error.py)</code> |
 | 422 | <code>[HttpValidationError](browser_use/models/http_validation_error.py)</code> |
 | anything unmapped | <code>[RawError](browser_use/core/results.py)</code> |
 
@@ -2133,7 +2133,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def get_run_status_runs_run_id_status_get(run_id: UUID, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[RunsStatusResponse, GetRunStatusRunsRunIdStatusGetErrorBody]</code></summary>
+<summary><code>def get_run_status_runs_run_id_status_get(run_id: UUID, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[RunStatusResponse, GetRunStatusRunsRunIdStatusGetErrorBody]</code></summary>
 
 <dl>
 <dd>
@@ -2164,7 +2164,7 @@ result = client.runs.with_raw_response.get_run_status_runs_run_id_status_get(
 )
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type RunsStatusResponse
+        ...  # TODO: Handle 'payload' of type RunStatusResponse
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type GetRunStatusRunsRunIdStatusGetErrorBody
 ```
@@ -2177,7 +2177,7 @@ result = await async_client.runs.with_raw_response.get_run_status_runs_run_id_st
 )
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type RunsStatusResponse
+        ...  # TODO: Handle 'payload' of type RunStatusResponse
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type GetRunStatusRunsRunIdStatusGetErrorBody
 ```
@@ -2203,9 +2203,9 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](browser_use/core/results.py)&#91;[RunsStatusResponse](browser_use/models/runs_status_response.py), [GetRunStatusRunsRunIdStatusGetErrorBody](browser_use/errors/get_run_status_runs_run_id_status_get_error.py)&#93;</code>
+**Returns**: <code>[ApiResult](browser_use/core/results.py)&#91;[RunStatusResponse](browser_use/models/run_status_response.py), [GetRunStatusRunsRunIdStatusGetErrorBody](browser_use/errors/get_run_status_runs_run_id_status_get_error.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>[RunsStatusResponse](browser_use/models/runs_status_response.py)</code> -- Successful Response
+**On `Success`**: `payload` is <code>[RunStatusResponse](browser_use/models/run_status_response.py)</code> -- Successful Response
 
 **On `Failure`**: `error` is <code>[GetRunStatusRunsRunIdStatusGetErrorBody](browser_use/errors/get_run_status_runs_run_id_status_get_error.py)</code>
 
@@ -2409,7 +2409,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 > Source: [Sessions](browser_use/apis/sessions.py)
 
 <details>
-<summary><code>def cancel_queued_message_sessions_session_id_queue_message_id_delete(session_id: UUID, message_id: int, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[SessionsQueueResponse, CancelQueuedMessageSessionsSessionIdQueueMessageIdDeleteErrorBody]</code></summary>
+<summary><code>def cancel_queued_message_sessions_session_id_queue_message_id_delete(session_id: UUID, message_id: int, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[QueuedMessage, CancelQueuedMessageSessionsSessionIdQueueMessageIdDeleteErrorBody]</code></summary>
 
 <dl>
 <dd>
@@ -2437,7 +2437,7 @@ result = client.sessions.with_raw_response.cancel_queued_message_sessions_sessio
 )
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type SessionsQueueResponse
+        ...  # TODO: Handle 'payload' of type QueuedMessage
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type CancelQueuedMessageSessionsSessionIdQueueMessageIdDeleteErrorBody
 ```
@@ -2450,7 +2450,7 @@ result = await async_client.sessions.with_raw_response.cancel_queued_message_ses
 )
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type SessionsQueueResponse
+        ...  # TODO: Handle 'payload' of type QueuedMessage
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type CancelQueuedMessageSessionsSessionIdQueueMessageIdDeleteErrorBody
 ```
@@ -2477,9 +2477,9 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](browser_use/core/results.py)&#91;[SessionsQueueResponse](browser_use/models/sessions_queue_response.py), [CancelQueuedMessageSessionsSessionIdQueueMessageIdDeleteErrorBody](browser_use/errors/cancel_queued_message_sessions_session_id_queue_message_id_delete_error.py)&#93;</code>
+**Returns**: <code>[ApiResult](browser_use/core/results.py)&#91;[QueuedMessage](browser_use/models/queued_message.py), [CancelQueuedMessageSessionsSessionIdQueueMessageIdDeleteErrorBody](browser_use/errors/cancel_queued_message_sessions_session_id_queue_message_id_delete_error.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>[SessionsQueueResponse](browser_use/models/sessions_queue_response.py)</code> -- Successful Response
+**On `Success`**: `payload` is <code>[QueuedMessage](browser_use/models/queued_message.py)</code> -- Successful Response
 
 **On `Failure`**: `error` is <code>[CancelQueuedMessageSessionsSessionIdQueueMessageIdDeleteErrorBody](browser_use/errors/cancel_queued_message_sessions_session_id_queue_message_id_delete_error.py)</code>
 
@@ -2500,7 +2500,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def create_session_share_sessions_session_id_share_post(session_id: UUID, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[SessionsShareResponse, CreateSessionShareSessionsSessionIdSharePostErrorBody]</code></summary>
+<summary><code>def create_session_share_sessions_session_id_share_post(session_id: UUID, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[SessionShareInfo, CreateSessionShareSessionsSessionIdSharePostErrorBody]</code></summary>
 
 <dl>
 <dd>
@@ -2530,7 +2530,7 @@ result = client.sessions.with_raw_response.create_session_share_sessions_session
 )
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type SessionsShareResponse
+        ...  # TODO: Handle 'payload' of type SessionShareInfo
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type CreateSessionShareSessionsSessionIdSharePostErrorBody
 ```
@@ -2543,7 +2543,7 @@ result = await async_client.sessions.with_raw_response.create_session_share_sess
 )
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type SessionsShareResponse
+        ...  # TODO: Handle 'payload' of type SessionShareInfo
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type CreateSessionShareSessionsSessionIdSharePostErrorBody
 ```
@@ -2569,9 +2569,9 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](browser_use/core/results.py)&#91;[SessionsShareResponse](browser_use/models/sessions_share_response.py), [CreateSessionShareSessionsSessionIdSharePostErrorBody](browser_use/errors/create_session_share_sessions_session_id_share_post_error.py)&#93;</code>
+**Returns**: <code>[ApiResult](browser_use/core/results.py)&#91;[SessionShareInfo](browser_use/models/session_share_info.py), [CreateSessionShareSessionsSessionIdSharePostErrorBody](browser_use/errors/create_session_share_sessions_session_id_share_post_error.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>[SessionsShareResponse](browser_use/models/sessions_share_response.py)</code> -- Successful Response
+**On `Success`**: `payload` is <code>[SessionShareInfo](browser_use/models/session_share_info.py)</code> -- Successful Response
 
 **On `Failure`**: `error` is <code>[CreateSessionShareSessionsSessionIdSharePostErrorBody](browser_use/errors/create_session_share_sessions_session_id_share_post_error.py)</code>
 
@@ -2695,7 +2695,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def get_session_cost_sessions_session_id_cost_get(session_id: UUID, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[SessionsCostResponse, GetSessionCostSessionsSessionIdCostGetErrorBody]</code></summary>
+<summary><code>def get_session_cost_sessions_session_id_cost_get(session_id: UUID, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[SessionCostResponse, GetSessionCostSessionsSessionIdCostGetErrorBody]</code></summary>
 
 <dl>
 <dd>
@@ -2735,7 +2735,7 @@ result = client.sessions.with_raw_response.get_session_cost_sessions_session_id_
 )
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type SessionsCostResponse
+        ...  # TODO: Handle 'payload' of type SessionCostResponse
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type GetSessionCostSessionsSessionIdCostGetErrorBody
 ```
@@ -2748,7 +2748,7 @@ result = await async_client.sessions.with_raw_response.get_session_cost_sessions
 )
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type SessionsCostResponse
+        ...  # TODO: Handle 'payload' of type SessionCostResponse
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type GetSessionCostSessionsSessionIdCostGetErrorBody
 ```
@@ -2774,9 +2774,9 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](browser_use/core/results.py)&#91;[SessionsCostResponse](browser_use/models/sessions_cost_response.py), [GetSessionCostSessionsSessionIdCostGetErrorBody](browser_use/errors/get_session_cost_sessions_session_id_cost_get_error.py)&#93;</code>
+**Returns**: <code>[ApiResult](browser_use/core/results.py)&#91;[SessionCostResponse](browser_use/models/session_cost_response.py), [GetSessionCostSessionsSessionIdCostGetErrorBody](browser_use/errors/get_session_cost_sessions_session_id_cost_get_error.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>[SessionsCostResponse](browser_use/models/sessions_cost_response.py)</code> -- Successful Response
+**On `Success`**: `payload` is <code>[SessionCostResponse](browser_use/models/session_cost_response.py)</code> -- Successful Response
 
 **On `Failure`**: `error` is <code>[GetSessionCostSessionsSessionIdCostGetErrorBody](browser_use/errors/get_session_cost_sessions_session_id_cost_get_error.py)</code>
 
@@ -2797,7 +2797,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def get_session_queue_message_sessions_session_id_queue_message_id_get(session_id: UUID, message_id: int, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[SessionsQueueResponse, GetSessionQueueMessageSessionsSessionIdQueueMessageIdGetErrorBody]</code></summary>
+<summary><code>def get_session_queue_message_sessions_session_id_queue_message_id_get(session_id: UUID, message_id: int, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[QueuedMessage, GetSessionQueueMessageSessionsSessionIdQueueMessageIdGetErrorBody]</code></summary>
 
 <dl>
 <dd>
@@ -2825,7 +2825,7 @@ result = client.sessions.with_raw_response.get_session_queue_message_sessions_se
 )
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type SessionsQueueResponse
+        ...  # TODO: Handle 'payload' of type QueuedMessage
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type GetSessionQueueMessageSessionsSessionIdQueueMessageIdGetErrorBody
 ```
@@ -2838,7 +2838,7 @@ result = await async_client.sessions.with_raw_response.get_session_queue_message
 )
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type SessionsQueueResponse
+        ...  # TODO: Handle 'payload' of type QueuedMessage
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type GetSessionQueueMessageSessionsSessionIdQueueMessageIdGetErrorBody
 ```
@@ -2865,9 +2865,9 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](browser_use/core/results.py)&#91;[SessionsQueueResponse](browser_use/models/sessions_queue_response.py), [GetSessionQueueMessageSessionsSessionIdQueueMessageIdGetErrorBody](browser_use/errors/get_session_queue_message_sessions_session_id_queue_message_id_get_error.py)&#93;</code>
+**Returns**: <code>[ApiResult](browser_use/core/results.py)&#91;[QueuedMessage](browser_use/models/queued_message.py), [GetSessionQueueMessageSessionsSessionIdQueueMessageIdGetErrorBody](browser_use/errors/get_session_queue_message_sessions_session_id_queue_message_id_get_error.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>[SessionsQueueResponse](browser_use/models/sessions_queue_response.py)</code> -- Successful Response
+**On `Success`**: `payload` is <code>[QueuedMessage](browser_use/models/queued_message.py)</code> -- Successful Response
 
 **On `Failure`**: `error` is <code>[GetSessionQueueMessageSessionsSessionIdQueueMessageIdGetErrorBody](browser_use/errors/get_session_queue_message_sessions_session_id_queue_message_id_get_error.py)</code>
 
@@ -2888,7 +2888,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def get_session_sessions_session_id_get(session_id: UUID, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[SessionsResponseWithSessionId, GetSessionSessionsSessionIdGetErrorBody]</code></summary>
+<summary><code>def get_session_sessions_session_id_get(session_id: UUID, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[SessionInfo, GetSessionSessionsSessionIdGetErrorBody]</code></summary>
 
 <dl>
 <dd>
@@ -2919,7 +2919,7 @@ result = client.sessions.with_raw_response.get_session_sessions_session_id_get(
 )
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type SessionsResponseWithSessionId
+        ...  # TODO: Handle 'payload' of type SessionInfo
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type GetSessionSessionsSessionIdGetErrorBody
 ```
@@ -2932,7 +2932,7 @@ result = await async_client.sessions.with_raw_response.get_session_sessions_sess
 )
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type SessionsResponseWithSessionId
+        ...  # TODO: Handle 'payload' of type SessionInfo
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type GetSessionSessionsSessionIdGetErrorBody
 ```
@@ -2958,9 +2958,9 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](browser_use/core/results.py)&#91;[SessionsResponseWithSessionId](browser_use/models/sessions_response_with_session_id.py), [GetSessionSessionsSessionIdGetErrorBody](browser_use/errors/get_session_sessions_session_id_get_error.py)&#93;</code>
+**Returns**: <code>[ApiResult](browser_use/core/results.py)&#91;[SessionInfo](browser_use/models/session_info.py), [GetSessionSessionsSessionIdGetErrorBody](browser_use/errors/get_session_sessions_session_id_get_error.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>[SessionsResponseWithSessionId](browser_use/models/sessions_response_with_session_id.py)</code> -- Successful Response
+**On `Success`**: `payload` is <code>[SessionInfo](browser_use/models/session_info.py)</code> -- Successful Response
 
 **On `Failure`**: `error` is <code>[GetSessionSessionsSessionIdGetErrorBody](browser_use/errors/get_session_sessions_session_id_get_error.py)</code>
 
@@ -3178,7 +3178,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def list_sessions_sessions_get(*, limit: int | None = 20, cursor: str | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[SessionsResponse, ListSessionsSessionsGetErrorBody]</code></summary>
+<summary><code>def list_sessions_sessions_get(*, limit: int | None = 20, cursor: str | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[SessionListResponse, ListSessionsSessionsGetErrorBody]</code></summary>
 
 <dl>
 <dd>
@@ -3216,7 +3216,7 @@ projects with many sessions.
 result = client.sessions.with_raw_response.list_sessions_sessions_get()
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type SessionsResponse
+        ...  # TODO: Handle 'payload' of type SessionListResponse
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type ListSessionsSessionsGetErrorBody
 ```
@@ -3227,7 +3227,7 @@ match result:
 result = await async_client.sessions.with_raw_response.list_sessions_sessions_get()
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type SessionsResponse
+        ...  # TODO: Handle 'payload' of type SessionListResponse
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type ListSessionsSessionsGetErrorBody
 ```
@@ -3254,9 +3254,9 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](browser_use/core/results.py)&#91;[SessionsResponse](browser_use/models/sessions_response.py), [ListSessionsSessionsGetErrorBody](browser_use/errors/list_sessions_sessions_get_error.py)&#93;</code>
+**Returns**: <code>[ApiResult](browser_use/core/results.py)&#91;[SessionListResponse](browser_use/models/session_list_response.py), [ListSessionsSessionsGetErrorBody](browser_use/errors/list_sessions_sessions_get_error.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>[SessionsResponse](browser_use/models/sessions_response.py)</code> -- Successful Response
+**On `Success`**: `payload` is <code>[SessionListResponse](browser_use/models/session_list_response.py)</code> -- Successful Response
 
 **On `Failure`**: `error` is <code>[ListSessionsSessionsGetErrorBody](browser_use/errors/list_sessions_sessions_get_error.py)</code>
 
@@ -3373,7 +3373,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def queue_session_message_sessions_session_id_queue_post(session_id: UUID, body: QueueMessageRequest | QueueMessageRequestDict, *, x_v4_queue_deduplicate: str | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[SessionsQueueResponse, QueueSessionMessageSessionsSessionIdQueuePostErrorBody]</code></summary>
+<summary><code>def queue_session_message_sessions_session_id_queue_post(session_id: UUID, body: QueueMessageRequest | QueueMessageRequestDict, *, x_v4_queue_deduplicate: str | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[QueuedMessage, QueueSessionMessageSessionsSessionIdQueuePostErrorBody]</code></summary>
 
 <dl>
 <dd>
@@ -3405,7 +3405,7 @@ result = client.sessions.with_raw_response.queue_session_message_sessions_sessio
 )
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type SessionsQueueResponse
+        ...  # TODO: Handle 'payload' of type QueuedMessage
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type QueueSessionMessageSessionsSessionIdQueuePostErrorBody
 ```
@@ -3418,7 +3418,7 @@ result = await async_client.sessions.with_raw_response.queue_session_message_ses
 )
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type SessionsQueueResponse
+        ...  # TODO: Handle 'payload' of type QueuedMessage
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type QueueSessionMessageSessionsSessionIdQueuePostErrorBody
 ```
@@ -3446,9 +3446,9 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](browser_use/core/results.py)&#91;[SessionsQueueResponse](browser_use/models/sessions_queue_response.py), [QueueSessionMessageSessionsSessionIdQueuePostErrorBody](browser_use/errors/queue_session_message_sessions_session_id_queue_post_error.py)&#93;</code>
+**Returns**: <code>[ApiResult](browser_use/core/results.py)&#91;[QueuedMessage](browser_use/models/queued_message.py), [QueueSessionMessageSessionsSessionIdQueuePostErrorBody](browser_use/errors/queue_session_message_sessions_session_id_queue_post_error.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>[SessionsQueueResponse](browser_use/models/sessions_queue_response.py)</code> -- Successful Response
+**On `Success`**: `payload` is <code>[QueuedMessage](browser_use/models/queued_message.py)</code> -- Successful Response
 
 **On `Failure`**: `error` is <code>[QueueSessionMessageSessionsSessionIdQueuePostErrorBody](browser_use/errors/queue_session_message_sessions_session_id_queue_post_error.py)</code>
 
@@ -3456,7 +3456,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 
 | Status | `error` is |
 | --- | --- |
-| 402 | <code>[SessionsQueue402ErrorQueueSessionMessageSessionsSessionIdQueuePost](browser_use/models/sessions_queue402_error_queue_session_message_sessions_session_id_queue_post.py)</code> |
+| 402 | <code>[ApiKeySpendLimitError](browser_use/models/api_key_spend_limit_error.py)</code> |
 | 403, 404, 429 | <code>[RawError](browser_use/core/results.py)</code> |
 | 422 | <code>[HttpValidationError](browser_use/models/http_validation_error.py)</code> |
 | anything unmapped | <code>[RawError](browser_use/core/results.py)</code> |
@@ -3561,7 +3561,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def update_session_sessions_session_id_patch(session_id: UUID, body: SessionUpdateRequest | SessionUpdateRequestDict, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[SessionsResponseWithSessionId, UpdateSessionSessionsSessionIdPatchErrorBody]</code></summary>
+<summary><code>def update_session_sessions_session_id_patch(session_id: UUID, body: SessionUpdateRequest | SessionUpdateRequestDict, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[SessionInfo, UpdateSessionSessionsSessionIdPatchErrorBody]</code></summary>
 
 <dl>
 <dd>
@@ -3595,7 +3595,7 @@ result = client.sessions.with_raw_response.update_session_sessions_session_id_pa
 )
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type SessionsResponseWithSessionId
+        ...  # TODO: Handle 'payload' of type SessionInfo
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type UpdateSessionSessionsSessionIdPatchErrorBody
 ```
@@ -3608,7 +3608,7 @@ result = await async_client.sessions.with_raw_response.update_session_sessions_s
 )
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type SessionsResponseWithSessionId
+        ...  # TODO: Handle 'payload' of type SessionInfo
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type UpdateSessionSessionsSessionIdPatchErrorBody
 ```
@@ -3635,9 +3635,9 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](browser_use/core/results.py)&#91;[SessionsResponseWithSessionId](browser_use/models/sessions_response_with_session_id.py), [UpdateSessionSessionsSessionIdPatchErrorBody](browser_use/errors/update_session_sessions_session_id_patch_error.py)&#93;</code>
+**Returns**: <code>[ApiResult](browser_use/core/results.py)&#91;[SessionInfo](browser_use/models/session_info.py), [UpdateSessionSessionsSessionIdPatchErrorBody](browser_use/errors/update_session_sessions_session_id_patch_error.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>[SessionsResponseWithSessionId](browser_use/models/sessions_response_with_session_id.py)</code> -- Successful Response
+**On `Success`**: `payload` is <code>[SessionInfo](browser_use/models/session_info.py)</code> -- Successful Response
 
 **On `Failure`**: `error` is <code>[UpdateSessionSessionsSessionIdPatchErrorBody](browser_use/errors/update_session_sessions_session_id_patch_error.py)</code>
 
@@ -3658,7 +3658,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def update_session_share_sessions_session_id_share_put(session_id: UUID, body: SessionShareUpdateRequest | SessionShareUpdateRequestDict, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[SessionsShareResponse, UpdateSessionShareSessionsSessionIdSharePutErrorBody]</code></summary>
+<summary><code>def update_session_share_sessions_session_id_share_put(session_id: UUID, body: SessionShareUpdateRequest | SessionShareUpdateRequestDict, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[SessionShareInfo, UpdateSessionShareSessionsSessionIdSharePutErrorBody]</code></summary>
 
 <dl>
 <dd>
@@ -3686,7 +3686,7 @@ result = client.sessions.with_raw_response.update_session_share_sessions_session
 )
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type SessionsShareResponse
+        ...  # TODO: Handle 'payload' of type SessionShareInfo
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type UpdateSessionShareSessionsSessionIdSharePutErrorBody
 ```
@@ -3699,7 +3699,7 @@ result = await async_client.sessions.with_raw_response.update_session_share_sess
 )
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type SessionsShareResponse
+        ...  # TODO: Handle 'payload' of type SessionShareInfo
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type UpdateSessionShareSessionsSessionIdSharePutErrorBody
 ```
@@ -3726,9 +3726,9 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](browser_use/core/results.py)&#91;[SessionsShareResponse](browser_use/models/sessions_share_response.py), [UpdateSessionShareSessionsSessionIdSharePutErrorBody](browser_use/errors/update_session_share_sessions_session_id_share_put_error.py)&#93;</code>
+**Returns**: <code>[ApiResult](browser_use/core/results.py)&#91;[SessionShareInfo](browser_use/models/session_share_info.py), [UpdateSessionShareSessionsSessionIdSharePutErrorBody](browser_use/errors/update_session_share_sessions_session_id_share_put_error.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>[SessionsShareResponse](browser_use/models/sessions_share_response.py)</code> -- Successful Response
+**On `Success`**: `payload` is <code>[SessionShareInfo](browser_use/models/session_share_info.py)</code> -- Successful Response
 
 **On `Failure`**: `error` is <code>[UpdateSessionShareSessionsSessionIdSharePutErrorBody](browser_use/errors/update_session_share_sessions_session_id_share_put_error.py)</code>
 
@@ -3753,7 +3753,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 > Source: [Wallets](browser_use/apis/wallets.py)
 
 <details>
-<summary><code>def get_stripe_link_status_stripe_link_get(*, request_options: RequestOptionsOrDict | None = None) -> ApiResult[StripeLinkResponse, GetStripeLinkStatusStripeLinkGetErrorBody]</code></summary>
+<summary><code>def get_stripe_link_status_stripe_link_get(*, request_options: RequestOptionsOrDict | None = None) -> ApiResult[StripeLinkStatusResponse, GetStripeLinkStatusStripeLinkGetErrorBody]</code></summary>
 
 <dl>
 <dd>
@@ -3783,7 +3783,7 @@ which is validated again there against this same project.
 result = client.wallets.with_raw_response.get_stripe_link_status_stripe_link_get()
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type StripeLinkResponse
+        ...  # TODO: Handle 'payload' of type StripeLinkStatusResponse
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type GetStripeLinkStatusStripeLinkGetErrorBody
 ```
@@ -3794,7 +3794,7 @@ match result:
 result = await async_client.wallets.with_raw_response.get_stripe_link_status_stripe_link_get()
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type StripeLinkResponse
+        ...  # TODO: Handle 'payload' of type StripeLinkStatusResponse
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type GetStripeLinkStatusStripeLinkGetErrorBody
 ```
@@ -3819,9 +3819,9 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](browser_use/core/results.py)&#91;[StripeLinkResponse](browser_use/models/stripe_link_response.py), [GetStripeLinkStatusStripeLinkGetErrorBody](browser_use/errors/get_stripe_link_status_stripe_link_get_error.py)&#93;</code>
+**Returns**: <code>[ApiResult](browser_use/core/results.py)&#91;[StripeLinkStatusResponse](browser_use/models/stripe_link_status_response.py), [GetStripeLinkStatusStripeLinkGetErrorBody](browser_use/errors/get_stripe_link_status_stripe_link_get_error.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>[StripeLinkResponse](browser_use/models/stripe_link_response.py)</code> -- Successful Response
+**On `Success`**: `payload` is <code>[StripeLinkStatusResponse](browser_use/models/stripe_link_status_response.py)</code> -- Successful Response
 
 **On `Failure`**: `error` is <code>[GetStripeLinkStatusStripeLinkGetErrorBody](browser_use/errors/get_stripe_link_status_stripe_link_get_error.py)</code>
 
@@ -4379,7 +4379,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def list_workspace_files_workspaces_workspace_id_files_get(workspace_id: UUID, *, prefix: str | None = None, limit: int | None = 50, cursor: str | None = None, include_urls: bool | None = False, content_disposition: ContentdispositionOrStr | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[WorkspaceFileListResponse, ListWorkspaceFilesWorkspacesWorkspaceIdFilesGetErrorBody]</code></summary>
+<summary><code>def list_workspace_files_workspaces_workspace_id_files_get(workspace_id: UUID, *, prefix: str | None = "", limit: int | None = 50, cursor: str | None = None, include_urls: bool | None = False, content_disposition: ContentdispositionOrStr | None = None, request_options: RequestOptionsOrDict | None = None) -> ApiResult[WorkspaceFileListResponse, ListWorkspaceFilesWorkspacesWorkspaceIdFilesGetErrorBody]</code></summary>
 
 <dl>
 <dd>
@@ -4436,7 +4436,7 @@ match result:
 | Name | Type | Description |
 | --- | --- | --- |
 | <code>workspace_id</code> | <code>UUID</code> | Value sent with the request. |
-| <code>prefix</code> | <code>str \| None</code> | Value sent with the request.<br>**Default**: <code>None</code> |
+| <code>prefix</code> | <code>str \| None</code> | Value sent with the request.<br>**Default**: <code>""</code> |
 | <code>limit</code> | <code>int \| None</code> | Value sent with the request.<br>**Default**: <code>50</code> |
 | <code>cursor</code> | <code>str \| None</code> | Value sent with the request.<br>**Default**: <code>None</code> |
 | <code>include_urls</code> | <code>bool \| None</code> | Value sent with the request.<br>**Default**: <code>False</code> |

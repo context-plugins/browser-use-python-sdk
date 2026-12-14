@@ -76,16 +76,15 @@ from ..errors.update_session_share_sessions_session_id_share_put_error import (
 )
 from ..models.queue_list_response import QueueListResponse
 from ..models.queue_message_request import QueueMessageRequest, QueueMessageRequestDict
+from ..models.queued_message import QueuedMessage
 from ..models.session_cost_cap_request import SessionCostCapRequest, SessionCostCapRequestDict
 from ..models.session_cost_cap_response import SessionCostCapResponse
+from ..models.session_cost_response import SessionCostResponse
+from ..models.session_info import SessionInfo
+from ..models.session_list_response import SessionListResponse
 from ..models.session_share_info import SessionShareInfo
 from ..models.session_share_update_request import SessionShareUpdateRequest, SessionShareUpdateRequestDict
 from ..models.session_update_request import SessionUpdateRequest, SessionUpdateRequestDict
-from ..models.sessions_cost_response import SessionsCostResponse
-from ..models.sessions_queue_response import SessionsQueueResponse
-from ..models.sessions_response import SessionsResponse
-from ..models.sessions_response_with_session_id import SessionsResponseWithSessionId
-from ..models.sessions_share_response import SessionsShareResponse
 from ..server.server import Server
 
 
@@ -95,7 +94,7 @@ class Sessions:
 
     def cancel_queued_message_sessions_session_id_queue_message_id_delete(
         self, session_id: UUID, message_id: int, *, request_options: RequestOptionsOrDict | None = None
-    ) -> SessionsQueueResponse:
+    ) -> QueuedMessage:
         """Remove a still-pending queued message; 409 once the drain has claimed it.
 
         Args:
@@ -119,7 +118,7 @@ class Sessions:
 
     def create_session_share_sessions_session_id_share_post(
         self, session_id: UUID, *, request_options: RequestOptionsOrDict | None = None
-    ) -> SessionsShareResponse:
+    ) -> SessionShareInfo:
         """Enable sharing: reactivates the session's existing share (stable token, so a link that was toggled off keeps
         working when re-enabled) or creates one on first use.
 
@@ -175,7 +174,7 @@ class Sessions:
 
     def get_session_cost_sessions_session_id_cost_get(
         self, session_id: UUID, *, request_options: RequestOptionsOrDict | None = None
-    ) -> SessionsCostResponse:
+    ) -> SessionCostResponse:
         """Everything this session has cost so far, split by source.
 
         A run's ``total_cost_usd`` is its LLM (and web-search) charge only. Browser time and proxy bandwidth are metered
@@ -206,7 +205,7 @@ class Sessions:
 
     def get_session_queue_message_sessions_session_id_queue_message_id_get(
         self, session_id: UUID, message_id: int, *, request_options: RequestOptionsOrDict | None = None
-    ) -> SessionsQueueResponse:
+    ) -> QueuedMessage:
         """Read one queued message including terminal handoff states.
 
         Args:
@@ -229,7 +228,7 @@ class Sessions:
 
     def get_session_sessions_session_id_get(
         self, session_id: UUID, *, request_options: RequestOptionsOrDict | None = None
-    ) -> SessionsResponseWithSessionId:
+    ) -> SessionInfo:
         """Session detail — the same slim shape as one GET /sessions row (its latest run). Doubles as the busy/idle poll
         for a conversation (POLL rate bucket): slim columns only, indexed public_session_id lookup, never the heavy
         result/token fields.
@@ -309,7 +308,7 @@ class Sessions:
 
     def list_sessions_sessions_get(
         self, *, limit: int | None = 20, cursor: str | None = None, request_options: RequestOptionsOrDict | None = None
-    ) -> SessionsResponse:
+    ) -> SessionListResponse:
         """List the project's V4 sessions — one row per session (its most recent run), most-recent first.
 
         A session is a conversation: follow-up runs reuse the same public_session_id, so GET /api/v4/runs would list one
@@ -372,7 +371,7 @@ class Sessions:
         *,
         x_v4_queue_deduplicate: str | None = None,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> SessionsQueueResponse:
+    ) -> QueuedMessage:
         """Send a message to a session. If the session is busy it waits on the queue and runs as the next turn; if idle
         it drains immediately.
 
@@ -393,8 +392,7 @@ class Sessions:
             ApiError: The project has no credits available, or the authenticating API key has reached its recorded
                 monthly total-spend soft stop. Zero Data Retention is enabled on the project (V4 unsupported). Run,
                 session, workspace, or profile not found. The session message queue is full. Validation Error ``error``
-                is ``SessionsQueue402ErrorQueueSessionMessageSessionsSessionIdQueuePost | HttpValidationError |
-                RawError``."""
+                is ``ApiKeySpendLimitError | HttpValidationError | RawError``."""
         return unwrap(
             self._with_raw_response.queue_session_message_sessions_session_id_queue_post(
                 session_id, body, x_v4_queue_deduplicate=x_v4_queue_deduplicate, request_options=request_options
@@ -434,7 +432,7 @@ class Sessions:
         body: SessionUpdateRequest | SessionUpdateRequestDict,
         *,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> SessionsResponseWithSessionId:
+    ) -> SessionInfo:
         """Rename a session.
 
         ``session_title`` is denormalized onto every run in the session (the session list reads the latest run), so a
@@ -466,7 +464,7 @@ class Sessions:
         body: SessionShareUpdateRequest | SessionShareUpdateRequestDict,
         *,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> SessionsShareResponse:
+    ) -> SessionShareInfo:
         """Toggle the session's share link on/off.
 
         Args:
@@ -498,7 +496,7 @@ class AsyncSessions:
 
     async def cancel_queued_message_sessions_session_id_queue_message_id_delete(
         self, session_id: UUID, message_id: int, *, request_options: AsyncRequestOptionsOrDict | None = None
-    ) -> SessionsQueueResponse:
+    ) -> QueuedMessage:
         """Remove a still-pending queued message; 409 once the drain has claimed it.
 
         Args:
@@ -522,7 +520,7 @@ class AsyncSessions:
 
     async def create_session_share_sessions_session_id_share_post(
         self, session_id: UUID, *, request_options: AsyncRequestOptionsOrDict | None = None
-    ) -> SessionsShareResponse:
+    ) -> SessionShareInfo:
         """Enable sharing: reactivates the session's existing share (stable token, so a link that was toggled off keeps
         working when re-enabled) or creates one on first use.
 
@@ -578,7 +576,7 @@ class AsyncSessions:
 
     async def get_session_cost_sessions_session_id_cost_get(
         self, session_id: UUID, *, request_options: AsyncRequestOptionsOrDict | None = None
-    ) -> SessionsCostResponse:
+    ) -> SessionCostResponse:
         """Everything this session has cost so far, split by source.
 
         A run's ``total_cost_usd`` is its LLM (and web-search) charge only. Browser time and proxy bandwidth are metered
@@ -609,7 +607,7 @@ class AsyncSessions:
 
     async def get_session_queue_message_sessions_session_id_queue_message_id_get(
         self, session_id: UUID, message_id: int, *, request_options: AsyncRequestOptionsOrDict | None = None
-    ) -> SessionsQueueResponse:
+    ) -> QueuedMessage:
         """Read one queued message including terminal handoff states.
 
         Args:
@@ -632,7 +630,7 @@ class AsyncSessions:
 
     async def get_session_sessions_session_id_get(
         self, session_id: UUID, *, request_options: AsyncRequestOptionsOrDict | None = None
-    ) -> SessionsResponseWithSessionId:
+    ) -> SessionInfo:
         """Session detail — the same slim shape as one GET /sessions row (its latest run). Doubles as the busy/idle poll
         for a conversation (POLL rate bucket): slim columns only, indexed public_session_id lookup, never the heavy
         result/token fields.
@@ -718,7 +716,7 @@ class AsyncSessions:
         limit: int | None = 20,
         cursor: str | None = None,
         request_options: AsyncRequestOptionsOrDict | None = None,
-    ) -> SessionsResponse:
+    ) -> SessionListResponse:
         """List the project's V4 sessions — one row per session (its most recent run), most-recent first.
 
         A session is a conversation: follow-up runs reuse the same public_session_id, so GET /api/v4/runs would list one
@@ -781,7 +779,7 @@ class AsyncSessions:
         *,
         x_v4_queue_deduplicate: str | None = None,
         request_options: AsyncRequestOptionsOrDict | None = None,
-    ) -> SessionsQueueResponse:
+    ) -> QueuedMessage:
         """Send a message to a session. If the session is busy it waits on the queue and runs as the next turn; if idle
         it drains immediately.
 
@@ -802,8 +800,7 @@ class AsyncSessions:
             ApiError: The project has no credits available, or the authenticating API key has reached its recorded
                 monthly total-spend soft stop. Zero Data Retention is enabled on the project (V4 unsupported). Run,
                 session, workspace, or profile not found. The session message queue is full. Validation Error ``error``
-                is ``SessionsQueue402ErrorQueueSessionMessageSessionsSessionIdQueuePost | HttpValidationError |
-                RawError``."""
+                is ``ApiKeySpendLimitError | HttpValidationError | RawError``."""
         return unwrap(
             await self._with_raw_response.queue_session_message_sessions_session_id_queue_post(
                 session_id, body, x_v4_queue_deduplicate=x_v4_queue_deduplicate, request_options=request_options
@@ -843,7 +840,7 @@ class AsyncSessions:
         body: SessionUpdateRequest | SessionUpdateRequestDict,
         *,
         request_options: AsyncRequestOptionsOrDict | None = None,
-    ) -> SessionsResponseWithSessionId:
+    ) -> SessionInfo:
         """Rename a session.
 
         ``session_title`` is denormalized onto every run in the session (the session list reads the latest run), so a
@@ -875,7 +872,7 @@ class AsyncSessions:
         body: SessionShareUpdateRequest | SessionShareUpdateRequestDict,
         *,
         request_options: AsyncRequestOptionsOrDict | None = None,
-    ) -> SessionsShareResponse:
+    ) -> SessionShareInfo:
         """Toggle the session's share link on/off.
 
         Args:
@@ -904,7 +901,7 @@ class AsyncSessions:
 class SessionsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
     def cancel_queued_message_sessions_session_id_queue_message_id_delete(
         self, session_id: UUID, message_id: int, *, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[SessionsQueueResponse, CancelQueuedMessageSessionsSessionIdQueueMessageIdDeleteErrorBody]:
+    ) -> ApiResult[QueuedMessage, CancelQueuedMessageSessionsSessionIdQueueMessageIdDeleteErrorBody]:
         """Remove a still-pending queued message; 409 once the drain has claimed it.
 
         Args:
@@ -921,14 +918,14 @@ class SessionsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]
             path_params=[param[UUID]("session_id", session_id), param[int]("message_id", message_id)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.api_key_header,
-            decoder=json_decoder[SessionsQueueResponse],
+            decoder=json_decoder[QueuedMessage],
             error_mapper=cancel_queued_message_sessions_session_id_queue_message_id_delete_error_mapper,
             request_options=request_options,
         )
 
     def create_session_share_sessions_session_id_share_post(
         self, session_id: UUID, *, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[SessionsShareResponse, CreateSessionShareSessionsSessionIdSharePostErrorBody]:
+    ) -> ApiResult[SessionShareInfo, CreateSessionShareSessionsSessionIdSharePostErrorBody]:
         """Enable sharing: reactivates the session's existing share (stable token, so a link that was toggled off keeps
         working when re-enabled) or creates one on first use.
 
@@ -945,7 +942,7 @@ class SessionsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]
             path_params=[param[UUID]("session_id", session_id)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.api_key_header,
-            decoder=json_decoder[SessionsShareResponse],
+            decoder=json_decoder[SessionShareInfo],
             error_mapper=create_session_share_sessions_session_id_share_post_error_mapper,
             request_options=request_options,
         )
@@ -984,7 +981,7 @@ class SessionsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]
 
     def get_session_cost_sessions_session_id_cost_get(
         self, session_id: UUID, *, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[SessionsCostResponse, GetSessionCostSessionsSessionIdCostGetErrorBody]:
+    ) -> ApiResult[SessionCostResponse, GetSessionCostSessionsSessionIdCostGetErrorBody]:
         """Everything this session has cost so far, split by source.
 
         A run's ``total_cost_usd`` is its LLM (and web-search) charge only. Browser time and proxy bandwidth are metered
@@ -1008,14 +1005,14 @@ class SessionsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]
             url_template=self._server.default("/sessions/{session_id}/cost"),
             path_params=[param[UUID]("session_id", session_id)],
             auth_scheme=self._auth.api_key_header,
-            decoder=json_decoder[SessionsCostResponse],
+            decoder=json_decoder[SessionCostResponse],
             error_mapper=get_session_cost_sessions_session_id_cost_get_error_mapper,
             request_options=request_options,
         )
 
     def get_session_queue_message_sessions_session_id_queue_message_id_get(
         self, session_id: UUID, message_id: int, *, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[SessionsQueueResponse, GetSessionQueueMessageSessionsSessionIdQueueMessageIdGetErrorBody]:
+    ) -> ApiResult[QueuedMessage, GetSessionQueueMessageSessionsSessionIdQueueMessageIdGetErrorBody]:
         """Read one queued message including terminal handoff states.
 
         Args:
@@ -1031,14 +1028,14 @@ class SessionsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]
             url_template=self._server.default("/sessions/{session_id}/queue/{message_id}"),
             path_params=[param[UUID]("session_id", session_id), param[int]("message_id", message_id)],
             auth_scheme=self._auth.api_key_header,
-            decoder=json_decoder[SessionsQueueResponse],
+            decoder=json_decoder[QueuedMessage],
             error_mapper=get_session_queue_message_sessions_session_id_queue_message_id_get_error_mapper,
             request_options=request_options,
         )
 
     def get_session_sessions_session_id_get(
         self, session_id: UUID, *, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[SessionsResponseWithSessionId, GetSessionSessionsSessionIdGetErrorBody]:
+    ) -> ApiResult[SessionInfo, GetSessionSessionsSessionIdGetErrorBody]:
         """Session detail — the same slim shape as one GET /sessions row (its latest run). Doubles as the busy/idle poll
         for a conversation (POLL rate bucket): slim columns only, indexed public_session_id lookup, never the heavy
         result/token fields.
@@ -1055,7 +1052,7 @@ class SessionsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]
             url_template=self._server.default("/sessions/{session_id}"),
             path_params=[param[UUID]("session_id", session_id)],
             auth_scheme=self._auth.api_key_header,
-            decoder=json_decoder[SessionsResponseWithSessionId],
+            decoder=json_decoder[SessionInfo],
             error_mapper=get_session_sessions_session_id_get_error_mapper,
             request_options=request_options,
         )
@@ -1120,7 +1117,7 @@ class SessionsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]
 
     def list_sessions_sessions_get(
         self, *, limit: int | None = 20, cursor: str | None = None, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[SessionsResponse, ListSessionsSessionsGetErrorBody]:
+    ) -> ApiResult[SessionListResponse, ListSessionsSessionsGetErrorBody]:
         """List the project's V4 sessions — one row per session (its most recent run), most-recent first.
 
         A session is a conversation: follow-up runs reuse the same public_session_id, so GET /api/v4/runs would list one
@@ -1144,7 +1141,7 @@ class SessionsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]
             url_template=self._server.default("/sessions"),
             query_params=[param[int | None]("limit", limit), param[str | None]("cursor", cursor)],
             auth_scheme=self._auth.api_key_header,
-            decoder=json_decoder[SessionsResponse],
+            decoder=json_decoder[SessionListResponse],
             error_mapper=list_sessions_sessions_get_error_mapper,
             request_options=request_options,
         )
@@ -1184,7 +1181,7 @@ class SessionsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]
         *,
         x_v4_queue_deduplicate: str | None = None,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[SessionsQueueResponse, QueueSessionMessageSessionsSessionIdQueuePostErrorBody]:
+    ) -> ApiResult[QueuedMessage, QueueSessionMessageSessionsSessionIdQueuePostErrorBody]:
         """Send a message to a session. If the session is busy it waits on the queue and runs as the next turn; if idle
         it drains immediately.
 
@@ -1210,7 +1207,7 @@ class SessionsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]
             ],
             body=json_body[QueueMessageRequest | QueueMessageRequestDict](body),
             auth_scheme=self._auth.api_key_header,
-            decoder=json_decoder[SessionsQueueResponse],
+            decoder=json_decoder[QueuedMessage],
             error_mapper=queue_session_message_sessions_session_id_queue_post_error_mapper,
             request_options=request_options,
         )
@@ -1250,7 +1247,7 @@ class SessionsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]
         body: SessionUpdateRequest | SessionUpdateRequestDict,
         *,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[SessionsResponseWithSessionId, UpdateSessionSessionsSessionIdPatchErrorBody]:
+    ) -> ApiResult[SessionInfo, UpdateSessionSessionsSessionIdPatchErrorBody]:
         """Rename a session.
 
         ``session_title`` is denormalized onto every run in the session (the session list reads the latest run), so a
@@ -1273,7 +1270,7 @@ class SessionsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=json_body[SessionUpdateRequest | SessionUpdateRequestDict](body),
             auth_scheme=self._auth.api_key_header,
-            decoder=json_decoder[SessionsResponseWithSessionId],
+            decoder=json_decoder[SessionInfo],
             error_mapper=update_session_sessions_session_id_patch_error_mapper,
             request_options=request_options,
         )
@@ -1284,7 +1281,7 @@ class SessionsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]
         body: SessionShareUpdateRequest | SessionShareUpdateRequestDict,
         *,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[SessionsShareResponse, UpdateSessionShareSessionsSessionIdSharePutErrorBody]:
+    ) -> ApiResult[SessionShareInfo, UpdateSessionShareSessionsSessionIdSharePutErrorBody]:
         """Toggle the session's share link on/off.
 
         Args:
@@ -1302,7 +1299,7 @@ class SessionsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=json_body[SessionShareUpdateRequest | SessionShareUpdateRequestDict](body),
             auth_scheme=self._auth.api_key_header,
-            decoder=json_decoder[SessionsShareResponse],
+            decoder=json_decoder[SessionShareInfo],
             error_mapper=update_session_share_sessions_session_id_share_put_error_mapper,
             request_options=request_options,
         )
@@ -1311,7 +1308,7 @@ class SessionsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]
 class AsyncSessionsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAuthSchemes]):
     async def cancel_queued_message_sessions_session_id_queue_message_id_delete(
         self, session_id: UUID, message_id: int, *, request_options: AsyncRequestOptionsOrDict | None = None
-    ) -> ApiResult[SessionsQueueResponse, CancelQueuedMessageSessionsSessionIdQueueMessageIdDeleteErrorBody]:
+    ) -> ApiResult[QueuedMessage, CancelQueuedMessageSessionsSessionIdQueueMessageIdDeleteErrorBody]:
         """Remove a still-pending queued message; 409 once the drain has claimed it.
 
         Args:
@@ -1328,14 +1325,14 @@ class AsyncSessionsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, As
             path_params=[param[UUID]("session_id", session_id), param[int]("message_id", message_id)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.api_key_header,
-            decoder=async_json_decoder[SessionsQueueResponse],
+            decoder=async_json_decoder[QueuedMessage],
             error_mapper=cancel_queued_message_sessions_session_id_queue_message_id_delete_error_mapper,
             request_options=request_options,
         )
 
     async def create_session_share_sessions_session_id_share_post(
         self, session_id: UUID, *, request_options: AsyncRequestOptionsOrDict | None = None
-    ) -> ApiResult[SessionsShareResponse, CreateSessionShareSessionsSessionIdSharePostErrorBody]:
+    ) -> ApiResult[SessionShareInfo, CreateSessionShareSessionsSessionIdSharePostErrorBody]:
         """Enable sharing: reactivates the session's existing share (stable token, so a link that was toggled off keeps
         working when re-enabled) or creates one on first use.
 
@@ -1352,7 +1349,7 @@ class AsyncSessionsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, As
             path_params=[param[UUID]("session_id", session_id)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             auth_scheme=self._auth.api_key_header,
-            decoder=async_json_decoder[SessionsShareResponse],
+            decoder=async_json_decoder[SessionShareInfo],
             error_mapper=create_session_share_sessions_session_id_share_post_error_mapper,
             request_options=request_options,
         )
@@ -1391,7 +1388,7 @@ class AsyncSessionsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, As
 
     async def get_session_cost_sessions_session_id_cost_get(
         self, session_id: UUID, *, request_options: AsyncRequestOptionsOrDict | None = None
-    ) -> ApiResult[SessionsCostResponse, GetSessionCostSessionsSessionIdCostGetErrorBody]:
+    ) -> ApiResult[SessionCostResponse, GetSessionCostSessionsSessionIdCostGetErrorBody]:
         """Everything this session has cost so far, split by source.
 
         A run's ``total_cost_usd`` is its LLM (and web-search) charge only. Browser time and proxy bandwidth are metered
@@ -1415,14 +1412,14 @@ class AsyncSessionsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, As
             url_template=self._server.default("/sessions/{session_id}/cost"),
             path_params=[param[UUID]("session_id", session_id)],
             auth_scheme=self._auth.api_key_header,
-            decoder=async_json_decoder[SessionsCostResponse],
+            decoder=async_json_decoder[SessionCostResponse],
             error_mapper=get_session_cost_sessions_session_id_cost_get_error_mapper,
             request_options=request_options,
         )
 
     async def get_session_queue_message_sessions_session_id_queue_message_id_get(
         self, session_id: UUID, message_id: int, *, request_options: AsyncRequestOptionsOrDict | None = None
-    ) -> ApiResult[SessionsQueueResponse, GetSessionQueueMessageSessionsSessionIdQueueMessageIdGetErrorBody]:
+    ) -> ApiResult[QueuedMessage, GetSessionQueueMessageSessionsSessionIdQueueMessageIdGetErrorBody]:
         """Read one queued message including terminal handoff states.
 
         Args:
@@ -1438,14 +1435,14 @@ class AsyncSessionsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, As
             url_template=self._server.default("/sessions/{session_id}/queue/{message_id}"),
             path_params=[param[UUID]("session_id", session_id), param[int]("message_id", message_id)],
             auth_scheme=self._auth.api_key_header,
-            decoder=async_json_decoder[SessionsQueueResponse],
+            decoder=async_json_decoder[QueuedMessage],
             error_mapper=get_session_queue_message_sessions_session_id_queue_message_id_get_error_mapper,
             request_options=request_options,
         )
 
     async def get_session_sessions_session_id_get(
         self, session_id: UUID, *, request_options: AsyncRequestOptionsOrDict | None = None
-    ) -> ApiResult[SessionsResponseWithSessionId, GetSessionSessionsSessionIdGetErrorBody]:
+    ) -> ApiResult[SessionInfo, GetSessionSessionsSessionIdGetErrorBody]:
         """Session detail — the same slim shape as one GET /sessions row (its latest run). Doubles as the busy/idle poll
         for a conversation (POLL rate bucket): slim columns only, indexed public_session_id lookup, never the heavy
         result/token fields.
@@ -1462,7 +1459,7 @@ class AsyncSessionsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, As
             url_template=self._server.default("/sessions/{session_id}"),
             path_params=[param[UUID]("session_id", session_id)],
             auth_scheme=self._auth.api_key_header,
-            decoder=async_json_decoder[SessionsResponseWithSessionId],
+            decoder=async_json_decoder[SessionInfo],
             error_mapper=get_session_sessions_session_id_get_error_mapper,
             request_options=request_options,
         )
@@ -1531,7 +1528,7 @@ class AsyncSessionsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, As
         limit: int | None = 20,
         cursor: str | None = None,
         request_options: AsyncRequestOptionsOrDict | None = None,
-    ) -> ApiResult[SessionsResponse, ListSessionsSessionsGetErrorBody]:
+    ) -> ApiResult[SessionListResponse, ListSessionsSessionsGetErrorBody]:
         """List the project's V4 sessions — one row per session (its most recent run), most-recent first.
 
         A session is a conversation: follow-up runs reuse the same public_session_id, so GET /api/v4/runs would list one
@@ -1555,7 +1552,7 @@ class AsyncSessionsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, As
             url_template=self._server.default("/sessions"),
             query_params=[param[int | None]("limit", limit), param[str | None]("cursor", cursor)],
             auth_scheme=self._auth.api_key_header,
-            decoder=async_json_decoder[SessionsResponse],
+            decoder=async_json_decoder[SessionListResponse],
             error_mapper=list_sessions_sessions_get_error_mapper,
             request_options=request_options,
         )
@@ -1595,7 +1592,7 @@ class AsyncSessionsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, As
         *,
         x_v4_queue_deduplicate: str | None = None,
         request_options: AsyncRequestOptionsOrDict | None = None,
-    ) -> ApiResult[SessionsQueueResponse, QueueSessionMessageSessionsSessionIdQueuePostErrorBody]:
+    ) -> ApiResult[QueuedMessage, QueueSessionMessageSessionsSessionIdQueuePostErrorBody]:
         """Send a message to a session. If the session is busy it waits on the queue and runs as the next turn; if idle
         it drains immediately.
 
@@ -1621,7 +1618,7 @@ class AsyncSessionsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, As
             ],
             body=json_body[QueueMessageRequest | QueueMessageRequestDict](body),
             auth_scheme=self._auth.api_key_header,
-            decoder=async_json_decoder[SessionsQueueResponse],
+            decoder=async_json_decoder[QueuedMessage],
             error_mapper=queue_session_message_sessions_session_id_queue_post_error_mapper,
             request_options=request_options,
         )
@@ -1661,7 +1658,7 @@ class AsyncSessionsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, As
         body: SessionUpdateRequest | SessionUpdateRequestDict,
         *,
         request_options: AsyncRequestOptionsOrDict | None = None,
-    ) -> ApiResult[SessionsResponseWithSessionId, UpdateSessionSessionsSessionIdPatchErrorBody]:
+    ) -> ApiResult[SessionInfo, UpdateSessionSessionsSessionIdPatchErrorBody]:
         """Rename a session.
 
         ``session_title`` is denormalized onto every run in the session (the session list reads the latest run), so a
@@ -1684,7 +1681,7 @@ class AsyncSessionsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, As
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=json_body[SessionUpdateRequest | SessionUpdateRequestDict](body),
             auth_scheme=self._auth.api_key_header,
-            decoder=async_json_decoder[SessionsResponseWithSessionId],
+            decoder=async_json_decoder[SessionInfo],
             error_mapper=update_session_sessions_session_id_patch_error_mapper,
             request_options=request_options,
         )
@@ -1695,7 +1692,7 @@ class AsyncSessionsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, As
         body: SessionShareUpdateRequest | SessionShareUpdateRequestDict,
         *,
         request_options: AsyncRequestOptionsOrDict | None = None,
-    ) -> ApiResult[SessionsShareResponse, UpdateSessionShareSessionsSessionIdSharePutErrorBody]:
+    ) -> ApiResult[SessionShareInfo, UpdateSessionShareSessionsSessionIdSharePutErrorBody]:
         """Toggle the session's share link on/off.
 
         Args:
@@ -1713,7 +1710,7 @@ class AsyncSessionsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, As
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=json_body[SessionShareUpdateRequest | SessionShareUpdateRequestDict](body),
             auth_scheme=self._auth.api_key_header,
-            decoder=async_json_decoder[SessionsShareResponse],
+            decoder=async_json_decoder[SessionShareInfo],
             error_mapper=update_session_share_sessions_session_id_share_put_error_mapper,
             request_options=request_options,
         )

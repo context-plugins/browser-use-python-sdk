@@ -39,9 +39,9 @@ from ..errors.update_profile_profiles_profile_id_patch_error import (
     update_profile_profiles_profile_id_patch_error_mapper,
 )
 from ..models.profile_create_request import ProfileCreateRequest, ProfileCreateRequestDict
+from ..models.profile_list_response import ProfileListResponse
 from ..models.profile_update_request import ProfileUpdateRequest, ProfileUpdateRequestDict
-from ..models.profiles_response import ProfilesResponse
-from ..models.profiles_response_with_id import ProfilesResponseWithId
+from ..models.profile_view import ProfileView
 from ..server.server import Server
 
 
@@ -54,7 +54,7 @@ class Profiles:
         *,
         body: ProfileCreateRequest | ProfileCreateRequestDict | None = None,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ProfilesResponseWithId:
+    ) -> ProfileView:
         """Profiles allow you to preserve the state of the browser between tasks.
 
         They are most commonly used to allow users to preserve the log-in state in the agent between tasks. You'd
@@ -73,7 +73,7 @@ class Profiles:
 
         Raises:
             ApiError: Profile limit reached; delete unused profiles to create new ones Request validation failed
-                ``error`` is ``Profiles402ErrorCreateProfileProfilesPost | ValidationError | RawError``."""
+                ``error`` is ``InsufficientCreditsError | ValidationError | RawError``."""
         return unwrap(self._with_raw_response.create_profile_profiles_post(body=body, request_options=request_options))
 
     def delete_browser_profile_profiles_profile_id_delete(
@@ -99,7 +99,7 @@ class Profiles:
 
     def get_profile_profiles_profile_id_get(
         self, profile_id: UUID, *, request_options: RequestOptionsOrDict | None = None
-    ) -> ProfilesResponseWithId:
+    ) -> ProfileView:
         """Get profile details.
 
         Args:
@@ -111,7 +111,7 @@ class Profiles:
             Successful Response
 
         Raises:
-            ApiError: Profile not found Validation Error ``error`` is ``Profiles404ErrorModel | HttpValidationError |
+            ApiError: Profile not found Validation Error ``error`` is ``ProfileNotFoundError | HttpValidationError |
                 RawError``."""
         return unwrap(
             self._with_raw_response.get_profile_profiles_profile_id_get(profile_id, request_options=request_options)
@@ -124,7 +124,7 @@ class Profiles:
         page_number: int | None = 1,
         query: str | None = None,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ProfilesResponse:
+    ) -> ProfileListResponse:
         """Get paginated list of profiles.
 
         Use the ``query`` parameter to search profiles by name or user_id. This is useful when you have many profiles
@@ -157,7 +157,7 @@ class Profiles:
         body: ProfileUpdateRequest | ProfileUpdateRequestDict,
         *,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ProfilesResponseWithId:
+    ) -> ProfileView:
         """Update a browser profile's information.
 
         Args:
@@ -170,7 +170,7 @@ class Profiles:
             Successful Response
 
         Raises:
-            ApiError: Profile not found Validation Error ``error`` is ``Profiles404ErrorModel | HttpValidationError |
+            ApiError: Profile not found Validation Error ``error`` is ``ProfileNotFoundError | HttpValidationError |
                 RawError``."""
         return unwrap(
             self._with_raw_response.update_profile_profiles_profile_id_patch(
@@ -192,7 +192,7 @@ class AsyncProfiles:
         *,
         body: ProfileCreateRequest | ProfileCreateRequestDict | None = None,
         request_options: AsyncRequestOptionsOrDict | None = None,
-    ) -> ProfilesResponseWithId:
+    ) -> ProfileView:
         """Profiles allow you to preserve the state of the browser between tasks.
 
         They are most commonly used to allow users to preserve the log-in state in the agent between tasks. You'd
@@ -211,7 +211,7 @@ class AsyncProfiles:
 
         Raises:
             ApiError: Profile limit reached; delete unused profiles to create new ones Request validation failed
-                ``error`` is ``Profiles402ErrorCreateProfileProfilesPost | ValidationError | RawError``."""
+                ``error`` is ``InsufficientCreditsError | ValidationError | RawError``."""
         return unwrap(
             await self._with_raw_response.create_profile_profiles_post(body=body, request_options=request_options)
         )
@@ -239,7 +239,7 @@ class AsyncProfiles:
 
     async def get_profile_profiles_profile_id_get(
         self, profile_id: UUID, *, request_options: AsyncRequestOptionsOrDict | None = None
-    ) -> ProfilesResponseWithId:
+    ) -> ProfileView:
         """Get profile details.
 
         Args:
@@ -251,7 +251,7 @@ class AsyncProfiles:
             Successful Response
 
         Raises:
-            ApiError: Profile not found Validation Error ``error`` is ``Profiles404ErrorModel | HttpValidationError |
+            ApiError: Profile not found Validation Error ``error`` is ``ProfileNotFoundError | HttpValidationError |
                 RawError``."""
         return unwrap(
             await self._with_raw_response.get_profile_profiles_profile_id_get(
@@ -266,7 +266,7 @@ class AsyncProfiles:
         page_number: int | None = 1,
         query: str | None = None,
         request_options: AsyncRequestOptionsOrDict | None = None,
-    ) -> ProfilesResponse:
+    ) -> ProfileListResponse:
         """Get paginated list of profiles.
 
         Use the ``query`` parameter to search profiles by name or user_id. This is useful when you have many profiles
@@ -299,7 +299,7 @@ class AsyncProfiles:
         body: ProfileUpdateRequest | ProfileUpdateRequestDict,
         *,
         request_options: AsyncRequestOptionsOrDict | None = None,
-    ) -> ProfilesResponseWithId:
+    ) -> ProfileView:
         """Update a browser profile's information.
 
         Args:
@@ -312,7 +312,7 @@ class AsyncProfiles:
             Successful Response
 
         Raises:
-            ApiError: Profile not found Validation Error ``error`` is ``Profiles404ErrorModel | HttpValidationError |
+            ApiError: Profile not found Validation Error ``error`` is ``ProfileNotFoundError | HttpValidationError |
                 RawError``."""
         return unwrap(
             await self._with_raw_response.update_profile_profiles_profile_id_patch(
@@ -331,7 +331,7 @@ class ProfilesWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]
         *,
         body: ProfileCreateRequest | ProfileCreateRequestDict | None = None,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[ProfilesResponseWithId, CreateProfileProfilesPostErrorBody]:
+    ) -> ApiResult[ProfileView, CreateProfileProfilesPostErrorBody]:
         """Profiles allow you to preserve the state of the browser between tasks.
 
         They are most commonly used to allow users to preserve the log-in state in the agent between tasks. You'd
@@ -353,7 +353,7 @@ class ProfilesWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=json_body[ProfileCreateRequest | ProfileCreateRequestDict | None](body),
             auth_scheme=self._auth.api_key_header,
-            decoder=json_decoder[ProfilesResponseWithId],
+            decoder=json_decoder[ProfileView],
             error_mapper=create_profile_profiles_post_error_mapper,
             request_options=request_options,
         )
@@ -383,7 +383,7 @@ class ProfilesWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]
 
     def get_profile_profiles_profile_id_get(
         self, profile_id: UUID, *, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[ProfilesResponseWithId, GetProfileProfilesProfileIdGetErrorBody]:
+    ) -> ApiResult[ProfileView, GetProfileProfilesProfileIdGetErrorBody]:
         """Get profile details.
 
         Args:
@@ -398,7 +398,7 @@ class ProfilesWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]
             url_template=self._server.default("/profiles/{profile_id}"),
             path_params=[param[UUID]("profile_id", profile_id)],
             auth_scheme=self._auth.api_key_header,
-            decoder=json_decoder[ProfilesResponseWithId],
+            decoder=json_decoder[ProfileView],
             error_mapper=get_profile_profiles_profile_id_get_error_mapper,
             request_options=request_options,
         )
@@ -410,7 +410,7 @@ class ProfilesWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]
         page_number: int | None = 1,
         query: str | None = None,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[ProfilesResponse, ListProfilesProfilesGetErrorBody]:
+    ) -> ApiResult[ProfileListResponse, ListProfilesProfilesGetErrorBody]:
         """Get paginated list of profiles.
 
         Use the ``query`` parameter to search profiles by name or user_id. This is useful when you have many profiles
@@ -437,7 +437,7 @@ class ProfilesWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]
                 param[str | None]("query", query),
             ],
             auth_scheme=self._auth.api_key_header,
-            decoder=json_decoder[ProfilesResponse],
+            decoder=json_decoder[ProfileListResponse],
             error_mapper=list_profiles_profiles_get_error_mapper,
             request_options=request_options,
         )
@@ -448,7 +448,7 @@ class ProfilesWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]
         body: ProfileUpdateRequest | ProfileUpdateRequestDict,
         *,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[ProfilesResponseWithId, UpdateProfileProfilesProfileIdPatchErrorBody]:
+    ) -> ApiResult[ProfileView, UpdateProfileProfilesProfileIdPatchErrorBody]:
         """Update a browser profile's information.
 
         Args:
@@ -466,7 +466,7 @@ class ProfilesWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=json_body[ProfileUpdateRequest | ProfileUpdateRequestDict](body),
             auth_scheme=self._auth.api_key_header,
-            decoder=json_decoder[ProfilesResponseWithId],
+            decoder=json_decoder[ProfileView],
             error_mapper=update_profile_profiles_profile_id_patch_error_mapper,
             request_options=request_options,
         )
@@ -478,7 +478,7 @@ class AsyncProfilesWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, As
         *,
         body: ProfileCreateRequest | ProfileCreateRequestDict | None = None,
         request_options: AsyncRequestOptionsOrDict | None = None,
-    ) -> ApiResult[ProfilesResponseWithId, CreateProfileProfilesPostErrorBody]:
+    ) -> ApiResult[ProfileView, CreateProfileProfilesPostErrorBody]:
         """Profiles allow you to preserve the state of the browser between tasks.
 
         They are most commonly used to allow users to preserve the log-in state in the agent between tasks. You'd
@@ -500,7 +500,7 @@ class AsyncProfilesWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, As
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=json_body[ProfileCreateRequest | ProfileCreateRequestDict | None](body),
             auth_scheme=self._auth.api_key_header,
-            decoder=async_json_decoder[ProfilesResponseWithId],
+            decoder=async_json_decoder[ProfileView],
             error_mapper=create_profile_profiles_post_error_mapper,
             request_options=request_options,
         )
@@ -530,7 +530,7 @@ class AsyncProfilesWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, As
 
     async def get_profile_profiles_profile_id_get(
         self, profile_id: UUID, *, request_options: AsyncRequestOptionsOrDict | None = None
-    ) -> ApiResult[ProfilesResponseWithId, GetProfileProfilesProfileIdGetErrorBody]:
+    ) -> ApiResult[ProfileView, GetProfileProfilesProfileIdGetErrorBody]:
         """Get profile details.
 
         Args:
@@ -545,7 +545,7 @@ class AsyncProfilesWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, As
             url_template=self._server.default("/profiles/{profile_id}"),
             path_params=[param[UUID]("profile_id", profile_id)],
             auth_scheme=self._auth.api_key_header,
-            decoder=async_json_decoder[ProfilesResponseWithId],
+            decoder=async_json_decoder[ProfileView],
             error_mapper=get_profile_profiles_profile_id_get_error_mapper,
             request_options=request_options,
         )
@@ -557,7 +557,7 @@ class AsyncProfilesWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, As
         page_number: int | None = 1,
         query: str | None = None,
         request_options: AsyncRequestOptionsOrDict | None = None,
-    ) -> ApiResult[ProfilesResponse, ListProfilesProfilesGetErrorBody]:
+    ) -> ApiResult[ProfileListResponse, ListProfilesProfilesGetErrorBody]:
         """Get paginated list of profiles.
 
         Use the ``query`` parameter to search profiles by name or user_id. This is useful when you have many profiles
@@ -584,7 +584,7 @@ class AsyncProfilesWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, As
                 param[str | None]("query", query),
             ],
             auth_scheme=self._auth.api_key_header,
-            decoder=async_json_decoder[ProfilesResponse],
+            decoder=async_json_decoder[ProfileListResponse],
             error_mapper=list_profiles_profiles_get_error_mapper,
             request_options=request_options,
         )
@@ -595,7 +595,7 @@ class AsyncProfilesWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, As
         body: ProfileUpdateRequest | ProfileUpdateRequestDict,
         *,
         request_options: AsyncRequestOptionsOrDict | None = None,
-    ) -> ApiResult[ProfilesResponseWithId, UpdateProfileProfilesProfileIdPatchErrorBody]:
+    ) -> ApiResult[ProfileView, UpdateProfileProfilesProfileIdPatchErrorBody]:
         """Update a browser profile's information.
 
         Args:
@@ -613,7 +613,7 @@ class AsyncProfilesWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, As
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=json_body[ProfileUpdateRequest | ProfileUpdateRequestDict](body),
             auth_scheme=self._auth.api_key_header,
-            decoder=async_json_decoder[ProfilesResponseWithId],
+            decoder=async_json_decoder[ProfileView],
             error_mapper=update_profile_profiles_profile_id_patch_error_mapper,
             request_options=request_options,
         )

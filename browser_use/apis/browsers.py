@@ -36,12 +36,10 @@ from ..errors.update_browser_session_browsers_session_id_patch_error import (
     UpdateBrowserSessionBrowsersSessionIdPatchErrorBody,
     update_browser_session_browsers_session_id_patch_error_mapper,
 )
-from ..models.browsers_downloads_response import BrowsersDownloadsResponse
-from ..models.browsers_response import BrowsersResponse
-from ..models.browsers_response_create_browser_session_browsers_post import (
-    BrowsersResponseCreateBrowserSessionBrowsersPost,
-)
-from ..models.browsers_response_with_id import BrowsersResponseWithId
+from ..models.browser_download_list_response import BrowserDownloadListResponse
+from ..models.browser_session_item_view import BrowserSessionItemView
+from ..models.browser_session_list_response import BrowserSessionListResponse
+from ..models.browser_session_view import BrowserSessionView
 from ..models.create_browser_session_request import CreateBrowserSessionRequest, CreateBrowserSessionRequestDict
 from ..models.enums.browser_session_status import BrowserSessionStatusOrStr
 from ..models.update_browser_session_request import UpdateBrowserSessionRequest, UpdateBrowserSessionRequestDict
@@ -57,7 +55,7 @@ class Browsers:
         body: CreateBrowserSessionRequest | CreateBrowserSessionRequestDict,
         *,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> BrowsersResponseCreateBrowserSessionBrowsersPost:
+    ) -> BrowserSessionItemView:
         """Create a new browser session.
 
         **Pricing:** Browser sessions are charged at $0.02/hour for all users.
@@ -82,17 +80,16 @@ class Browsers:
         Raises:
             ApiError: Insufficient credits, or the API key reached its monthly spend limit. Session timeout limit
                 exceeded (maximum 4 hours), or extensions are not available to this project Profile or extension not
-                found Request validation failed Too many concurrent active sessions ``error`` is
-                ``Browsers402ErrorCreateBrowserSessionBrowsersPost | Browsers403ErrorCreateBrowserSessionBrowsersPost |
-                Browsers404ErrorModel | ValidationError | Browsers429ErrorCreateBrowserSessionBrowsersPost |
-                RawError``."""
+                found Request validation failed Too many concurrent active sessions ``error`` is ``ApiKeySpendLimitError
+                | SessionTimeoutLimitExceededError | ProfileNotFoundError | ValidationError |
+                TooManyConcurrentActiveSessionsError | RawError``."""
         return unwrap(
             self._with_raw_response.create_browser_session_browsers_post(body, request_options=request_options)
         )
 
     def get_browser_session_browsers_session_id_get(
         self, session_id: UUID, *, request_options: RequestOptionsOrDict | None = None
-    ) -> BrowsersResponseWithId:
+    ) -> BrowserSessionView:
         """Get detailed browser session information including status and URLs.
 
         Args:
@@ -104,7 +101,7 @@ class Browsers:
             Successful Response
 
         Raises:
-            ApiError: Session not found Validation Error ``error`` is ``Browsers404ErrorModel | HttpValidationError |
+            ApiError: Session not found Validation Error ``error`` is ``SessionNotFoundError | HttpValidationError |
                 RawError``."""
         return unwrap(
             self._with_raw_response.get_browser_session_browsers_session_id_get(
@@ -120,7 +117,7 @@ class Browsers:
         cursor: str | None = None,
         include_urls: bool | None = False,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> BrowsersDownloadsResponse:
+    ) -> BrowserDownloadListResponse:
         """List files the browser downloaded to S3 during the session.
 
         Pass ``includeUrls=true`` to receive presigned download URLs (15 min expiry) inline. Files are stored at
@@ -138,9 +135,8 @@ class Browsers:
             Successful Response
 
         Raises:
-            ApiError: Session not found Validation Error ``error`` is
-                ``BrowsersDownloads404ErrorListBrowserSessionDownloadsBrowsersSessionIdDownloadsGet |
-                HttpValidationError | RawError``."""
+            ApiError: Session not found Validation Error ``error`` is ``SessionNotFoundError | HttpValidationError |
+                RawError``."""
         return unwrap(
             self._with_raw_response.list_browser_session_downloads_browsers_session_id_downloads_get(
                 session_id, limit=limit, cursor=cursor, include_urls=include_urls, request_options=request_options
@@ -156,7 +152,7 @@ class Browsers:
         filter_by: BrowserSessionStatusOrStr | None = None,
         agent_session_id: UUID | None = None,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> BrowsersResponse:
+    ) -> BrowserSessionListResponse:
         """Get paginated list of browser sessions with optional status filtering.
 
         List responses intentionally omit per-session presigned recording URLs (``recording_url`` is always ``null``
@@ -198,7 +194,7 @@ class Browsers:
         body: UpdateBrowserSessionRequest | UpdateBrowserSessionRequestDict,
         *,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> BrowsersResponseWithId:
+    ) -> BrowserSessionView:
         """Stop a browser session.
 
         **Refund:** When you stop a session, unused time is automatically refunded. If the session ran for less than 1
@@ -214,7 +210,7 @@ class Browsers:
             Successful Response
 
         Raises:
-            ApiError: Session not found Request validation failed ``error`` is ``Browsers404ErrorModel | ValidationError
+            ApiError: Session not found Request validation failed ``error`` is ``SessionNotFoundError | ValidationError
                 | RawError``."""
         return unwrap(
             self._with_raw_response.update_browser_session_browsers_session_id_patch(
@@ -236,7 +232,7 @@ class AsyncBrowsers:
         body: CreateBrowserSessionRequest | CreateBrowserSessionRequestDict,
         *,
         request_options: AsyncRequestOptionsOrDict | None = None,
-    ) -> BrowsersResponseCreateBrowserSessionBrowsersPost:
+    ) -> BrowserSessionItemView:
         """Create a new browser session.
 
         **Pricing:** Browser sessions are charged at $0.02/hour for all users.
@@ -261,17 +257,16 @@ class AsyncBrowsers:
         Raises:
             ApiError: Insufficient credits, or the API key reached its monthly spend limit. Session timeout limit
                 exceeded (maximum 4 hours), or extensions are not available to this project Profile or extension not
-                found Request validation failed Too many concurrent active sessions ``error`` is
-                ``Browsers402ErrorCreateBrowserSessionBrowsersPost | Browsers403ErrorCreateBrowserSessionBrowsersPost |
-                Browsers404ErrorModel | ValidationError | Browsers429ErrorCreateBrowserSessionBrowsersPost |
-                RawError``."""
+                found Request validation failed Too many concurrent active sessions ``error`` is ``ApiKeySpendLimitError
+                | SessionTimeoutLimitExceededError | ProfileNotFoundError | ValidationError |
+                TooManyConcurrentActiveSessionsError | RawError``."""
         return unwrap(
             await self._with_raw_response.create_browser_session_browsers_post(body, request_options=request_options)
         )
 
     async def get_browser_session_browsers_session_id_get(
         self, session_id: UUID, *, request_options: AsyncRequestOptionsOrDict | None = None
-    ) -> BrowsersResponseWithId:
+    ) -> BrowserSessionView:
         """Get detailed browser session information including status and URLs.
 
         Args:
@@ -283,7 +278,7 @@ class AsyncBrowsers:
             Successful Response
 
         Raises:
-            ApiError: Session not found Validation Error ``error`` is ``Browsers404ErrorModel | HttpValidationError |
+            ApiError: Session not found Validation Error ``error`` is ``SessionNotFoundError | HttpValidationError |
                 RawError``."""
         return unwrap(
             await self._with_raw_response.get_browser_session_browsers_session_id_get(
@@ -299,7 +294,7 @@ class AsyncBrowsers:
         cursor: str | None = None,
         include_urls: bool | None = False,
         request_options: AsyncRequestOptionsOrDict | None = None,
-    ) -> BrowsersDownloadsResponse:
+    ) -> BrowserDownloadListResponse:
         """List files the browser downloaded to S3 during the session.
 
         Pass ``includeUrls=true`` to receive presigned download URLs (15 min expiry) inline. Files are stored at
@@ -317,9 +312,8 @@ class AsyncBrowsers:
             Successful Response
 
         Raises:
-            ApiError: Session not found Validation Error ``error`` is
-                ``BrowsersDownloads404ErrorListBrowserSessionDownloadsBrowsersSessionIdDownloadsGet |
-                HttpValidationError | RawError``."""
+            ApiError: Session not found Validation Error ``error`` is ``SessionNotFoundError | HttpValidationError |
+                RawError``."""
         return unwrap(
             await self._with_raw_response.list_browser_session_downloads_browsers_session_id_downloads_get(
                 session_id, limit=limit, cursor=cursor, include_urls=include_urls, request_options=request_options
@@ -335,7 +329,7 @@ class AsyncBrowsers:
         filter_by: BrowserSessionStatusOrStr | None = None,
         agent_session_id: UUID | None = None,
         request_options: AsyncRequestOptionsOrDict | None = None,
-    ) -> BrowsersResponse:
+    ) -> BrowserSessionListResponse:
         """Get paginated list of browser sessions with optional status filtering.
 
         List responses intentionally omit per-session presigned recording URLs (``recording_url`` is always ``null``
@@ -377,7 +371,7 @@ class AsyncBrowsers:
         body: UpdateBrowserSessionRequest | UpdateBrowserSessionRequestDict,
         *,
         request_options: AsyncRequestOptionsOrDict | None = None,
-    ) -> BrowsersResponseWithId:
+    ) -> BrowserSessionView:
         """Stop a browser session.
 
         **Refund:** When you stop a session, unused time is automatically refunded. If the session ran for less than 1
@@ -393,7 +387,7 @@ class AsyncBrowsers:
             Successful Response
 
         Raises:
-            ApiError: Session not found Request validation failed ``error`` is ``Browsers404ErrorModel | ValidationError
+            ApiError: Session not found Request validation failed ``error`` is ``SessionNotFoundError | ValidationError
                 | RawError``."""
         return unwrap(
             await self._with_raw_response.update_browser_session_browsers_session_id_patch(
@@ -412,7 +406,7 @@ class BrowsersWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]
         body: CreateBrowserSessionRequest | CreateBrowserSessionRequestDict,
         *,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[BrowsersResponseCreateBrowserSessionBrowsersPost, CreateBrowserSessionBrowsersPostErrorBody]:
+    ) -> ApiResult[BrowserSessionItemView, CreateBrowserSessionBrowsersPostErrorBody]:
         """Create a new browser session.
 
         **Pricing:** Browser sessions are charged at $0.02/hour for all users.
@@ -439,14 +433,14 @@ class BrowsersWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=json_body[CreateBrowserSessionRequest | CreateBrowserSessionRequestDict](body),
             auth_scheme=self._auth.api_key_header,
-            decoder=json_decoder[BrowsersResponseCreateBrowserSessionBrowsersPost],
+            decoder=json_decoder[BrowserSessionItemView],
             error_mapper=create_browser_session_browsers_post_error_mapper,
             request_options=request_options,
         )
 
     def get_browser_session_browsers_session_id_get(
         self, session_id: UUID, *, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[BrowsersResponseWithId, GetBrowserSessionBrowsersSessionIdGetErrorBody]:
+    ) -> ApiResult[BrowserSessionView, GetBrowserSessionBrowsersSessionIdGetErrorBody]:
         """Get detailed browser session information including status and URLs.
 
         Args:
@@ -461,7 +455,7 @@ class BrowsersWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]
             url_template=self._server.default("/browsers/{session_id}"),
             path_params=[param[UUID]("session_id", session_id)],
             auth_scheme=self._auth.api_key_header,
-            decoder=json_decoder[BrowsersResponseWithId],
+            decoder=json_decoder[BrowserSessionView],
             error_mapper=get_browser_session_browsers_session_id_get_error_mapper,
             request_options=request_options,
         )
@@ -474,7 +468,7 @@ class BrowsersWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]
         cursor: str | None = None,
         include_urls: bool | None = False,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[BrowsersDownloadsResponse, ListBrowserSessionDownloadsBrowsersSessionIdDownloadsGetErrorBody]:
+    ) -> ApiResult[BrowserDownloadListResponse, ListBrowserSessionDownloadsBrowsersSessionIdDownloadsGetErrorBody]:
         """List files the browser downloaded to S3 during the session.
 
         Pass ``includeUrls=true`` to receive presigned download URLs (15 min expiry) inline. Files are stored at
@@ -500,7 +494,7 @@ class BrowsersWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]
                 param[bool | None]("includeUrls", include_urls),
             ],
             auth_scheme=self._auth.api_key_header,
-            decoder=json_decoder[BrowsersDownloadsResponse],
+            decoder=json_decoder[BrowserDownloadListResponse],
             error_mapper=list_browser_session_downloads_browsers_session_id_downloads_get_error_mapper,
             request_options=request_options,
         )
@@ -514,7 +508,7 @@ class BrowsersWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]
         filter_by: BrowserSessionStatusOrStr | None = None,
         agent_session_id: UUID | None = None,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[BrowsersResponse, ListBrowserSessionsBrowsersGetErrorBody]:
+    ) -> ApiResult[BrowserSessionListResponse, ListBrowserSessionsBrowsersGetErrorBody]:
         """Get paginated list of browser sessions with optional status filtering.
 
         List responses intentionally omit per-session presigned recording URLs (``recording_url`` is always ``null``
@@ -547,7 +541,7 @@ class BrowsersWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]
                 param[UUID | None]("agentSessionId", agent_session_id),
             ],
             auth_scheme=self._auth.api_key_header,
-            decoder=json_decoder[BrowsersResponse],
+            decoder=json_decoder[BrowserSessionListResponse],
             error_mapper=list_browser_sessions_browsers_get_error_mapper,
             request_options=request_options,
         )
@@ -558,7 +552,7 @@ class BrowsersWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]
         body: UpdateBrowserSessionRequest | UpdateBrowserSessionRequestDict,
         *,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[BrowsersResponseWithId, UpdateBrowserSessionBrowsersSessionIdPatchErrorBody]:
+    ) -> ApiResult[BrowserSessionView, UpdateBrowserSessionBrowsersSessionIdPatchErrorBody]:
         """Stop a browser session.
 
         **Refund:** When you stop a session, unused time is automatically refunded. If the session ran for less than 1
@@ -579,7 +573,7 @@ class BrowsersWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=json_body[UpdateBrowserSessionRequest | UpdateBrowserSessionRequestDict](body),
             auth_scheme=self._auth.api_key_header,
-            decoder=json_decoder[BrowsersResponseWithId],
+            decoder=json_decoder[BrowserSessionView],
             error_mapper=update_browser_session_browsers_session_id_patch_error_mapper,
             request_options=request_options,
         )
@@ -591,7 +585,7 @@ class AsyncBrowsersWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, As
         body: CreateBrowserSessionRequest | CreateBrowserSessionRequestDict,
         *,
         request_options: AsyncRequestOptionsOrDict | None = None,
-    ) -> ApiResult[BrowsersResponseCreateBrowserSessionBrowsersPost, CreateBrowserSessionBrowsersPostErrorBody]:
+    ) -> ApiResult[BrowserSessionItemView, CreateBrowserSessionBrowsersPostErrorBody]:
         """Create a new browser session.
 
         **Pricing:** Browser sessions are charged at $0.02/hour for all users.
@@ -618,14 +612,14 @@ class AsyncBrowsersWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, As
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=json_body[CreateBrowserSessionRequest | CreateBrowserSessionRequestDict](body),
             auth_scheme=self._auth.api_key_header,
-            decoder=async_json_decoder[BrowsersResponseCreateBrowserSessionBrowsersPost],
+            decoder=async_json_decoder[BrowserSessionItemView],
             error_mapper=create_browser_session_browsers_post_error_mapper,
             request_options=request_options,
         )
 
     async def get_browser_session_browsers_session_id_get(
         self, session_id: UUID, *, request_options: AsyncRequestOptionsOrDict | None = None
-    ) -> ApiResult[BrowsersResponseWithId, GetBrowserSessionBrowsersSessionIdGetErrorBody]:
+    ) -> ApiResult[BrowserSessionView, GetBrowserSessionBrowsersSessionIdGetErrorBody]:
         """Get detailed browser session information including status and URLs.
 
         Args:
@@ -640,7 +634,7 @@ class AsyncBrowsersWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, As
             url_template=self._server.default("/browsers/{session_id}"),
             path_params=[param[UUID]("session_id", session_id)],
             auth_scheme=self._auth.api_key_header,
-            decoder=async_json_decoder[BrowsersResponseWithId],
+            decoder=async_json_decoder[BrowserSessionView],
             error_mapper=get_browser_session_browsers_session_id_get_error_mapper,
             request_options=request_options,
         )
@@ -653,7 +647,7 @@ class AsyncBrowsersWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, As
         cursor: str | None = None,
         include_urls: bool | None = False,
         request_options: AsyncRequestOptionsOrDict | None = None,
-    ) -> ApiResult[BrowsersDownloadsResponse, ListBrowserSessionDownloadsBrowsersSessionIdDownloadsGetErrorBody]:
+    ) -> ApiResult[BrowserDownloadListResponse, ListBrowserSessionDownloadsBrowsersSessionIdDownloadsGetErrorBody]:
         """List files the browser downloaded to S3 during the session.
 
         Pass ``includeUrls=true`` to receive presigned download URLs (15 min expiry) inline. Files are stored at
@@ -679,7 +673,7 @@ class AsyncBrowsersWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, As
                 param[bool | None]("includeUrls", include_urls),
             ],
             auth_scheme=self._auth.api_key_header,
-            decoder=async_json_decoder[BrowsersDownloadsResponse],
+            decoder=async_json_decoder[BrowserDownloadListResponse],
             error_mapper=list_browser_session_downloads_browsers_session_id_downloads_get_error_mapper,
             request_options=request_options,
         )
@@ -693,7 +687,7 @@ class AsyncBrowsersWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, As
         filter_by: BrowserSessionStatusOrStr | None = None,
         agent_session_id: UUID | None = None,
         request_options: AsyncRequestOptionsOrDict | None = None,
-    ) -> ApiResult[BrowsersResponse, ListBrowserSessionsBrowsersGetErrorBody]:
+    ) -> ApiResult[BrowserSessionListResponse, ListBrowserSessionsBrowsersGetErrorBody]:
         """Get paginated list of browser sessions with optional status filtering.
 
         List responses intentionally omit per-session presigned recording URLs (``recording_url`` is always ``null``
@@ -726,7 +720,7 @@ class AsyncBrowsersWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, As
                 param[UUID | None]("agentSessionId", agent_session_id),
             ],
             auth_scheme=self._auth.api_key_header,
-            decoder=async_json_decoder[BrowsersResponse],
+            decoder=async_json_decoder[BrowserSessionListResponse],
             error_mapper=list_browser_sessions_browsers_get_error_mapper,
             request_options=request_options,
         )
@@ -737,7 +731,7 @@ class AsyncBrowsersWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, As
         body: UpdateBrowserSessionRequest | UpdateBrowserSessionRequestDict,
         *,
         request_options: AsyncRequestOptionsOrDict | None = None,
-    ) -> ApiResult[BrowsersResponseWithId, UpdateBrowserSessionBrowsersSessionIdPatchErrorBody]:
+    ) -> ApiResult[BrowserSessionView, UpdateBrowserSessionBrowsersSessionIdPatchErrorBody]:
         """Stop a browser session.
 
         **Refund:** When you stop a session, unused time is automatically refunded. If the session ran for less than 1
@@ -758,7 +752,7 @@ class AsyncBrowsersWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, As
             headers=[param[UUID]("Idempotency-Key", uuid4())],
             body=json_body[UpdateBrowserSessionRequest | UpdateBrowserSessionRequestDict](body),
             auth_scheme=self._auth.api_key_header,
-            decoder=async_json_decoder[BrowsersResponseWithId],
+            decoder=async_json_decoder[BrowserSessionView],
             error_mapper=update_browser_session_browsers_session_id_patch_error_mapper,
             request_options=request_options,
         )

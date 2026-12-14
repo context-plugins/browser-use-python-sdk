@@ -5,9 +5,11 @@ from typing_extensions import NotRequired, TypedDict
 from ..core import SdkBaseModel
 
 
-class Browsers403Error(SdkBaseModel):
+class SessionTimeoutLimitExceededErrorError(SdkBaseModel):
+    """Error response when session timeout exceeds the maximum allowed limit"""
+
     detail: str = "Maximum session timeout is 4 hours (240 minutes)."
 
 
-class Browsers403ErrorDict(TypedDict):
+class SessionTimeoutLimitExceededErrorErrorDict(TypedDict):
     detail: NotRequired[str]

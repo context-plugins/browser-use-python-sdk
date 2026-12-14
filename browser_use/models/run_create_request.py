@@ -3,23 +3,28 @@ from __future__ import annotations
 from typing import Any
 from uuid import UUID
 
-from pydantic import Field
+from pydantic import ConfigDict, Field
 from typing_extensions import NotRequired, TypedDict
 
 from ..core import UNSET, Optional, SdkBaseModel
-from .enums.model import ModelOrStr
+from .enums.model import Model, ModelOrStr
 from .run_browser_settings import RunBrowserSettings, RunBrowserSettingsDict
 from .run_judge_settings import RunJudgeSettings, RunJudgeSettingsDict
 from .secret_binding import SecretBinding, SecretBindingDict
-from .unions.max_cost_usd import MaxCostUsd, MaxCostUsdDict
+from .unions.maxcostusd import Maxcostusd, MaxcostusdDict
 
 
 class RunCreateRequest(SdkBaseModel):
+    model_config = ConfigDict(extra="forbid")
+
     task: str
     output_schema: Optional[dict[str, Any]] = Field(default=UNSET, alias="outputSchema")
     """Optional JSON Schema for the final output (API runs only)."""
 
-    model: Optional[ModelOrStr] = UNSET
+    model: ModelOrStr = Model.GPT_6_LUNA
+    """bu-ultrafast and bu-fast are early-access ultrafast presets; they take no modelParams and are rejected for
+    projects without access."""
+
     model_params: Optional[dict[str, Any]] = Field(default=UNSET, alias="modelParams")
     """Optional provider-native request parameters for the selected model, written with the provider's own field names
     and values and forwarded unchanged (e.g. {"reasoning": {"effort": "high"}} for OpenAI, {"thinking": {"type":
@@ -60,7 +65,7 @@ class RunCreateRequest(SdkBaseModel):
     host covers its subdomains, so 1Password's ExactDomain autofill setting is not honored either way."""
 
     judge: Optional[RunJudgeSettings] = UNSET
-    max_cost_usd: Optional[MaxCostUsd] = Field(default=UNSET, alias="maxCostUsd")
+    max_cost_usd: Optional[Maxcostusd] = Field(default=UNSET, alias="maxCostUsd")
 
 
 class RunCreateRequestDict(TypedDict):
@@ -81,4 +86,4 @@ class RunCreateRequestDict(TypedDict):
     op_vault_id: NotRequired[str]
     op_vault_allowed_domains: NotRequired[list[str]]
     judge: NotRequired[RunJudgeSettingsDict]
-    max_cost_usd: NotRequired[MaxCostUsdDict]
+    max_cost_usd: NotRequired[MaxcostusdDict]

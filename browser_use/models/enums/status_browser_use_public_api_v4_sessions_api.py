@@ -4,7 +4,7 @@ from typing import Annotated, TypeAlias
 from ...core import open_enum_validator
 
 
-class Status1(str, Enum):
+class StatusBrowserUsePublicApiV4SessionsApi(str, Enum):
     PENDING = "pending"
     DISPATCHING = "dispatching"
     CONSUMED = "consumed"
@@ -15,4 +15,6 @@ class Status1(str, Enum):
     __str__ = str.__str__
 
 
-Status1OrStr: TypeAlias = Annotated[Status1 | str, open_enum_validator(Status1)]
+StatusBrowserUsePublicApiV4SessionsApiOrStr: TypeAlias = Annotated[
+    StatusBrowserUsePublicApiV4SessionsApi | str, open_enum_validator(StatusBrowserUsePublicApiV4SessionsApi)
+]

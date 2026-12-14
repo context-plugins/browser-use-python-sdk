@@ -6,7 +6,7 @@ from pydantic import Field
 from typing_extensions import TypedDict
 
 from ..core import SdkBaseModel
-from .enums.status3 import Status3OrStr
+from .enums.status_run_attachment import StatusRunAttachmentOrStr
 
 
 class RunAttachment(SdkBaseModel):
@@ -16,7 +16,8 @@ class RunAttachment(SdkBaseModel):
 
     content_type: str = Field(alias="contentType")
     size_bytes: int = Field(alias="sizeBytes")
-    status: Status3OrStr
+    status: StatusRunAttachmentOrStr
+    """"pending" | "uploaded"."""
 
 
 class RunAttachmentDict(TypedDict):
@@ -24,4 +25,4 @@ class RunAttachmentDict(TypedDict):
     name: str
     content_type: str
     size_bytes: int
-    status: Status3OrStr
+    status: StatusRunAttachmentOrStr

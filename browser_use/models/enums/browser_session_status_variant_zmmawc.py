@@ -4,7 +4,7 @@ from typing import Annotated, TypeAlias
 from ...core import open_enum_validator
 
 
-class BrowserSessionStatus2(str, Enum):
+class BrowserSessionStatusVariantZmmawc(str, Enum):
     """Current status of the session (active/stopped)"""
 
     ACTIVE = "active"
@@ -13,6 +13,6 @@ class BrowserSessionStatus2(str, Enum):
     __str__ = str.__str__
 
 
-BrowserSessionStatus2OrStr: TypeAlias = Annotated[
-    BrowserSessionStatus2 | str, open_enum_validator(BrowserSessionStatus2)
+BrowserSessionStatusVariantZmmawcOrStr: TypeAlias = Annotated[
+    BrowserSessionStatusVariantZmmawc | str, open_enum_validator(BrowserSessionStatusVariantZmmawc)
 ]

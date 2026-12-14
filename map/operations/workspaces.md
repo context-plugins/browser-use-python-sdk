@@ -100,7 +100,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `GET /workspaces/{workspace_id}/files`
 - **Auth**: `api_key_header`
-- **Signature**: `def list_workspace_files_workspaces_workspace_id_files_get(workspace_id: UUID, *, prefix: str | None = None, limit: int | None = 50, cursor: str | None = None, include_urls: bool | None = False, content_disposition: ContentdispositionOrStr | None = None, request_options: RequestOptionsOrDict | None = None)`
+- **Signature**: `def list_workspace_files_workspaces_workspace_id_files_get(workspace_id: UUID, *, prefix: str | None = "", limit: int | None = 50, cursor: str | None = None, include_urls: bool | None = False, content_disposition: ContentdispositionOrStr | None = None, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `workspace_id`
 - **Params**: `workspace_id` — path · `prefix` — query · `limit` — query · `cursor` — query · `include_urls` — query `includeUrls` · `content_disposition` — query `contentDisposition`
 - **Returns (parsed)**: `WorkspaceFileListResponse`

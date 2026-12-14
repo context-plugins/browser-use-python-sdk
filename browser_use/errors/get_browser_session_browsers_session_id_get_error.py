@@ -4,10 +4,10 @@ from dataclasses import dataclass
 from typing import Final, TypeAlias
 
 from ..core import ErrorMapper, RawError, decode_json
-from ..models.browsers404_error_model import Browsers404ErrorModel
 from ..models.http_validation_error import HttpValidationError
+from ..models.session_not_found_error import SessionNotFoundError
 
-GetBrowserSessionBrowsersSessionIdGetErrorBody: TypeAlias = Browsers404ErrorModel | HttpValidationError | RawError
+GetBrowserSessionBrowsersSessionIdGetErrorBody: TypeAlias = SessionNotFoundError | HttpValidationError | RawError
 
 
 @dataclass(frozen=True, slots=True)
@@ -15,7 +15,7 @@ class _GetBrowserSessionBrowsersSessionIdGetError:
     def map(self, status_code: int, content: bytes) -> GetBrowserSessionBrowsersSessionIdGetErrorBody:
         match status_code:
             case 404:
-                return decode_json[Browsers404ErrorModel](content)
+                return decode_json[SessionNotFoundError](content)
             case 422:
                 return decode_json[HttpValidationError](content)
             case _:

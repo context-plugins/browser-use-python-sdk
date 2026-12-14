@@ -6,8 +6,7 @@ from ..core import SdkBaseModel
 
 
 class ProfileNotFoundErrorError(SdkBaseModel):
-    """Error response when a profile is not found, Error response when there are insufficient credits, Error response
-    when a profile is not found"""
+    """Error response when a profile is not found"""
 
     detail: str = "Profile not found"
 
